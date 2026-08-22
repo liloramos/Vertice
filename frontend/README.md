@@ -1,6 +1,6 @@
-# ChatBotCRM Frontend
+# Vertice Frontend
 
-Interface operacional em React, TypeScript e Vite para o ChatBotCRM.
+Interface operacional em React, TypeScript e Vite para o Vertice.
 
 ## Organizacao
 

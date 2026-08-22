@@ -18,9 +18,6 @@ import {
 import { Button } from '../../components/ui/Button'
 
 const AUTH_ICON_STROKE = 1.85
-const AUTH_BRAND_ICON_SRC = '/imgs/logo-cores-invertidas-square-login.png'
-const HERO_BRAND_LOGO_SRC = '/imgs/logo-sol-transparent.png'
-
 const authIcons = {
   lock: Lock,
   mail: Mail,
@@ -41,10 +38,10 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
   return (
     <div className={compact ? 'auth-brand auth-brand--compact' : 'auth-brand'}>
       <span className="auth-brand__halo">
-        <img alt="" aria-hidden="true" decoding="async" src={AUTH_BRAND_ICON_SRC} />
+        <span aria-hidden="true" className="auth-brand__mark">V</span>
       </span>
       <div>
-        <strong>Sol Restaurante</strong>
+        <strong>Vertice</strong>
         <small>CRM operacional</small>
       </div>
     </div>
@@ -305,7 +302,7 @@ type LoginHeroPanelProps = {
 
 export function LoginHeroPanel({ children }: LoginHeroPanelProps) {
   return (
-    <section className="login-hero-panel auth-hero-panel" aria-label="Resumo visual do CRM operacional">
+    <section className="login-hero-panel auth-hero-panel" aria-label="Resumo visual do Vertice">
       <div className="login-hero-panel__glow" />
       <div className="login-brand-composition" aria-hidden="true">
         <div className="login-brand-composition__mesh" />
@@ -318,12 +315,7 @@ export function LoginHeroPanel({ children }: LoginHeroPanelProps) {
           <circle cx="386" cy="190" r="4" />
           <circle cx="432" cy="348" r="4" />
         </svg>
-        <img
-          alt=""
-          className="login-brand-composition__logo"
-          decoding="async"
-          src={HERO_BRAND_LOGO_SRC}
-        />
+        <div className="login-brand-composition__logo">V</div>
         <div className="login-brand-composition__panel login-brand-composition__panel--dashboard">
           <LoginIcon IconComponent={LayoutDashboard} size={16} />
           <span />
@@ -397,7 +389,7 @@ export function LoginSubmitButton({ isSubmitting }: LoginSubmitButtonProps) {
       ) : (
         <>
           <LoginIcon IconComponent={LogIn} />
-          Entrar no CRM
+          Entrar no Vertice
         </>
       )}
     </Button>

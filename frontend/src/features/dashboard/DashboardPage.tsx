@@ -997,7 +997,7 @@ function DonutChart({
       </div>
       <div className="dashboard-chart__body">
         <svg className="dashboard-donut" viewBox="0 0 120 120" role="img" aria-label={`${title}: ${valueFormatter(total)} no total`}>
-          <circle cx="60" cy="60" fill="none" r={radius} stroke="rgba(255, 255, 255, 0.08)" strokeWidth="14" />
+          <circle cx="60" cy="60" fill="none" r={radius} stroke="var(--color-border)" strokeWidth="14" />
           {chartSegments.map(({ item, length, offset }) => {
             return (
               <circle

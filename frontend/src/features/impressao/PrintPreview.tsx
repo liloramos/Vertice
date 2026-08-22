@@ -21,7 +21,7 @@ export function PrintPreview({ onPreviewTicket, order }: PrintPreviewProps) {
       <div className="print-panel__layout">
         <div className="receipt-preview" aria-label="Previa visual da comanda">
           <div className="receipt-preview__brand">
-            <strong>SOL RESTAURANTE</strong>
+            <strong>VERTICE</strong>
             <span>COMANDA DE PEDIDO</span>
           </div>
           <div className="receipt-row">

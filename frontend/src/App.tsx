@@ -350,7 +350,7 @@ function App() {
   if (authStatus === 'checking') {
     return (
       <main className="center-screen">
-        <LoadingState description="Preparando seu acesso..." title="Carregando CRM" />
+        <LoadingState description="Preparando seu acesso..." title="Carregando Vertice" />
       </main>
     )
   }

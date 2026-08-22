@@ -14,13 +14,13 @@ export function AuthPreviewPage({ mode }: AuthPreviewPageProps) {
   return (
     <PageContainer>
       <PageHeader
-        description="Previa visual publica seguindo o mesmo tema escuro premium do CRM."
+        description="Previa visual publica seguindo a identidade escura premium do Vertice."
         title={isSignup ? 'Cadastro' : 'Login'}
       />
       <div className="auth-preview">
         <Card className="auth-panel" tone="glow">
-          <span className="eyebrow">Sol Restaurante</span>
-          <h2>{isSignup ? 'Criar acesso operacional' : 'Entrar no CRM'}</h2>
+          <span className="eyebrow">Vertice</span>
+          <h2>{isSignup ? 'Criar acesso operacional' : 'Entrar no Vertice'}</h2>
           <label>
             Nome
             <input placeholder={isSignup ? 'Usuario administrativo' : 'usuario@exemplo.local'} />

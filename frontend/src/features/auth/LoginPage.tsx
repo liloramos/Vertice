@@ -56,7 +56,7 @@ export function LoginPage() {
       </div>
 
       <div className="auth-shell">
-        <section className="login-auth-panel auth-form-panel" aria-label="Acesso ao ChatBot CRM">
+        <section className="login-auth-panel auth-form-panel" aria-label="Acesso ao Vertice">
           <div className="login-auth-panel__inner">
             <BrandLogo />
 
@@ -69,7 +69,7 @@ export function LoginPage() {
               </p>
             </div>
 
-            <div className="login-tabs" role="tablist" aria-label="Acesso ao CRM">
+            <div className="login-tabs" role="tablist" aria-label="Acesso ao Vertice">
               <button
                 aria-selected={mode === 'login'}
                 className={mode === 'login' ? 'tab is-active' : 'tab'}
