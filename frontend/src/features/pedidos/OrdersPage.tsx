@@ -93,7 +93,7 @@ export function OrdersPage({
         </Card>
 
         <div className="orders-main">
-          {isLoading ? <LoadingState description="Atualizando fila pelo backend..." title="Sincronizando pedidos" /> : null}
+          {isLoading ? <LoadingState description="Atualizando a fila de pedidos..." title="Sincronizando pedidos" /> : null}
 
           {selectedOrder ? (
             <>
@@ -171,7 +171,7 @@ export function OrdersPage({
           ) : (
             <EmptyState
               actionLabel="Criar primeiro rascunho"
-              description="A tela esta conectada ao backend. Crie um rascunho para iniciar um pedido manual seguro."
+              description="Crie um rascunho para iniciar um pedido manual com seguranca."
               onAction={onNewOrder}
               title="Nenhum pedido selecionado"
             />

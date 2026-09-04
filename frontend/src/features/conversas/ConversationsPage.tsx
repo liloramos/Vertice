@@ -69,7 +69,7 @@ export function ConversationsPage({
             ))}
           </div>
           {conversations.length === 0 ? (
-            <EmptyState description="Nenhuma conversa foi retornada pelo backend para este restaurante." title="Sem conversas ativas" />
+            <EmptyState description="Nenhuma conversa esta disponivel para esta operacao." title="Sem conversas ativas" />
           ) : null}
         </Card>
 

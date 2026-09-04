@@ -35,7 +35,7 @@ export function DeliveryPage({ deliveries }: DeliveryPageProps) {
           </div>
         </Card>
         <Card className="map-placeholder">
-          <SectionTitle eyebrow="Preparado para futuro" title="Mapa operacional" />
+          <SectionTitle eyebrow="Visao logistica" title="Mapa operacional" />
           <div className="map-placeholder__canvas">
             <span />
             <span />

@@ -157,7 +157,7 @@ export function OperationalModalContent({
 
   if (modal === 'print-preview') {
     if (isActionBusy && !printPreview) {
-      return <LoadingState description="Renderizando comanda HTML pelo Laravel..." title="Gerando previa" />
+      return <LoadingState description="Preparando a comanda para visualizacao..." title="Gerando previa" />
     }
 
     return (
@@ -166,7 +166,7 @@ export function OperationalModalContent({
         {printPreview?.html ? (
           <iframe className="ticket-frame" srcDoc={printPreview.html} title="Previa HTML da comanda" />
         ) : (
-          <EmptyState description="A previa sera exibida aqui quando o backend gerar o ticket." title="Sem previa carregada" />
+          <EmptyState description="A previa sera exibida aqui assim que a comanda for gerada." title="Sem previa carregada" />
         )}
       </div>
     )

@@ -126,7 +126,7 @@ export function LoginPage() {
                       className="auth-link"
                       onClick={() => {
                         setFormError(null)
-                        setFormNotice('Redefinicao de senha deve ser solicitada ao gerente neste MVP.')
+                        setFormNotice('A redefinicao de senha deve ser solicitada ao gerente.')
                       }}
                       type="button"
                     >

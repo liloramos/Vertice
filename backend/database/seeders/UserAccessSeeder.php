@@ -13,8 +13,8 @@ class UserAccessSeeder extends Seeder
     public function run(): void
     {
         $company = Company::query()->firstOrCreate(
-            ['slug' => 'restaurante-sol'],
-            ['name' => 'Restaurante Sol'],
+            ['slug' => 'vertice'],
+            ['name' => 'Vertice'],
         );
 
         $users = [

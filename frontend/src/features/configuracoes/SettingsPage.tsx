@@ -46,13 +46,13 @@ export function SettingsPage({ integrations, onNavigate, onOpenModal, variant }:
               <span className="avatar avatar--lg">AD</span>
               <div>
                 <h2>Usuario administrativo</h2>
-                <p>Perfil demo para pre-visualizacao do CRM.</p>
+                <p>Perfil operacional usado nesta sessao.</p>
               </div>
             </div>
           </Card>
           <Card>
             <SectionTitle title="Seguranca" />
-            <p className="muted-text">Sessao local, senha forte e 2FA podem ser configurados pelo backend.</p>
+            <p className="muted-text">Sessao, senha forte e autenticacao em duas etapas podem ser configuradas pela administracao.</p>
             <Button icon="settings" variant="secondary">
               Revisar seguranca
             </Button>
@@ -94,7 +94,7 @@ export function SettingsPage({ integrations, onNavigate, onOpenModal, variant }:
       </div>
 
       <Card>
-        <SectionTitle eyebrow="Previews publicos" title="Login e cadastro" />
+        <SectionTitle eyebrow="Experiencia de acesso" title="Login e cadastro" />
         <div className="inline-actions">
           <Button icon="user" onClick={() => onNavigate('login')} variant="secondary">
             Ver login

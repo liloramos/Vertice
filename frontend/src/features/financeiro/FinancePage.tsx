@@ -127,7 +127,7 @@ export function FinancePage({ entries, expenses, mode, onOpenModal, paymentMetho
               <strong>{formatCurrency(summary.expensesAmount)}</strong>
             </div>
           </div>
-          <p className="muted-text">Exportacao para planilha e relatorios avancados ficam preparados para modulo futuro.</p>
+          <p className="muted-text">Exportacao para planilhas e relatorios avancados pode ser configurada conforme a operacao.</p>
         </Card>
       </div>
     </PageContainer>

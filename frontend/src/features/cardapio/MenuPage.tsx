@@ -42,8 +42,8 @@ export function MenuPage({ isUpdating, onOpenModal, onToggleOptionAvailability, 
         }
         description={
           source === 'api'
-            ? 'Produtos e componentes carregados do Laravel. Marmitas continuam vendaveis quando apenas uma opcao acaba.'
-            : 'Fallback local de desenvolvimento; use a API para operacao real.'
+            ? 'Produtos, categorias e opcoes atualizados para a operacao de hoje.'
+            : 'Dados locais de apoio; sincronize antes de iniciar a operacao.'
         }
         title="Cardapio"
       />

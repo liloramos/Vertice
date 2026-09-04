@@ -167,7 +167,7 @@ export function DashboardPage({
       ? {
           id: 'conversations',
           title: 'Conversas pedindo atenção humana',
-          description: `${reviewConversations.length} conversa(s) com fallback ou revisão manual.`,
+          description: `${reviewConversations.length} conversa(s) com necessidade de revisão manual.`,
           tone: 'info',
           actionLabel: 'Abrir conversas',
           route: 'conversas',
