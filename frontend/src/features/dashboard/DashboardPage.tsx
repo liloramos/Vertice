@@ -63,7 +63,7 @@ const CLOSED_ORDER_STATUSES: OrderStatus[] = ['finalizado', 'cancelado']
 const PAYMENT_ATTENTION_STATUSES = ['pendente', 'parcial', 'revisao_humana']
 
 const STATUS_GROUPS: Array<{ status: OrderStatus; label: string }> = [
-  { status: 'novo', label: 'Novos / rascunhos' },
+  { status: 'novo', label: 'Pedidos em montagem' },
   { status: 'em_conferencia', label: 'Em conferência' },
   { status: 'aguardando_pagamento', label: 'Aguardando pagamento' },
   { status: 'comprovante_recebido', label: 'Comprovante recebido' },
@@ -94,14 +94,18 @@ const ORDER_STATUS_TONES: Record<OrderStatus, BadgeTone> = {
 }
 
 const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
+  anulado: 'Anulado',
+  cancelado: 'Cancelado',
   pendente: 'Pendente',
   parcial: 'Parcial',
   pago: 'Confirmado',
-  credito: 'Credito',
-  revisao_humana: 'Revisao humana',
+  credito: 'Crédito',
+  revisao_humana: 'Conferência necessária',
 }
 
 const PAYMENT_STATUS_TONES: Record<PaymentStatus, BadgeTone> = {
+  anulado: 'neutral',
+  cancelado: 'neutral',
   pendente: 'warning',
   parcial: 'warning',
   pago: 'success',
@@ -134,7 +138,7 @@ export function DashboardPage({
   )
   const waitingPrintOrders = operationalOrders.filter((order) => order.printStatus !== 'impresso')
   const printErrorOrders = operationalOrders.filter((order) => order.printStatus === 'erro')
-  const reviewConversations = safeConversations.filter((conversation) => conversation.mode === 'atencao')
+  const reviewConversations = safeConversations.filter((conversation) => conversation.operationalStatus?.code === 'ATTENTION')
   const hasAnyOperation =
     operationalOrders.length > 0 ||
     safeConversations.length > 0 ||
@@ -167,7 +171,7 @@ export function DashboardPage({
       ? {
           id: 'conversations',
           title: 'Conversas pedindo atenção humana',
-          description: `${reviewConversations.length} conversa(s) com necessidade de revisão manual.`,
+          description: `${reviewConversations.length} conversa(s) com fallback ou revisão manual.`,
           tone: 'info',
           actionLabel: 'Abrir conversas',
           route: 'conversas',
@@ -997,7 +1001,7 @@ function DonutChart({
       </div>
       <div className="dashboard-chart__body">
         <svg className="dashboard-donut" viewBox="0 0 120 120" role="img" aria-label={`${title}: ${valueFormatter(total)} no total`}>
-          <circle cx="60" cy="60" fill="none" r={radius} stroke="var(--color-border)" strokeWidth="14" />
+          <circle cx="60" cy="60" fill="none" r={radius} stroke="rgba(255, 255, 255, 0.08)" strokeWidth="14" />
           {chartSegments.map(({ item, length, offset }) => {
             return (
               <circle

@@ -3,9 +3,11 @@
 namespace App\Services\Orders;
 
 use App\Models\Company;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderFragment;
 use App\Models\OrderItem;
+use App\Models\Payment;
 use App\Models\Product;
 use App\Models\ProductOption;
 use App\Models\User;
@@ -13,28 +15,49 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use DomainException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class OrderWorkflowService
 {
+    public function __construct(private readonly OrderSellerEligibilityService $sellerEligibility) {}
+
     /**
      * @param  array<string, mixed>  $attributes
      */
     public function createDraft(Company $company, array $attributes = []): Order
     {
-        $orderDate = $this->resolveDate($attributes['order_date'] ?? null);
+        $orderDate = $this->resolveDate($attributes['order_date'] ?? null, $company);
 
         return DB::transaction(function () use ($company, $attributes, $orderDate): Order {
+            $lockedCompany = Company::query()
+                ->whereKey($company->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
             $dailySequence = ((int) Order::query()
                 ->where('company_id', $company->id)
                 ->whereDate('order_date', $orderDate->toDateString())
-                ->lockForUpdate()
                 ->max('daily_sequence')) + 1;
 
+            $payerCustomer = null;
+            if (! empty($attributes['payer_customer_id'])) {
+                $payerCustomer = Customer::query()
+                    ->where('company_id', $lockedCompany->id)
+                    ->whereKey($attributes['payer_customer_id'])
+                    ->firstOrFail();
+            }
+
+            $seller = $this->sellerEligibility->resolve($lockedCompany, $attributes['seller_user_id'] ?? null);
+
             $order = Order::query()->create([
-                'company_id' => $company->id,
-                'payer_customer_id' => $attributes['payer_customer_id'] ?? null,
+                'company_id' => $lockedCompany->id,
+                'payer_customer_id' => $payerCustomer?->id,
+                'customer_name_snapshot' => $attributes['customer_name_snapshot'] ?? $payerCustomer?->name,
+                'customer_phone_snapshot' => $attributes['customer_phone_snapshot'] ?? $payerCustomer?->phone,
                 'conversation_id' => $attributes['conversation_id'] ?? null,
                 'created_by_user_id' => $attributes['created_by_user_id'] ?? null,
+                'seller_user_id' => $seller?->id,
+                'seller_name_snapshot' => $seller?->name,
                 'recurring_order_reference_id' => $attributes['recurring_order_reference_id'] ?? null,
                 'order_date' => $orderDate->toDateString(),
                 'daily_sequence' => $dailySequence,
@@ -67,10 +90,65 @@ class OrderWorkflowService
                 'user_id' => $attributes['created_by_user_id'] ?? null,
                 'reason' => 'order_created',
                 'notes' => $attributes['status_notes'] ?? null,
-                'metadata' => ['origin_channel' => $order->origin_channel],
+                'metadata' => [
+                    'origin_channel' => $order->origin_channel,
+                    'seller_user_id' => $seller?->id,
+                    'seller_name' => $seller?->name,
+                ],
             ]);
 
             return $order;
+        });
+    }
+
+    public function assignSeller(Company $company, Order $order, ?int $sellerUserId, ?User $actor = null): Order
+    {
+        return DB::transaction(function () use ($company, $order, $sellerUserId, $actor): Order {
+            $order = Order::query()
+                ->where('company_id', $company->id)
+                ->whereKey($order->id)
+                ->lockForUpdate()
+                ->first();
+
+            if (! $order instanceof Order) {
+                throw new DomainException('Este pedido não pertence ao restaurante atual.');
+            }
+
+            $previousSellerId = $order->seller_user_id;
+            $previousSellerName = $order->seller_name_snapshot;
+
+            if (($previousSellerId === null && $sellerUserId === null)
+                || ($previousSellerId !== null && (int) $previousSellerId === (int) $sellerUserId)) {
+                return $order->load('seller');
+            }
+
+            $seller = $this->sellerEligibility->resolve($company, $sellerUserId);
+            $nextSellerId = $seller?->id;
+            $nextSellerName = $seller?->name;
+
+            $order->forceFill([
+                'seller_user_id' => $nextSellerId,
+                'seller_name_snapshot' => $nextSellerName,
+            ])->save();
+
+            $previousLabel = $previousSellerName ?: 'Não atribuído';
+            $nextLabel = $nextSellerName ?: 'Não atribuído';
+
+            $order->statusHistories()->create([
+                'user_id' => $actor?->id,
+                'from_status' => $order->status,
+                'to_status' => $order->status,
+                'reason' => 'order_seller_changed',
+                'notes' => "Responsável alterado: {$previousLabel} → {$nextLabel}.",
+                'metadata' => [
+                    'previous_seller_user_id' => $previousSellerId,
+                    'previous_seller_name' => $previousSellerName,
+                    'seller_user_id' => $nextSellerId,
+                    'seller_name' => $nextSellerName,
+                ],
+            ]);
+
+            return $order->refresh()->load('seller');
         });
     }
 
@@ -82,6 +160,7 @@ class OrderWorkflowService
         $this->assertEditable($order);
 
         return DB::transaction(function () use ($order, $product, $attributes): OrderItem {
+            $this->assertNotDuplicatedIncludedComponent($order, $product, $attributes);
             $quantity = max(1, (int) ($attributes['quantity'] ?? 1));
             $unitPriceCents = (int) ($attributes['unit_price_cents'] ?? ($product->base_price_cents ?? 0));
             $sortOrder = (int) ($attributes['sort_order'] ?? ($order->items()->max('sort_order') + 1));
@@ -92,6 +171,8 @@ class OrderWorkflowService
                 'product_type' => $product->product_type,
                 'menu_rule_code' => $product->menu_rule_code,
                 'quantity' => $quantity,
+                'weight_grams' => $attributes['weight_grams'] ?? null,
+                'price_per_kg_cents' => $attributes['price_per_kg_cents'] ?? null,
                 'unit_price_cents' => $unitPriceCents,
                 'currency' => $attributes['currency'] ?? $product->currency,
                 'item_notes' => $attributes['item_notes'] ?? null,
@@ -111,7 +192,9 @@ class OrderWorkflowService
                 $option = $this->resolveProductOption($optionRow);
                 $optionQuantity = max(1, (int) ($optionRow['quantity'] ?? 1));
                 $priceDeltaCents = (int) ($optionRow['price_delta_cents'] ?? ($option?->price_delta_cents ?? 0));
-                $optionTotal = $priceDeltaCents * $optionQuantity;
+                $optionTotal = array_key_exists('total_price_cents', $optionRow)
+                    ? (int) $optionRow['total_price_cents']
+                    : $priceDeltaCents * $optionQuantity;
                 $optionsTotal += $optionTotal;
 
                 $item->options()->create([
@@ -134,6 +217,93 @@ class OrderWorkflowService
             $this->recalculateTotals($order);
 
             return $item->refresh();
+        });
+    }
+
+    /** @param array<string, mixed> $attributes */
+    public function updateItem(Order $order, OrderItem $item, Product $product, array $attributes, ?User $user = null): OrderItem
+    {
+        $this->assertItemsMutable($order);
+
+        return DB::transaction(function () use ($order, $item, $product, $attributes, $user): OrderItem {
+            $lockedItem = OrderItem::query()->where('order_id', $order->id)->whereKey($item->id)->lockForUpdate()->firstOrFail();
+            $this->assertNotDuplicatedIncludedComponent($order, $product, $attributes, (int) $lockedItem->id);
+            $before = $lockedItem->product_name.' - '.implode(', ', $lockedItem->options()->pluck('name')->all());
+            $this->writeItem($lockedItem, $product, $attributes);
+            $this->recalculateTotals($order);
+            $after = $lockedItem->product_name.' - '.implode(', ', $lockedItem->options()->pluck('name')->all());
+            $order->statusHistories()->create([
+                'user_id' => $user?->id,
+                'from_status' => $order->status,
+                'to_status' => $order->status,
+                'reason' => 'order_item_updated_manually',
+                'notes' => "Item {$lockedItem->product_name} atualizado manualmente: {$before} -> {$after}.",
+            ]);
+
+            return $lockedItem->refresh();
+        });
+    }
+
+    public function removeItem(Order $order, OrderItem $item, ?User $user = null): void
+    {
+        $this->assertItemsMutable($order);
+
+        DB::transaction(function () use ($order, $item, $user): void {
+            $lockedItem = OrderItem::query()->where('order_id', $order->id)->whereKey($item->id)->lockForUpdate()->firstOrFail();
+            $name = $lockedItem->product_name;
+            $lockedItem->delete();
+            $this->recalculateTotals($order);
+            $order->statusHistories()->create([
+                'user_id' => $user?->id,
+                'from_status' => $order->status,
+                'to_status' => $order->status,
+                'reason' => 'order_item_removed_manually',
+                'notes' => "Item {$name} removido manualmente.",
+            ]);
+        });
+    }
+
+    public function deleteEmptyDraft(Order $order): void
+    {
+        DB::transaction(function () use ($order): void {
+            $order = Order::query()
+                ->withCount([
+                    'items',
+                    'payments',
+                    'paymentProofs',
+                    'creditMovements',
+                    'deliveryQuotes',
+                    'fragments',
+                    'printJobs',
+                    'printJobEvents',
+                ])
+                ->whereKey($order->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($order->status !== Order::STATUS_DRAFT) {
+                throw new DomainException('Only empty draft orders can be deleted.');
+            }
+
+            if (
+                $order->items_count > 0
+                || $order->payments_count > 0
+                || $order->payment_proofs_count > 0
+                || $order->credit_movements_count > 0
+                || $order->delivery_quotes_count > 0
+                || $order->fragments_count > 0
+                || $order->print_jobs_count > 0
+                || $order->print_job_events_count > 0
+                || $order->conversation_id !== null
+                || $order->latest_print_job_id !== null
+                || (int) $order->total_cents !== 0
+                || (int) $order->amount_paid_cents !== 0
+                || (int) $order->credit_used_cents !== 0
+            ) {
+                throw new DomainException('Draft order has operational records and cannot be deleted.');
+            }
+
+            $order->delete();
         });
     }
 
@@ -177,14 +347,14 @@ class OrderWorkflowService
         array $metadata = [],
     ): Order {
         if (! in_array($status, Order::STATUSES, true)) {
-            throw new DomainException("Unsupported order status [{$status}].");
+            throw new DomainException('Status de pedido não suportado.');
         }
 
         return DB::transaction(function () use ($order, $status, $user, $reason, $notes, $metadata): Order {
             $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
 
-            if ($status === Order::STATUS_IN_PREPARATION) {
-                $this->assertCanAdvanceToPreparation($order);
+            if (! in_array($status, $this->validTransitions($order), true)) {
+                throw new DomainException('Esta mudança de status não está disponível para o pedido atual. Atualize a tela e tente novamente.');
             }
 
             $fromStatus = $order->status;
@@ -215,6 +385,94 @@ class OrderWorkflowService
         });
     }
 
+    /**
+     * @return list<string>
+     */
+    public function validTransitions(Order $order): array
+    {
+        $transitions = match ($order->status) {
+            Order::STATUS_DRAFT => [
+                Order::STATUS_AWAITING_CUSTOMER_CONFIRMATION,
+                Order::STATUS_CONFIRMED,
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_AWAITING_PAYMENT_PROOF,
+                Order::STATUS_PAYMENT_PROOF_RECEIVED,
+                Order::STATUS_PAYMENT_CONFIRMED,
+                Order::STATUS_PAYMENT_REJECTED,
+                Order::STATUS_READY_TO_PRINT,
+                Order::STATUS_PRINTED,
+                Order::STATUS_IN_PREPARATION,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_AWAITING_CUSTOMER_CONFIRMATION => [
+                Order::STATUS_CONFIRMED,
+                Order::STATUS_IN_PREPARATION,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_CONFIRMED => [
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_PAYMENT_CONFIRMED,
+                Order::STATUS_READY_TO_PRINT,
+                Order::STATUS_IN_PREPARATION,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_AWAITING_PAYMENT,
+            Order::STATUS_AWAITING_PAYMENT_PROOF,
+            Order::STATUS_PAYMENT_PROOF_RECEIVED,
+            Order::STATUS_PAYMENT_REJECTED => [
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_AWAITING_PAYMENT_PROOF,
+                Order::STATUS_PAYMENT_PROOF_RECEIVED,
+                Order::STATUS_PAYMENT_CONFIRMED,
+                Order::STATUS_PAYMENT_REJECTED,
+                Order::STATUS_IN_PREPARATION,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_PAYMENT_CONFIRMED => [
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_READY_TO_PRINT,
+                Order::STATUS_IN_PREPARATION,
+                Order::STATUS_CANCELLED,
+                ...($this->isCounterSale($order) ? [Order::STATUS_FINISHED] : []),
+            ],
+            Order::STATUS_READY_TO_PRINT => [
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_PRINTED,
+                Order::STATUS_IN_PREPARATION,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_PRINTED => [
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_IN_PREPARATION,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_IN_PREPARATION => [
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_READY_FOR_PICKUP,
+                Order::STATUS_FINISHED,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_READY_FOR_PICKUP => [
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_OUT_FOR_DELIVERY,
+                Order::STATUS_FINISHED,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_OUT_FOR_DELIVERY => [
+                Order::STATUS_AWAITING_PAYMENT,
+                Order::STATUS_FINISHED,
+                Order::STATUS_CANCELLED,
+            ],
+            Order::STATUS_FINISHED => $this->isCounterSale($order) ? [Order::STATUS_CANCELLED] : [],
+            default => [],
+        };
+
+        return array_values(array_filter(
+            $transitions,
+            fn (string $status): bool => $status !== $order->status,
+        ));
+    }
+
     public function recalculateTotals(Order $order): Order
     {
         $subtotal = (int) $order->items()->sum('total_price_cents');
@@ -235,21 +493,185 @@ class OrderWorkflowService
     public function assertEditable(Order $order): void
     {
         if (! $order->canBeEdited()) {
-            throw new DomainException('Order cannot be edited after printing, preparation, finalization or cancellation.');
+            throw new DomainException('Este pedido não pode mais ser editado no status atual.');
         }
     }
 
-    public function assertCanAdvanceToPreparation(Order $order): void
+    public function assertItemsMutable(Order $order): void
     {
-        if (! $order->print_required) {
+        $this->assertEditable($order);
+
+        if ($order->payments()->where('status', Payment::STATUS_CONFIRMED)->exists()) {
+            throw new DomainException('Este pedido ja possui pagamento confirmado. Anule ou revise o pagamento antes de alterar itens.');
+        }
+    }
+
+    /** @param array<string,mixed> $attributes */
+    private function writeItem(OrderItem $item, Product $product, array $attributes): void
+    {
+        $quantity = max(1, (int) ($attributes['quantity'] ?? 1));
+        $unitPriceCents = (int) ($attributes['unit_price_cents'] ?? ($product->base_price_cents ?? 0));
+        $item->forceFill([
+            'product_id' => $product->id, 'product_name' => $product->name, 'product_type' => $product->product_type,
+            'menu_rule_code' => $product->menu_rule_code, 'quantity' => $quantity,
+            'weight_grams' => $attributes['weight_grams'] ?? null, 'price_per_kg_cents' => $attributes['price_per_kg_cents'] ?? null,
+            'unit_price_cents' => $unitPriceCents,
+            'currency' => $attributes['currency'] ?? $product->currency, 'item_notes' => $attributes['item_notes'] ?? null,
+            'beneficiary_name' => $attributes['beneficiary_name'] ?? null, 'removed_ingredients' => $attributes['removed_ingredients'] ?? null,
+            'selected_components' => $attributes['selected_components'] ?? null,
+            'preferences' => is_array($attributes['preferences'] ?? null)
+                ? [...(is_array($item->preferences) ? $item->preferences : []), ...$attributes['preferences']]
+                : $item->preferences,
+        ])->save();
+        $item->options()->delete();
+        $optionsTotal = 0;
+        foreach ($attributes['options'] ?? [] as $optionRow) {
+            $option = $this->resolveProductOption($optionRow);
+            $quantityOption = max(1, (int) ($optionRow['quantity'] ?? 1));
+            $delta = (int) ($optionRow['price_delta_cents'] ?? ($option?->price_delta_cents ?? 0));
+            $total = array_key_exists('total_price_cents', $optionRow) ? (int) $optionRow['total_price_cents'] : $delta * $quantityOption;
+            $optionsTotal += $total;
+            $item->options()->create(['product_option_id' => $option?->id, 'name' => $optionRow['name'] ?? $option?->name ?? 'Opcao do item', 'option_type' => $optionRow['option_type'] ?? $option?->option_type ?? ProductOption::TYPE_ADDON, 'group_code' => $optionRow['group_code'] ?? $option?->group_code, 'quantity' => $quantityOption, 'price_delta_cents' => $delta, 'total_price_cents' => $total, 'metadata' => $optionRow['metadata'] ?? null]);
+        }
+        $item->forceFill(['options_total_cents' => $optionsTotal, 'total_price_cents' => ($unitPriceCents * $quantity) + $optionsTotal])->save();
+    }
+
+    /** @param array<string,mixed> $attributes */
+    private function assertNotDuplicatedIncludedComponent(Order $order, Product $product, array $attributes, ?int $exceptItemId = null): void
+    {
+        $unitPriceCents = (int) ($attributes['unit_price_cents'] ?? ($product->base_price_cents ?? 0));
+        $hasPaidOption = collect($attributes['options'] ?? [])->contains(function (array $option): bool {
+            return (int) ($option['total_price_cents'] ?? 0) > 0
+                || (int) ($option['price_delta_cents'] ?? 0) > 0
+                || data_get($option, 'metadata.addition_code') !== null;
+        });
+        if ($unitPriceCents !== 0 || $hasPaidOption) {
             return;
         }
 
-        if (in_array($order->print_status, Order::PREPARATION_PRINT_RELEASE_STATUSES, true)) {
+        $candidate = $this->componentIdentity((string) ($attributes['product_name'] ?? $product->name));
+        if ($candidate === '') {
             return;
         }
 
-        throw new DomainException('Order cannot move to preparation before ticket is printed or manually authorized.');
+        $items = OrderItem::query()
+            ->with('options')
+            ->where('order_id', $order->id)
+            ->when($exceptItemId !== null, fn ($query) => $query->where('id', '!=', $exceptItemId))
+            ->get();
+        $duplicatesIncludedComponent = $items->contains(function (OrderItem $item) use ($candidate): bool {
+            $included = collect(is_array($item->selected_components) ? $item->selected_components : [])
+                ->filter(fn (mixed $name): bool => is_string($name))
+                ->merge($item->options
+                    ->filter(fn ($option): bool => data_get($option->metadata, 'addition_code') === null
+                        && data_get($option->metadata, 'included_in_unit_price') === true
+                        && in_array(data_get($option->metadata, 'source'), ['daily_menu_component', 'product_group_component'], true))
+                    ->pluck('name'));
+
+            return $included->contains(fn (string $name): bool => $this->componentIdentity($name) === $candidate);
+        });
+
+        if ($duplicatesIncludedComponent) {
+            throw new DomainException('Componente ja incluido na marmita nao pode ser adicionado como item separado.');
+        }
+    }
+
+    private function componentIdentity(string $value): string
+    {
+        return Str::of($value)->ascii()->lower()->replaceMatches('/[^a-z0-9]+/', '')->toString();
+    }
+
+    /**
+     * Human-only operational override for real work that was completed without
+     * every intermediate click. The app route remains protected by orders.manage.
+     *
+     * @param  array<string, mixed>  $metadata
+     */
+    public function transitionOperationallyByHuman(
+        Order $order,
+        string $status,
+        ?User $user,
+        string $reason,
+        ?string $notes = null,
+        bool $pendingPaymentConfirmed = false,
+        array $metadata = [],
+    ): Order {
+        if (! in_array($status, [
+            Order::STATUS_IN_PREPARATION,
+            Order::STATUS_OUT_FOR_DELIVERY,
+            Order::STATUS_FINISHED,
+        ], true)) {
+            throw new DomainException('A ação operacional solicitada não é suportada.');
+        }
+
+        return DB::transaction(function () use ($order, $status, $user, $reason, $notes, $pendingPaymentConfirmed, $metadata): Order {
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $this->assertHumanActor($order, $user);
+
+            if ($order->status === Order::STATUS_CANCELLED) {
+                throw new DomainException('Pedido cancelado não pode receber esta ação.');
+            }
+
+            if ($order->status === $status || ($status === Order::STATUS_FINISHED && $order->status === Order::STATUS_FINISHED)) {
+                return $order;
+            }
+
+            if ($status === Order::STATUS_FINISHED
+                && (int) $order->amount_due_cents > 0
+                && ! $pendingPaymentConfirmed) {
+                throw new DomainException('Este pedido ainda possui pagamento pendente. Confirme o aviso para finalizar mesmo assim.');
+            }
+
+            $fromStatus = $order->status;
+            $order->forceFill([
+                'status' => $status,
+                ...$this->timestampFieldsFor($status),
+                'editing_locked_at' => $order->editing_locked_at ?? now(),
+                'editing_locked_reason' => $order->editing_locked_reason ?? "status_{$status}",
+            ])->save();
+
+            $order->statusHistories()->create([
+                'user_id' => $user?->id,
+                'from_status' => $fromStatus,
+                'to_status' => $status,
+                'reason' => $reason,
+                'notes' => $notes,
+                'metadata' => [
+                    'origin' => 'human_operational_override',
+                    'previous_status' => $fromStatus,
+                    'payment_status' => $order->payment_status,
+                    'amount_due_cents' => (int) $order->amount_due_cents,
+                    'pending_payment_confirmed' => $pendingPaymentConfirmed,
+                    ...$metadata,
+                ],
+            ]);
+
+            return $order->refresh();
+        });
+    }
+
+    public function finalizeByHuman(
+        Order $order,
+        ?User $user,
+        bool $pendingPaymentConfirmed = false,
+        ?string $notes = null,
+    ): Order {
+        return $this->transitionOperationallyByHuman(
+            $order,
+            Order::STATUS_FINISHED,
+            $user,
+            'human_order_finalized',
+            $notes ?? 'Pedido finalizado pela equipe na operação.',
+            $pendingPaymentConfirmed,
+            ['source' => 'orders_screen'],
+        );
+    }
+
+    private function assertHumanActor(Order $order, ?User $user): void
+    {
+        if ($user === null || (int) $user->company_id !== (int) $order->company_id) {
+            throw new DomainException('Esta ação exige uma pessoa autorizada do restaurante atual.');
+        }
     }
 
     private function buildCode(CarbonInterface $date, int $dailySequence): string
@@ -265,13 +687,23 @@ class OrderWorkflowService
         };
     }
 
-    private function resolveDate(mixed $date): CarbonInterface
+    private function isCounterSale(Order $order): bool
     {
+        return $order->origin_channel === Order::CHANNEL_COUNTER
+            && $order->fulfillment_type === Order::FULFILLMENT_COUNTER;
+    }
+
+    private function resolveDate(mixed $date, Company $company): CarbonInterface
+    {
+        $timezone = $company->setting?->timezone ?: config('app.timezone');
+
         if ($date instanceof CarbonInterface) {
-            return $date;
+            return CarbonImmutable::parse($date->toDateString(), $timezone);
         }
 
-        return $date ? CarbonImmutable::parse((string) $date) : CarbonImmutable::now();
+        return $date
+            ? CarbonImmutable::parse((string) $date, $timezone)
+            : CarbonImmutable::now($timezone);
     }
 
     /**

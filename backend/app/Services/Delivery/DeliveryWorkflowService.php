@@ -9,8 +9,10 @@ use App\Models\DeliverySetting;
 use App\Models\Order;
 use App\Models\User;
 use App\Services\Orders\OrderWorkflowService;
+use App\Services\WhatsApp\WhatsAppService;
 use DomainException;
 use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class DeliveryWorkflowService
 {
@@ -33,7 +35,9 @@ class DeliveryWorkflowService
         Order::PICKUP_STATUS_PICKED_UP,
     ];
 
-    public function __construct(private readonly OrderWorkflowService $orders) {}
+    public function __construct(
+        private readonly OrderWorkflowService $orders,
+    ) {}
 
     /**
      * @param  array<string, mixed>  $attributes
@@ -48,9 +52,14 @@ class DeliveryWorkflowService
             $distanceKm = $this->resolveDistanceKm($attributes['distance_km'] ?? null);
             $this->assertDistanceAllowed($distanceKm, $setting);
 
-            $pricePerKmCents = (int) ($attributes['price_per_km_cents'] ?? ($setting?->price_per_km_cents ?? DeliverySetting::DEFAULT_PRICE_PER_KM_CENTS));
-            $surchargePercent = (float) ($attributes['surcharge_percent'] ?? ($setting?->surcharge_percent ?? DeliverySetting::DEFAULT_SURCHARGE_PERCENT));
-            $calculation = $this->calculateFee($distanceKm, $pricePerKmCents, $surchargePercent, $setting?->minimum_fee_cents);
+            $pricePerKmCents = (int) ($setting?->price_per_km_cents ?? DeliverySetting::DEFAULT_PRICE_PER_KM_CENTS);
+            $surchargePercent = (float) ($setting?->surcharge_percent ?? DeliverySetting::DEFAULT_SURCHARGE_PERCENT);
+            $calculation = $attributes['pricing_result'] ?? $this->calculateFee(
+                $distanceKm,
+                $pricePerKmCents,
+                $surchargePercent,
+                $setting?->minimum_fee_cents,
+            );
             $address = $this->resolveAddress($order, $attributes);
             $addressSnapshot = $this->addressSnapshot($address, $attributes['delivery_address'] ?? null);
 
@@ -101,6 +110,49 @@ class DeliveryWorkflowService
         });
     }
 
+    /** @param array<string, mixed>|null $snapshot */
+    public function configureDeliveryAddress(
+        Order $order,
+        ?CustomerAddress $address = null,
+        ?array $snapshot = null,
+    ): Order {
+        return DB::transaction(function () use ($order, $address, $snapshot): Order {
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $this->orders->assertEditable($order);
+
+            if ($address !== null) {
+                if ((int) $address->company_id !== (int) $order->company_id
+                    || ($order->payer_customer_id !== null && (int) $address->customer_id !== (int) $order->payer_customer_id)) {
+                    throw new DomainException('O endereço selecionado não pertence ao cliente deste pedido.');
+                }
+            }
+
+            $resolvedSnapshot = $this->addressSnapshot($address, $snapshot);
+            if ($resolvedSnapshot === null || trim((string) ($resolvedSnapshot['street'] ?? $resolvedSnapshot['formatted_address'] ?? '')) === '') {
+                throw new DomainException('Informe um endereço de entrega válido.');
+            }
+
+            $order->forceFill([
+                'fulfillment_type' => Order::FULFILLMENT_DELIVERY,
+                'fulfillment_status' => Order::FULFILLMENT_STATUS_PENDING,
+                'delivery_status' => Order::DELIVERY_STATUS_ADDRESS_PENDING,
+                'pickup_status' => null,
+                'delivery_address_id' => $address?->id,
+                'delivery_distance_km' => null,
+                'delivery_fee_base_cents' => 0,
+                'delivery_fee_surcharge_cents' => 0,
+                'delivery_fee_cents' => 0,
+                'delivery_recipient_name' => $resolvedSnapshot['recipient_name'] ?? $order->customer_name_snapshot,
+                'delivery_recipient_phone' => $resolvedSnapshot['recipient_phone'] ?? $order->customer_phone_snapshot,
+                'delivery_reference' => $resolvedSnapshot['reference'] ?? null,
+                'delivery_address_snapshot' => $resolvedSnapshot,
+                'delivery_calculated_at' => null,
+            ])->save();
+
+            return $this->orders->recalculateTotals($order);
+        });
+    }
+
     /**
      * @param  array<string, mixed>  $attributes
      */
@@ -143,14 +195,36 @@ class DeliveryWorkflowService
         });
     }
 
-    public function updateDeliveryStatus(Order $order, string $deliveryStatus, ?User $user = null, ?string $notes = null): Order
-    {
-        return DB::transaction(function () use ($order, $deliveryStatus, $user, $notes): Order {
+    public function updateDeliveryStatus(
+        Order $order,
+        string $deliveryStatus,
+        ?User $user = null,
+        ?string $notes = null,
+        bool $pendingPaymentConfirmed = false,
+    ): Order {
+        return DB::transaction(function () use ($order, $deliveryStatus, $user, $notes, $pendingPaymentConfirmed): Order {
             $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
 
             if (! in_array($deliveryStatus, self::DELIVERY_STATUSES, true)) {
                 throw new DomainException("Unsupported delivery status [{$deliveryStatus}].");
             }
+
+            if ($deliveryStatus === Order::DELIVERY_STATUS_OUT_FOR_DELIVERY) {
+                if ($order->status === Order::STATUS_OUT_FOR_DELIVERY
+                    && $order->delivery_status === Order::DELIVERY_STATUS_OUT_FOR_DELIVERY) {
+                    return $order;
+                }
+            }
+
+            if ($deliveryStatus === Order::DELIVERY_STATUS_DELIVERED) {
+                if ($order->status === Order::STATUS_FINISHED
+                    && $order->delivery_status === Order::DELIVERY_STATUS_DELIVERED) {
+                    return $order;
+                }
+
+            }
+
+            $previousDeliveryStatus = $order->delivery_status;
 
             $order->forceFill([
                 'delivery_status' => $deliveryStatus,
@@ -158,14 +232,226 @@ class DeliveryWorkflowService
             ])->save();
 
             if ($deliveryStatus === Order::DELIVERY_STATUS_OUT_FOR_DELIVERY) {
-                return $this->orders->transitionTo($order, Order::STATUS_OUT_FOR_DELIVERY, $user, 'delivery_out', $notes);
+                return $this->orders->transitionOperationallyByHuman(
+                    $order,
+                    Order::STATUS_OUT_FOR_DELIVERY,
+                    $user,
+                    'delivery_out',
+                    $notes,
+                    metadata: ['previous_delivery_status' => $previousDeliveryStatus],
+                );
             }
 
             if ($deliveryStatus === Order::DELIVERY_STATUS_DELIVERED) {
-                return $this->orders->transitionTo($order, Order::STATUS_FINISHED, $user, 'delivery_finished', $notes);
+                return $this->orders->transitionOperationallyByHuman(
+                    $order,
+                    Order::STATUS_FINISHED,
+                    $user,
+                    'delivery_finished',
+                    $notes,
+                    pendingPaymentConfirmed: $pendingPaymentConfirmed,
+                    metadata: ['previous_delivery_status' => $previousDeliveryStatus, 'source' => 'deliveries_screen'],
+                );
             }
 
             return $order->refresh();
+        });
+    }
+
+    public function markReady(Order $order, ?User $user = null): Order
+    {
+        return DB::transaction(function () use ($order, $user): Order {
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+
+            if ($order->status === Order::STATUS_READY_FOR_PICKUP) {
+                return $order;
+            }
+
+            if ($order->status !== Order::STATUS_IN_PREPARATION) {
+                throw new DomainException('Somente pedidos em preparo podem ser marcados como prontos.');
+            }
+
+            $order->forceFill([
+                'pickup_status' => $order->fulfillment_type === Order::FULFILLMENT_DELIVERY ? null : Order::PICKUP_STATUS_READY,
+                'fulfillment_status' => $order->fulfillment_type === Order::FULFILLMENT_DELIVERY
+                    ? Order::FULFILLMENT_STATUS_DELIVERY_QUOTED
+                    : Order::FULFILLMENT_STATUS_READY_FOR_PICKUP,
+            ])->save();
+
+            return $this->orders->transitionTo($order, Order::STATUS_READY_FOR_PICKUP, $user, 'preparation_ready');
+        });
+    }
+
+    public function startDelivery(Order $order, ?User $user = null): Order
+    {
+        if ($order->fulfillment_type !== Order::FULFILLMENT_DELIVERY) {
+            throw new DomainException('Somente pedidos de entrega podem sair para entrega.');
+        }
+
+        if ($order->status === Order::STATUS_OUT_FOR_DELIVERY) {
+            return $order->refresh();
+        }
+
+        if (! $this->hasUsableAddressSnapshot($order->delivery_address_snapshot)) {
+            throw new DomainException('Aplique um endereço de entrega ao pedido antes de despachar.');
+        }
+
+        return $this->updateDeliveryStatus($order, Order::DELIVERY_STATUS_OUT_FOR_DELIVERY, $user, 'Entrega iniciada manualmente.');
+    }
+
+    public function markDelivered(Order $order, ?User $user = null, bool $pendingPaymentConfirmed = false): Order
+    {
+        if ($order->fulfillment_type !== Order::FULFILLMENT_DELIVERY) {
+            throw new DomainException('Use a confirmacao de retirada para este pedido.');
+        }
+
+        if ($order->status === Order::STATUS_FINISHED) {
+            return $order->refresh();
+        }
+
+        return $this->updateDeliveryStatus(
+            $order,
+            Order::DELIVERY_STATUS_DELIVERED,
+            $user,
+            'Entrega confirmada manualmente.',
+            $pendingPaymentConfirmed,
+        );
+    }
+
+    public function recoverableAddress(Order $order): ?CustomerAddress
+    {
+        if ($this->hasUsableAddressSnapshot($order->delivery_address_snapshot)) {
+            return null;
+        }
+
+        $order->loadMissing(['deliveryAddress', 'payerCustomer.addresses']);
+
+        if ($order->deliveryAddress !== null
+            && (int) $order->deliveryAddress->company_id === (int) $order->company_id
+            && ($order->payer_customer_id === null
+                || (int) $order->deliveryAddress->customer_id === (int) $order->payer_customer_id)
+            && $this->hasUsableAddressSnapshot($this->addressSnapshot($order->deliveryAddress))) {
+            return $order->deliveryAddress;
+        }
+
+        $candidates = $order->payerCustomer?->addresses
+            ?->filter(fn (CustomerAddress $address): bool => (int) $address->company_id === (int) $order->company_id
+                && $this->hasUsableAddressSnapshot($this->addressSnapshot($address)))
+            ->values() ?? collect();
+
+        return $candidates->count() === 1 ? $candidates->first() : null;
+    }
+
+    public function recoverDeliveryAddress(Order $order, ?User $user = null): Order
+    {
+        return DB::transaction(function () use ($order, $user): Order {
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+
+            if ($user === null || (int) $user->company_id !== (int) $order->company_id) {
+                throw new DomainException('Esta ação exige uma pessoa autorizada do restaurante atual.');
+            }
+
+            if ($order->fulfillment_type !== Order::FULFILLMENT_DELIVERY
+                || in_array($order->status, [Order::STATUS_FINISHED, Order::STATUS_CANCELLED], true)) {
+                throw new DomainException('Somente uma entrega ativa pode recuperar endereço.');
+            }
+
+            $address = $this->recoverableAddress($order);
+            if ($address === null) {
+                throw new DomainException('Não há um único endereço cadastrado aplicável a este pedido. Escolha o endereço manualmente.');
+            }
+
+            $snapshot = $this->addressSnapshot($address);
+            $order->forceFill([
+                'delivery_address_id' => $address->id,
+                'delivery_recipient_name' => $snapshot['recipient_name'] ?? $order->customer_name_snapshot,
+                'delivery_recipient_phone' => $snapshot['recipient_phone'] ?? $order->customer_phone_snapshot,
+                'delivery_reference' => $snapshot['reference'] ?? null,
+                'delivery_address_snapshot' => $snapshot,
+            ])->save();
+
+            $order->statusHistories()->create([
+                'user_id' => $user->id,
+                'from_status' => $order->status,
+                'to_status' => $order->status,
+                'reason' => 'delivery_address_recovered',
+                'notes' => 'Endereço cadastrado aplicado explicitamente ao pedido pela equipe.',
+                'metadata' => [
+                    'customer_address_id' => $address->id,
+                    'origin' => 'human_address_recovery',
+                ],
+            ]);
+
+            return $order->refresh();
+        });
+    }
+
+    /**
+     * Sends an optional operational notification after the delivery state was
+     * committed. The client reference is deliberately stable: retries reuse
+     * the canonical outbound record instead of creating a second message.
+     *
+     * @return array{sent: bool, warning: string|null}
+     */
+    public function notifyCustomer(Order $order, string $notification, WhatsAppService $whatsapp, ?User $user = null): array
+    {
+        $recipient = trim((string) ($order->delivery_recipient_phone ?? $order->customer_phone_snapshot));
+
+        if ($recipient === '') {
+            return ['sent' => false, 'warning' => 'Status registrado, mas não há telefone para avisar o cliente.'];
+        }
+
+        $message = match ($notification) {
+            'out_for_delivery' => "Seu pedido saiu para entrega! 🛵☀️\nDaqui a pouquinho ele chega até você 😊",
+            'delivered' => "Pedido entregue! 😊☀️\nMuito obrigado pela preferência. Esperamos que aproveite sua refeição! 💛\nEquipe de atendimento",
+            default => throw new DomainException('Aviso operacional não suportado.'),
+        };
+
+        try {
+            $delivery = $whatsapp->sendTextMessage(
+                $order->company()->firstOrFail(),
+                $recipient,
+                $message,
+                [
+                    'sender_type' => 'human',
+                    'sent_by_user_id' => $user?->id,
+                    'message_source' => 'delivery_workflow',
+                    'action_type' => "delivery_{$notification}",
+                    'client_reference' => "delivery-order-{$order->id}-{$notification}",
+                ],
+            );
+        } catch (Throwable) {
+            return ['sent' => false, 'warning' => 'Status registrado, mas não foi possível enviar o aviso ao cliente.'];
+        }
+
+        return $delivery->status === 'failed'
+            ? ['sent' => false, 'warning' => 'Status registrado, mas não foi possível enviar o aviso ao cliente.']
+            : ['sent' => true, 'warning' => null];
+    }
+
+    public function markPickedUp(Order $order, ?User $user = null): Order
+    {
+        return DB::transaction(function () use ($order, $user): Order {
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+
+            if ($order->fulfillment_type === Order::FULFILLMENT_DELIVERY) {
+                throw new DomainException('Pedidos de entrega devem ser concluidos como entregues.');
+            }
+
+            if ($order->status === Order::STATUS_FINISHED) {
+                return $order;
+            }
+
+            if ($order->status !== Order::STATUS_READY_FOR_PICKUP) {
+                throw new DomainException('O pedido precisa estar pronto para retirada antes da conclusao.');
+            }
+
+            $order->forceFill([
+                'pickup_status' => Order::PICKUP_STATUS_PICKED_UP,
+                'fulfillment_status' => Order::FULFILLMENT_STATUS_PICKED_UP,
+            ])->save();
+
+            return $this->orders->transitionTo($order, Order::STATUS_FINISHED, $user, 'pickup_completed');
         });
     }
 
@@ -254,7 +540,8 @@ class DeliveryWorkflowService
         if (($attributes['customer_address'] ?? null) instanceof CustomerAddress) {
             $address = $attributes['customer_address'];
 
-            if ((int) $address->company_id !== (int) $order->company_id) {
+            if ((int) $address->company_id !== (int) $order->company_id
+                || ($order->payer_customer_id !== null && (int) $address->customer_id !== (int) $order->payer_customer_id)) {
                 throw new DomainException('Delivery address must belong to the same company as the order.');
             }
 
@@ -269,7 +556,8 @@ class DeliveryWorkflowService
 
         $address = CustomerAddress::query()->findOrFail($addressId);
 
-        if ((int) $address->company_id !== (int) $order->company_id) {
+        if ((int) $address->company_id !== (int) $order->company_id
+            || ($order->payer_customer_id !== null && (int) $address->customer_id !== (int) $order->payer_customer_id)) {
             throw new DomainException('Delivery address must belong to the same company as the order.');
         }
 
@@ -280,7 +568,7 @@ class DeliveryWorkflowService
      * @param  array<string, mixed>|null  $fallback
      * @return array<string, mixed>|null
      */
-    private function addressSnapshot(?CustomerAddress $address, ?array $fallback): ?array
+    public function addressSnapshot(?CustomerAddress $address, ?array $fallback = null): ?array
     {
         if ($address === null) {
             return $fallback;
@@ -289,6 +577,7 @@ class DeliveryWorkflowService
         return [
             'label' => $address->label,
             'recipient_name' => $address->recipient_name,
+            'recipient_phone' => $address->recipient_phone,
             'postal_code' => $address->postal_code,
             'street' => $address->street,
             'number' => $address->number,
@@ -298,7 +587,16 @@ class DeliveryWorkflowService
             'state' => $address->state,
             'country_code' => $address->country_code,
             'reference' => $address->reference,
+            'latitude' => $address->latitude !== null ? (float) $address->latitude : null,
+            'longitude' => $address->longitude !== null ? (float) $address->longitude : null,
+            ...($fallback ?? []),
         ];
+    }
+
+    /** @param array<string, mixed>|null $snapshot */
+    private function hasUsableAddressSnapshot(?array $snapshot): bool
+    {
+        return trim((string) ($snapshot['street'] ?? $snapshot['formatted_address'] ?? '')) !== '';
     }
 
     private function fulfillmentStatusForDelivery(string $deliveryStatus): string

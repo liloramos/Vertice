@@ -44,7 +44,7 @@ class DashboardDemoCommand extends Command
         $action = (string) $this->argument('action');
         $company = Company::query()->firstOrCreate(
             ['slug' => (string) $this->option('company')],
-            ['name' => 'Restaurante Sol'],
+            ['name' => 'Vértice Demo'],
         );
 
         return match ($action) {
@@ -253,7 +253,7 @@ class DashboardDemoCommand extends Command
             [
                 'name' => 'Atendente Demo',
                 'company_id' => $company->id,
-                'password' => Hash::make('password'),
+                'password' => Hash::make(bin2hex(random_bytes(24))),
             ],
         );
 

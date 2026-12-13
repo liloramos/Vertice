@@ -12,14 +12,25 @@ class UserAccessSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment('local', 'testing')) {
+            throw new \RuntimeException('Contas de demonstração restritas ao ambiente local ou de testes.');
+        }
+
+        $password = app()->environment('testing')
+            ? bin2hex(random_bytes(24))
+            : (getenv('VERTICE_DEMO_PASSWORD') ?: $this->command?->secret('Defina a senha local das contas de demonstração (mínimo de 12 caracteres)'));
+        if (! is_string($password) || mb_strlen($password) < 12) {
+            throw new \RuntimeException('A senha local precisa de pelo menos 12 caracteres.');
+        }
+
         $company = Company::query()->firstOrCreate(
-            ['slug' => 'vertice'],
-            ['name' => 'Vertice'],
+            ['slug' => 'restaurante-sol'],
+            ['name' => 'Vértice Demo'],
         );
 
         $users = [
             [
-                'name' => 'Super Admin ChatBotCRM',
+                'name' => 'Administrador Vértice',
                 'email' => 'super.admin@example.test',
                 'company_id' => null,
                 'role' => Role::SUPER_ADMIN,
@@ -47,7 +58,7 @@ class UserAccessSeeder extends Seeder
                 [
                     ...$userData,
                     'email_verified_at' => now(),
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make($password),
                 ],
             );
 

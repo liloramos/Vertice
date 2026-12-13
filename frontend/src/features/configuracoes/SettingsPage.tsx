@@ -16,10 +16,10 @@ export function SettingsPage({ integrations, onNavigate, onOpenModal, variant }:
   if (variant === 'whatsapp') {
     return (
       <TechnicalIntegrationPage
-        description="Configuracao tecnica do provider e webhooks. Nao substitui a tela operacional de conversas."
+        description="Configuração técnica da integração e dos webhooks. Não substitui a tela operacional de conversas."
         integrations={integrations}
         onOpenModal={onOpenModal}
-        title="WhatsApp / API tecnico"
+        title="WhatsApp / API técnico"
       />
     )
   }
@@ -27,10 +27,10 @@ export function SettingsPage({ integrations, onNavigate, onOpenModal, variant }:
   if (variant === 'ia') {
     return (
       <TechnicalIntegrationPage
-        description="IA apoia o atendente, sugere respostas e pede confirmacao humana em ambiguidades."
+        description="IA apoia o atendente, sugere respostas e pede confirmação humana em ambiguidades."
         integrations={integrations}
         onOpenModal={onOpenModal}
-        title="IA e automacao"
+        title="IA e automação"
       />
     )
   }
@@ -38,23 +38,23 @@ export function SettingsPage({ integrations, onNavigate, onOpenModal, variant }:
   if (variant === 'perfil') {
     return (
       <PageContainer>
-        <PageHeader description="Preferencias do usuario, sessoes e seguranca de acesso." title="Perfil do usuario" />
+        <PageHeader description="Preferências do usuário, sessões e segurança de acesso." title="Perfil do usuário" />
         <div className="split-grid">
           <Card>
             <SectionTitle title="Administrador" />
             <div className="profile-summary">
               <span className="avatar avatar--lg">AD</span>
               <div>
-                <h2>Usuario administrativo</h2>
-                <p>Perfil operacional usado nesta sessao.</p>
+                <h2>Usuário administrativo</h2>
+                <p>Perfil demo para pré-visualização do CRM.</p>
               </div>
             </div>
           </Card>
           <Card>
-            <SectionTitle title="Seguranca" />
-            <p className="muted-text">Sessao, senha forte e autenticacao em duas etapas podem ser configuradas pela administracao.</p>
+            <SectionTitle title="Segurança" />
+            <p className="muted-text">Sessão local, senha forte e 2FA podem ser configurados pelo backend.</p>
             <Button icon="settings" variant="secondary">
-              Revisar seguranca
+              Revisar segurança
             </Button>
           </Card>
         </div>
@@ -67,43 +67,32 @@ export function SettingsPage({ integrations, onNavigate, onOpenModal, variant }:
       <PageHeader
         actions={
           <Button icon="plus" onClick={() => onOpenModal('add-user')} variant="primary">
-            Adicionar usuario
+            Adicionar usuário
           </Button>
         }
-        description="Hub de configuracoes gerais, usuarios, marca, impressao, WhatsApp e IA."
-        title="Configuracoes"
+        description="Configurações gerais, usuários, marca, impressão, WhatsApp e IA."
+        title="Configurações"
       />
 
       <div className="settings-grid">
         {[
-          ['Geral', 'Horario, operacao e padroes do restaurante.'],
-          ['Usuarios e permissoes', 'Perfis, papeis e acesso por modulo.'],
-          ['Aparencia e marca', 'Cores, logo e textos principais.'],
-          ['Impressao', 'Impressora, fila e previa HTML.'],
-          ['Pagamentos', 'Pix, comprovantes e credito do cliente.'],
-          ['Seguranca', 'Senha, sessoes e boas praticas.'],
+          ['Geral', 'Horário, operação e padrões do restaurante.'],
+          ['Usuários e permissões', 'Perfis, papéis e acesso por módulo.'],
+          ['Aparência e marca', 'Cores, logo e textos principais.'],
+          ['Impressão', 'Impressora, fila e prévia da comanda.'],
+          ['Pagamentos', 'Pix, comprovantes e crédito do cliente.'],
+          ['Segurança', 'Senha, sessões e boas práticas.'],
         ].map(([title, description]) => (
           <Card className="settings-card" key={title}>
             <SectionTitle title={title} />
             <p>{description}</p>
-            <Button icon="settings" variant="secondary">
+            <Button icon="settings" onClick={() => title === 'Geral' ? onNavigate('configuracoes-gerais') : title === 'Usuários e permissões' ? onNavigate('configuracoes-usuarios') : title === 'Aparência e marca' ? onNavigate('configuracoes-marca') : title === 'Impressão' ? onNavigate('configuracoes-impressao') : title === 'Pagamentos' ? onNavigate('configuracoes-pagamentos') : title === 'Segurança' ? onNavigate('configuracoes-seguranca') : undefined} variant="secondary">
               Abrir
             </Button>
           </Card>
         ))}
       </div>
 
-      <Card>
-        <SectionTitle eyebrow="Experiencia de acesso" title="Login e cadastro" />
-        <div className="inline-actions">
-          <Button icon="user" onClick={() => onNavigate('login')} variant="secondary">
-            Ver login
-          </Button>
-          <Button icon="plus" onClick={() => onNavigate('cadastro')} variant="secondary">
-            Ver cadastro
-          </Button>
-        </div>
-      </Card>
     </PageContainer>
   )
 }
@@ -121,7 +110,7 @@ function TechnicalIntegrationPage({ description, integrations, onOpenModal, titl
       <PageHeader
         actions={
           <Button icon="check" variant="primary">
-            Salvar alteracoes
+            Salvar alterações
           </Button>
         }
         description={description}
@@ -129,7 +118,7 @@ function TechnicalIntegrationPage({ description, integrations, onOpenModal, titl
       />
       <div className="split-grid">
         <Card>
-          <SectionTitle title="Status tecnico" />
+          <SectionTitle title="Status técnico" />
           <div className="integration-list">
             {integrations.map((integration) => (
               <div className="integration-item" key={integration.id}>
@@ -146,15 +135,15 @@ function TechnicalIntegrationPage({ description, integrations, onOpenModal, titl
           <SectionTitle title="Webhooks e credenciais" />
           <label>
             URL do webhook
-            <input placeholder="Configurada por variavel de ambiente segura" readOnly />
+            <input placeholder="Configurada por variável de ambiente segura" readOnly />
           </label>
           <label>
             Token
-            <input placeholder="Valor mascarado por seguranca" readOnly type="password" />
+            <input placeholder="Valor mascarado por segurança" readOnly type="password" />
           </label>
           <div className="inline-actions">
             <Button icon="arrow" onClick={() => onOpenModal('whatsapp-error')} variant="secondary">
-              Testar conexao
+              Testar conexão
             </Button>
             <Button icon="alert" onClick={() => onOpenModal('whatsapp-error')} variant="secondary">
               Simular erro

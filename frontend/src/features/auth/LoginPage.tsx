@@ -12,16 +12,15 @@ import {
 } from './LoginComponents'
 
 const LOCAL_DEMO_EMAIL = 'admin.gerente@example.test'
-const LOCAL_DEMO_PASSWORD = 'password'
 const ACCESS_ROLE_OPTIONS = [
   { label: 'Atendimento', value: 'atendente' },
   { label: 'Gerencia', value: 'gerente' },
-  { label: 'Cozinha / impressao', value: 'cozinha' },
+  { label: 'Cozinha / impressão', value: 'cozinha' },
 ]
 
 export function LoginPage() {
   const { error, login } = useAuth()
-  const [email, setEmail] = useState(LOCAL_DEMO_EMAIL)
+  const [email, setEmail] = useState(import.meta.env.DEV ? LOCAL_DEMO_EMAIL : '')
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -41,7 +40,7 @@ export function LoginPage() {
     try {
       await login(email, password, remember)
     } catch (loginError) {
-      setFormError(loginError instanceof Error ? loginError.message : 'Nao foi possivel entrar.')
+      setFormError(loginError instanceof Error ? loginError.message : 'Não foi possível entrar.')
     } finally {
       setIsSubmitting(false)
     }
@@ -56,7 +55,7 @@ export function LoginPage() {
       </div>
 
       <div className="auth-shell">
-        <section className="login-auth-panel auth-form-panel" aria-label="Acesso ao Vertice">
+        <section className="login-auth-panel auth-form-panel" aria-label="Acesso ao Vértice">
           <div className="login-auth-panel__inner">
             <BrandLogo />
 
@@ -65,11 +64,11 @@ export function LoginPage() {
               <p>
                 {mode === 'login'
                   ? 'Acesse sua conta para continuar.'
-                  : 'Solicite liberacao ao gerente para acessar o sistema com o perfil adequado.'}
+                  : 'Solicite liberação ao gerente para acessar o sistema com o perfil adequado.'}
               </p>
             </div>
 
-            <div className="login-tabs" role="tablist" aria-label="Acesso ao Vertice">
+            <div className="login-tabs" role="tablist" aria-label="Acesso ao CRM">
               <button
                 aria-selected={mode === 'login'}
                 className={mode === 'login' ? 'tab is-active' : 'tab'}
@@ -126,7 +125,7 @@ export function LoginPage() {
                       className="auth-link"
                       onClick={() => {
                         setFormError(null)
-                        setFormNotice('A redefinicao de senha deve ser solicitada ao gerente.')
+                        setFormNotice('Redefinicao de senha deve ser solicitada ao gerente neste MVP.')
                       }}
                       type="button"
                     >
@@ -153,11 +152,11 @@ export function LoginPage() {
                         className="auth-dev-button"
                         onClick={() => {
                           setEmail(LOCAL_DEMO_EMAIL)
-                          setPassword(LOCAL_DEMO_PASSWORD)
+                          setPassword('')
                         }}
                         variant="ghost"
                       >
-                        Preencher acesso local
+                        Preencher e-mail local
                       </Button>
                     ) : null}
                   </div>
@@ -175,7 +174,7 @@ export function LoginPage() {
                   />
                   <div className="auth-note">
                     <strong>Cadastro controlado</strong>
-                    <p>Nenhum usuario e criado automaticamente por esta tela. A liberacao real fica com perfil administrativo.</p>
+                    <p>Nenhum usuário é criado automaticamente por esta tela. A liberação real fica com perfil administrativo.</p>
                   </div>
                   <Button onClick={() => setMode('login')} variant="secondary">
                     Voltar ao login

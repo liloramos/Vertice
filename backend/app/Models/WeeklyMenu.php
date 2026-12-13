@@ -37,6 +37,11 @@ class WeeklyMenu extends Model
         return $this->hasMany(WeeklyMenuItem::class);
     }
 
+    public function componentItems(): HasMany
+    {
+        return $this->hasMany(WeeklyMenuComponentItem::class);
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);

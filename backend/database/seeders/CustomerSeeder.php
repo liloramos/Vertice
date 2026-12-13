@@ -15,7 +15,7 @@ class CustomerSeeder extends Seeder
     {
         $company = Company::query()->firstOrCreate(
             ['slug' => 'restaurante-sol'],
-            ['name' => 'Restaurante Sol'],
+            ['name' => 'Vértice Demo'],
         );
 
         Customer::query()->updateOrCreate(
@@ -26,7 +26,8 @@ class CustomerSeeder extends Seeder
             [
                 'name' => 'Cliente Exemplo',
                 'phone' => null,
-                'notes' => 'Cliente ficticio para seed local.',
+                'source_channel' => Customer::SOURCE_CHANNEL_DEMO,
+                'notes' => 'Cliente fictício para seed local.',
             ],
         );
     }
