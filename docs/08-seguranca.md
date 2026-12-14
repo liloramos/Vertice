@@ -2,6 +2,8 @@
 
 ## Antes de iniciar
 
+As orientações abaixo descrevem uma instalação acadêmica nova e isolada. Instalações locais podem ter configurações diferentes. Não distribua cópias desses ambientes.
+
 Use os exemplos versionados de [backend](../backend/.env.example) e [frontend](../frontend/.env.example). Guarde os valores reais apenas na configuração local ignorada. Em ambiente novo, gere a chave da aplicação e use credenciais exclusivas do PostgreSQL acadêmico.
 
 | Controle | Configuração de demonstração |
@@ -33,3 +35,27 @@ A impressão e os históricos podem carregar dados pessoais. Use clientes fictí
 [phpunit.xml](../backend/phpunit.xml) força SQLite em memória, `DB_URL` vazia, sessão e cache em memória e provedores simulados. [TestCase](../backend/tests/TestCase.php) utiliza a [guarda de banco](../backend/tests/Support/TestDatabaseSafetyGuard.php) e impede requisições do cliente HTTP do Laravel sem simulação. A guarda também admite bancos com sufixo de testes, mas esta execução usa exclusivamente SQLite. Não reutilize cache de configuração da aplicação na suíte.
 
 Reavalie os dois lockfiles npm e o lockfile Composer antes de distribuir o sistema. Os [resultados](evidencias/README.md) valem para as versões auditadas.
+
+## Revisão preliminar para publicação em 14/12/2026
+
+O recorte abrange a árvore de trabalho, os novos materiais e os 38 commits alcançáveis a partir de `b027617`. A comparação usa a referência local `origin/main` em `af346ef`, sem atualização pela rede. A busca por nomes de arquivos e padrões em conteúdo textual não abrange todas as referências remotas, mídias binárias ou cópias externas.
+
+| Arquivos e revisões | Providência |
+|---|---|
+| `.env` da raiz em `ac300be`, modificado em `635e557` e removido em `61cd2a3` | Confirmar a revogação ou rotação da credencial exposta em `ac300be`, inclusive onde possa ter sido reutilizada. A remoção posterior mantém o conteúdo acessível no histórico. O commit também integra a referência local `origin/main`. Avaliar separadamente a necessidade de saneamento antes de publicar. |
+| `backend/.env` e `frontend/.env` locais | Manter ignorados. Revisar restrições das chaves externas e o conteúdo gerado pelo Vite antes de distribuir qualquer compilação. Apenas modelos `.env.example` estão versionados na árvore atual. |
+| `backend/database/seeders/SolRestaurant*Seeder.php` e referências comerciais no catálogo | Validar autorização de divulgação de preços, cardápio, respostas e identidade de origem. Revisar também contatos de exemplo e identificação de autores em metadados. |
+| `docs/backlog/`, `bpmn/` e `imgs/` em revisões anteriores a `e9656cd`, inclusive `24cd955` | Revisar os planos internos, instruções para agentes, modelos e imagens históricos antes de tornar o histórico público. |
+| `backend/storage/`, `backend/vendor/`, `node_modules/`, caches e saídas de compilação | Manter arquivos locais fora da entrega. O inventário versionado não identificou dumps, logs operacionais, árvores de dependências instaladas ou arquivos temporários de execução. |
+
+A triagem não identificou outra chave de provedor confirmada na árvore atual. Antes da publicação, repetir a verificação sobre a revisão destinada ao envio, revisar as imagens manualmente e resolver as pendências com o responsável. Uma alteração de histórico exige decisão e autorização específicas.
+
+### Origem das pendências
+
+| Alcance | Constatação |
+|---|---|
+| Já presente no histórico de `origin/main` | Os commits `ac300be`, `635e557` e `61cd2a3` estão entre os 34 commits dessa referência. A árvore de `af346ef` também contém 55 arquivos em `docs/backlog/`, 7 em `bpmn/` e 52 em `imgs/`. A remoção posterior desses diretórios em `e9656cd` preserva as versões anteriores no Git. |
+| Quatro commits da branch após `af346ef` | `e9656cd` acrescentou 11 arquivos `SolRestaurant*Seeder.php` com conteúdo de catálogo e configuração a revisar. Os demais commits tratam de disponibilidade, testes acadêmicos e automação. A triagem não confirmou nova credencial operacional nesses commits. |
+| Materiais preparados na árvore de trabalho | A [galeria](assets/capturas/README.md) usa dados demonstrativos e inclui produtos e preços herdados. A captura com endereço e mapa ficou fora da entrega. Os [relatórios locais](evidencias/testes/README.md) foram conferidos quanto a caminhos pessoais. Os ZIPs e os originais externos permanecem fora da árvore. |
+
+**Publicação condicionada** à confirmação de revogação ou rotação da credencial histórica e à autorização de divulgação dos materiais comerciais. A referência local não confirma a situação atual do servidor remoto.

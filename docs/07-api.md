@@ -8,11 +8,12 @@ O cliente envia `Accept: application/json` e preserva cookies na mesma origem. A
 
 ## Operações selecionadas
 
-Os caminhos desta tabela têm prefixo `/api/app`. As chaves entre chaves indicam identificadores persistidos. Os exemplos omitem credenciais, cookies e tokens.
+Os caminhos desta tabela têm prefixo `/api/app`. Os parâmetros entre chaves representam identificadores persistidos. Os exemplos omitem credenciais, cookies e tokens.
 
 | Operação | Entrada essencial | Efeito ou saída |
 |---|---|---|
 | `GET /operational-snapshot` | Sessão | Dados operacionais da empresa para o painel |
+| `GET /menu/day` | Sessão e contexto da empresa | Cardápio estruturado usado na seleção de produtos do dia |
 | `GET /conversations/{conversation}` | Permissão de leitura | `data` com histórico e alertas. Recurso de outra empresa recebe 404 no controlador |
 | `POST /conversations/{conversation}/mode` | `mode` e `reason` opcional | Modo `manual`, `assisted` ou `automatic` |
 | `POST /orders/drafts` | Informar `payer_customer_id` válido ou `customer_name_snapshot`. O canal manual e a retirada são os padrões | 201 e pedido em `data` |
@@ -22,6 +23,10 @@ Os caminhos desta tabela têm prefixo `/api/app`. As chaves entre chaves indicam
 | `POST /orders/{order}/finalize` | `confirm_pending_payment` quando houver saldo | Encerramento condicionado às regras operacionais |
 | `GET /financial-overview` | `finance.view` e papel autorizado | Visão financeira |
 | `GET /reports/operational` | `reports.view` e papel autorizado | Indicadores do período |
+
+## Prévia HTML da comanda
+
+O [CT-ACA-005](09-testes.md#ct-aca-005) usa [`GET /orders/{order}/ticket/preview`](../backend/routes/web.php#L383), fora do prefixo `/api/app`. A rota exige sessão, conta ativa, verificação, acesso à empresa e `printing.view`. O [controlador](../backend/app/Http/Controllers/Printing/OrderTicketPreviewController.php) entrega HTML. A geração registra a prévia e mantém a impressão em aberto. A operação POST da tabela devolve JSON e segue outro contrato.
 
 ## Outros limites da API
 

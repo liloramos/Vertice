@@ -1,0 +1,24 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Autenticação e autorização", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+s [label="Início", shape=oval, style="filled", fillcolor="#eaf4ed"];
+in [label="Informar e-mail e senha", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+val [label="Credenciais válidas e usuário\nativo?", shape=diamond, style="filled", fillcolor="#fff4df"];
+no [label="Negar acesso", shape=box, style="filled,rounded", fillcolor="#fff4df"];
+sess [label="Criar sessão", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+co [label="Empresa e permissão autorizadas?", shape=diamond, style="filled", fillcolor="#fff4df"];
+den [label="Bloquear operação", shape=box, style="filled,rounded", fillcolor="#fff4df"];
+ok [label="Exibir área autorizada", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e [label="Fim", shape=oval, style="filled", fillcolor="#eaf4ed"];
+s -> in [];
+in -> val [];
+val -> no [label="Não"];
+no -> e [];
+val -> sess [label="Sim"];
+sess -> co [];
+co -> den [label="Não"];
+den -> e [];
+co -> ok [label="Sim"];
+ok -> e [];
+}

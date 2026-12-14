@@ -24,4 +24,4 @@ Na retirada, acompanhe a disponibilidade para coleta. Na entrega, valide o ender
 
 No balcão, consulte produtos elegíveis por unidade ou peso. É possível trabalhar com rascunho e finalizar posteriormente. Uma venda sem identificação dispensa o endereço de entrega. Para conciliar o período, compare pedidos com recebimentos confirmados no financeiro e com os indicadores do relatório, preservando a distinção entre venda e pagamento.
 
-As [rotas](07-api.md) permitem conferir cada etapa. Os [testes](09-testes.md) especificam seis recortes para a equipe.
+As [rotas](07-api.md) permitem conferir cada etapa. Para conferir a persistência, siga o [registro de uma venda de R$ 30,00](09-testes.md#ct-aca-003). A [confirmação de Pix de R$ 16,00](09-testes.md#ct-aca-004) e a [prévia de duas comandas](09-testes.md#ct-aca-005) usam pedidos independentes. A [transferência para um gerente](09-testes.md#ct-aca-006) parte de uma conversa sem venda criada.

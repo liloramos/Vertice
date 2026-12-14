@@ -1,5 +1,12 @@
-# Suíte acadêmica
+# Suíte Academic
 
-Os seis [cenários](../../../docs/09-testes.md) aguardam implementação manual. Criar classes terminadas em `Test.php` com `Tests\TestCase` e `RefreshDatabase`. A suíte vazia não comprova aprovação.
+Os seis [casos de integração](../../../docs/09-testes.md) exercitam autenticação, isolamento, registro do pedido, confirmação de pagamento, prévia da comanda e intervenção humana. Cada classe usa `Tests\TestCase` e `RefreshDatabase`.
 
-Em `backend`, executar `php vendor/bin/phpunit --testsuite Academic`. O PHPUnit força SQLite em memória e serviços simulados.
+Com as [dependências instaladas](../../../README.md#executar-os-seis-testes-acadêmicos), execute em `backend`.
+
+```powershell
+php vendor/bin/pint --test tests/Academic
+php vendor/bin/phpunit --testsuite Academic --testdox --fail-on-empty-test-suite --fail-on-skipped --fail-on-incomplete --fail-on-risky
+```
+
+A [configuração](../../phpunit.xml) usa SQLite em memória. Compare com os [resultados locais](../../../docs/evidencias/testes/README.md). As suítes Unit e Feature são independentes.

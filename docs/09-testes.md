@@ -1,66 +1,85 @@
-# 09. Validação acadêmica
+# 09. Testes acadêmicos
 
-**Os seis casos aguardam implementação manual, execução e revisão pela equipe.** Não há testes vazios contabilizados como aprovados. A responsabilidade individual de execução está por definir. A [suíte técnica](evidencias/README.md) é uma referência de regressão independente.
+A suíte `Academic` reúne seis testes de integração do backend. A equipe informou desenvolvimento assistido, revisão humana e aprovação individual e conjunta em `8a2cf28`. A repetição local em `b027617` confirmou os seis casos em conjunto. Consulte os [resultados por versão](evidencias/testes/README.md) e a [matriz de requisitos](10-rastreabilidade.md).
 
-## Preparação comum
+| Caso | Arquivo | Verificação central | Asserções |
+|---|---|---|---:|
+| [CT-ACA-001](#ct-aca-001) | [AuthenticationTest.php](../backend/tests/Academic/AuthenticationTest.php) | Sessão e senha inválida | 20 |
+| [CT-ACA-002](#ct-aca-002) | [CompanyIsolationTest.php](../backend/tests/Academic/CompanyIsolationTest.php) | Consulta entre empresas | 5 |
+| [CT-ACA-003](#ct-aca-003) | [OrderRegistrationTest.php](../backend/tests/Academic/OrderRegistrationTest.php) | Pedido e total | 10 |
+| [CT-ACA-004](#ct-aca-004) | [PaymentIdempotencyTest.php](../backend/tests/Academic/PaymentIdempotencyTest.php) | Repetição da confirmação de Pix | 10 |
+| [CT-ACA-005](#ct-aca-005) | [OrderTicketTest.php](../backend/tests/Academic/OrderTicketTest.php) | Separação das comandas | 19 |
+| [CT-ACA-006](#ct-aca-006) | [AiHumanHandoffTest.php](../backend/tests/Academic/AiHumanHandoffTest.php) | Alerta e intervenção humana | 14 |
+| **Total** | | **6 aprovados** | **78** |
 
-Em `backend/tests/Academic`, usar classes `*Test.php` derivadas de `Tests\TestCase` com `RefreshDatabase`. Construir dados sintéticos em cada caso. Usar o ambiente de [testes isolados](08-seguranca.md) e impedir qualquer requisição externa. Cada caso descreve preparação, ação e verificação. Os caminhos relativos começam em `/api/app`.
+As [figuras explicativas](evidencias/testes/figuras/README.md) apresentam as etapas dos cenários e a metodologia de automação. Os resultados medidos constam dos relatórios JUnit.
+
+## Reprodução
+
+Siga a [preparação do backend](../README.md#executar-os-seis-testes-acadêmicos). Em `backend`, o primeiro comando executa o conjunto e o segundo seleciona uma classe.
 
 ```powershell
-php vendor/bin/phpunit --filter test_phpunit_uses_the_isolated_in_memory_database
-php vendor/bin/phpunit --testsuite Academic
-php -d memory_limit=512M vendor/bin/phpunit --testsuite Unit,Feature
+php vendor/bin/phpunit --testsuite Academic --testdox --fail-on-empty-test-suite --fail-on-skipped --fail-on-incomplete --fail-on-risky
+php vendor/bin/phpunit --testsuite Academic --filter PaymentIdempotencyTest
 ```
 
-## CT-ACA-001 — Autenticação
+O [PHPUnit](../backend/phpunit.xml) força SQLite em memória. As classes usam `RefreshDatabase`, papéis e permissões de teste e dados criados em cada cenário. A [classe base](../backend/tests/TestCase.php) aplica a proteção de banco e bloqueia requisições HTTP externas sem simulação pelo cliente Laravel. As chamadas ao aplicativo passam pelo ambiente de teste do framework. Dispensa-se a carga de demonstração.
 
-RNE-014 · RF-001 · RNF-001
+## Cenários executados
 
-- **Preparar** uma empresa e conta ativa com endereço `operador@example.test`, papel autorizado e hash de senha gerada durante o teste. Começar sem sessão.
-- **Agir** com `POST /login`, informando e-mail e senha válida. Consultar `GET /session`, sair por `POST /logout` e tentar novo login com senha incorreta.
-- **Verificar** 200, `authenticated=true` e identidade da conta e da empresa corretas no primeiro acesso. Após logout, sessão ausente. Na tentativa inválida, esperar 422 com erro de `email`, usuário visitante e sessão protegida respondendo 401. O [teste técnico de sessão](../backend/tests/Feature/Auth/AppSessionTest.php) especifica o contrato.
+### CT-ACA-001
 
-## CT-ACA-002 — Isolamento entre empresas
+**Autenticação e encerramento de sessão** · RF-001 e RNF-001.
 
-RNE-002 e RNE-014 · RF-002 · RNF-001, RNF-002 e RNF-003
+Com um atendente de empresa identificada, e-mail sintético e senha gerada no teste, `POST /api/app/login` retorna 200 e identifica usuário e empresa. `GET /api/app/session` confirma a sessão. `POST /api/app/logout` retorna 200 e deixa o cliente sem autenticação. Nova tentativa de login com senha errada retorna 422 com erro em `email`. A consulta final de sessão retorna 401 e `authenticated=false`.
 
-- **Preparar** empresas A e B, clientes, conversas e mensagens diferentes. Autenticar funcionário ativo de A com `whatsapp.view`. Usar um marcador exclusivo no texto de B.
-- **Agir** com `GET /conversations/{conversation}`, primeiro com o identificador de A e depois com o de B.
-- **Verificar** 200 e `data.id` de A na primeira resposta. Na segunda, 404 sem o marcador, o nome nem o contato de B. Um 403 por falta de permissão impediria avaliar a comparação de empresa em `assertConversationBelongsToCompany`.
+### CT-ACA-002
 
-## CT-ACA-003 — Registro e cálculo
+**Isolamento entre empresas** · RNE-002, RF-002, RNF-001, RNF-002 e RNF-003.
 
-RNE-003 e RNE-004 · RF-008, RF-011 e RF-012 · RNF-004
+Um gerente da empresa A consulta duas conversas manuais associadas a clientes distintos, uma por empresa. `GET /api/app/conversations/{conversation}` retorna 200 e o identificador esperado para A. Para B, retorna 404 sem `data`. A conversa de B continua no banco. O recorte verifica acesso por identificador a conversas. Não percorre todos os papéis ou recursos.
 
-- **Preparar** funcionário de A e produto simples de A por 1.500 centavos, ativo e disponível no dia, sem grupos obrigatórios, adicionais, taxa ou ajustes. Fixar a data de disponibilidade.
-- **Agir** com `POST /orders/drafts` usando `customer_name_snapshot=Cliente Alfa`, `origin_channel=manual` e `fulfillment_type=pickup`. Guardar `data.id` da resposta 201. Em `POST /orders/{order}/items` enviar `product_id` da fixture e `quantity=2`.
-- **Verificar** 200, uma linha com duas unidades, `subtotal_cents` e `total_cents` iguais a 3.000, `amount_paid_cents=0` e `amount_due_cents=3000`. A apresentação converte para reais, portanto `data.total` deve representar 30. Repetir com quantidade zero deve retornar 422 e preservar os valores.
+### CT-ACA-003
 
-## CT-ACA-004 — Confirmação sem duplicidade
+**Pedido manual para retirada** · RNE-003, RNE-004, RF-008, RF-011, RF-012 e RNF-004.
 
-RNE-006, RNE-008 e RNE-015 · RF-014 e RF-015 · RNF-004
+O atendente usa um cliente cadastrado e um produto simples de R$ 15,00 em categoria ativa, com oferta semanal em todos os dias. `POST /api/app/orders/drafts` informa `payer_customer_id`, origem `manual` e modalidade `pickup`. A resposta 201 identifica o rascunho. `POST /api/app/orders/{order}/items` recebe o produto, quantidade 2 e a observação “Separar as refeições.” e retorna 200.
 
-- **Preparar** pedido de A de 3.000 centavos em `awaiting_payment`, Pix habilitado e operador ativo. Registrar uma única cobrança Pix por `PaymentWorkflowService::recordPayment` e associar evidência sintética por `attachProof`. Guardar os identificadores. Antes da confirmação o saldo devido continua integral.
-- **Agir** duas vezes com `POST /orders/{order}/payments/confirm`, `method=pix` e `amount_cents=3000`.
-- **Verificar** 200 e `data.paymentStatus=pago` nas duas respostas. Deve existir apenas o pagamento original, confirmado pelo usuário, com a mesma prova vinculada, total pago de 3.000 e saldo zero. Conferir que nenhum crédito extra foi gerado. O teste sequencial não prova exclusão mútua entre transações simultâneas.
+O teste confere empresa e pagador, um pedido, uma linha com duas unidades, preço unitário de 1.500 centavos, subtotal, total e saldo de 3.000 centavos e pagamento zero. Quantidade inválida, adicionais e frete ficam fora deste caso.
 
-## CT-ACA-005 — Pedido e comanda
+### CT-ACA-004
 
-RNE-011 · RF-018 · RNF-004
+**Confirmação idempotente de pagamento** · RNE-006, RNE-015, RF-014, RF-015 e RNF-004.
 
-- **Preparar** uma empresa com impressão configurada, funcionário com `printing.view` e dois pedidos elegíveis para prévia. Usar pagadores Alfa e Beta, produtos distintos e observações exclusivas, por exemplo “sem cebola” e “sem molho”.
-- **Agir** com `POST /orders/{order}/ticket-preview` para cada identificador. Não acionar o diálogo de impressão.
-- **Verificar** 200, `data.order.id` e identificadores de `data.preview.id` distintos entre as respostas. Consultar cada `PrintJob` por esse identificador e conferir `order_id` e `company_id`. O HTML deve conter o pagador, itens, quantidade e instrução correspondentes e excluir os marcadores do outro pedido. A prévia não comprova saída em papel.
+O gerente prepara um pedido com um item de R$ 16,00 usando `OrderWorkflowService`. `PaymentWorkflowService::recordPayment` registra um Pix pendente de 1.600 centavos. O valor pago ainda é zero. Duas chamadas consecutivas a `POST /api/app/orders/{order}/payments/confirm` enviam `method=pix` e `amount_cents=1600`. Ambas retornam 200 e `data.paymentStatus=pago`.
 
-## CT-ACA-006 — Falha de IA e intervenção humana
+Permanece um único pagamento, com o identificador original, confirmado pelo operador. O pedido fica com R$ 16,00 pagos e saldo zero. O valor positivo é uma condição do cenário. Não há envio de comprovante, conexão bancária, tentativa com valor inválido ou requisições concorrentes.
 
-RNE-013 · RF-006, RF-007 e RF-024 · RNF-009
+### CT-ACA-005
 
-- **Preparar** uma conversa `automatic`, última mensagem `inbound` atual sem evento anterior, operador com `whatsapp.view` e `whatsapp.manage` e versão de automação conhecida. Apenas na aplicação de teste, habilitar a avaliação em memória e `rollout=act_safe` para a empresa conforme `enableActSafe` do [teste de automação](../backend/tests/Feature/Ai/CopilotAutomationServiceTest.php). Manter transporte fake e `allow_auto_send=false`.
-- **Simular** em dois turnos independentes. No primeiro, associar ao contrato `ConversationCopilotProviderInterface` um dublê que lance exceção controlada em `analyze`. Usar texto ambíguo sem regra determinística e confirmar que o dublê foi chamado. Observar o tratamento de falha em `ConversationCopilotService`, inclusive `provider_failure` quando o caminho de recuperação semântica for utilizado. Uma clarificação recuperável pode ser a resposta.
-- **Provocar revisão** no outro turno, com mensagem atual e análise determinística de intenção `HUMAN_REQUEST`, `requires_human_review=true` e `draft_order.items` vazio. Para a transferência explícita, incluir `metadata.reply_source=explicit_handoff`, `metadata.handoff_reason=operational_exception` e uma resposta `suggested_reply` não vazia. Usar `FakeConversationCopilotProvider` com fixture ou controlar a saída de `ConversationCopilotService::analyze` no limite da política. Exercitar a entrada real `CopilotAutomationService::handle(messageId, expectedAutomationVersion)`. A chamada isolada ao endpoint de análise não exerce a decisão operacional.
-- **Verificar** evento com decisão de revisão, `human_review_required=true` e alerta `low_confidence_ai` associado à conversa e à mensagem. Conferir `data.alerts` via `GET /conversations/{conversation}`. Assumir com `POST /conversations/{conversation}/mode`, `mode=manual` e justificativa. Esperar 200 e `data.automationMode=manual` na nova consulta. Não aceitar confirmação financeira nem pedido indevido. Conferir atribuição ao operador, incremento de `automation_version` e resolução do alerta de transferência. Confirmar que o modo manual bloqueia nova atuação automática. Não exigir que qualquer exceção abra alerta imediatamente.
+**Prévia da comanda** · RNE-011, RF-018 e RNF-004.
 
-## Registro posterior
+O atendente prepara dois pedidos de retirada usando o serviço de pedidos. Os dados que devem permanecer separados são os seguintes.
 
-Para cada caso, registrar versão, ambiente, responsável, dados sintéticos, resultado observado, divergências e referência da execução. Evitar dados de sessão e conteúdo de conversas reais. Uma suíte sem casos descobertos permanece pendente.
+| Cliente | Item | Valor | Observação |
+|---|---|---:|---|
+| Cliente Ana | Refeição A | R$ 15,00 | Sem cebola. |
+| Cliente Bruno | Refeição B | R$ 20,00 | Sem tomate. |
+
+Para cada pedido, `GET /orders/{order}/ticket/preview` retorna 200. O HTML deve conter os dados correspondentes e excluir os do outro pedido.
+
+O teste confere dois registros em `print_jobs`, associados à empresa, ao respectivo pedido e ao solicitante, em estado `previewed`. As datas de impressão das vias e dos pedidos permanecem nulas. Esta rota web é diferente da operação JSON do painel. A impressão física exige avaliação separada.
+
+### CT-ACA-006
+
+**Transferência para atendimento humano** · RNE-013, RF-006, RF-007, RF-024 e RNF-009.
+
+Uma conversa automática na versão zero recebe uma mensagem sintética. O cenário habilita a política `act_safe` em ambiente isolado. Mockery substitui uma chamada a `ConversationCopilotService::analyze` por uma análise com intenção `UNKNOWN`, confiança zero, revisão obrigatória, resposta e itens vazios e indicação de indisponibilidade do provedor.
+
+O serviço real `CopilotAutomationService::handle` processa a análise. O teste verifica a decisão de revisão, a exigência de confirmação, a sinalização na conversa e o alerta aberto `low_confidence_ai`. Nenhum pedido, pagamento ou mensagem de saída é criado. O gerente assume com `POST /api/app/conversations/{conversation}/mode`, modo `manual` e justificativa. A resposta é 200. O teste confere a atribuição ao operador, a tomada de controle, a versão 1 e a resolução do alerta.
+
+O retorno simulado indica `PROVIDER_UNAVAILABLE` e `provider_failure`. A simulação começa no resultado da análise. O caso exercita decisão e transferência reais sem provocar uma falha de rede, medir a qualidade de um modelo externo ou enviar um turno posterior.
+
+## Alcance
+
+Os vínculos indicam aspectos observados em cada requisito. Por exemplo, RNF-004 aparece em verificações de persistência e consistência após operações bem-sucedidas. Recuperação de falhas e concorrência no PostgreSQL exigem outros experimentos. As 78 asserções não medem cobertura do código, usabilidade ou desempenho. Os resultados das suítes técnicas `Unit` e `Feature` têm [registro separado](evidencias/README.md).

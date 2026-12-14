@@ -1,0 +1,18 @@
+Projeto: Vertice
+Suite: Academic
+Data: 2026-12-14T05:14:29.8091963-03:00
+Commit: 8a2cf2836fd4a456fef6422b25ac6ae3429068dd
+Branch: feature/sync-restaurant-crm
+Banco de testes: SQLite em memoria
+Codigo de saida: 0
+
+Versao do PHP:
+PHP 8.4.13 (cli) (built: Sep 23 2025 14:36:17) (NTS Visual C++ 2022 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.4.13, Copyright (c) Zend Technologies
+
+Versao do PHPUnit:
+PHPUnit 12.5.28 by Sebastian Bergmann and contributors.
+
+
+Estado do repositorio:

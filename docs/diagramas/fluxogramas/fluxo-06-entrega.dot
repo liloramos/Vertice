@@ -1,0 +1,33 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Entrega e retirada", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+s [label="Início", shape=oval, style="filled", fillcolor="#eaf4ed"];
+d [label="Modalidade de atendimento?", shape=diamond, style="filled", fillcolor="#fff4df"];
+a [label="Selecionar ou cadastrar endereço", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+v [label="Endereço válido e autorizado?", shape=diamond, style="filled", fillcolor="#fff4df"];
+err [label="Corrigir endereço", shape=box, style="filled,rounded", fillcolor="#fff4df"];
+b [label="Calcular distância e taxa\ncadastrada", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+q [label="Cotação válida?", shape=diamond, style="filled", fillcolor="#fff4df"];
+m [label="Revisar ou ajustar distância\nautorizada", shape=box, style="filled,rounded", fillcolor="#f3f5f7"];
+c [label="Aceitar cotação e atualizar total", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+r [label="Organizar retirada", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+o [label="Registrar saída para entrega", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+p [label="Confirmar entrega ou retirada", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e [label="Fim", shape=oval, style="filled", fillcolor="#eaf4ed"];
+s -> d [];
+d -> a [label="Entrega"];
+d -> r [label="Retirada"];
+a -> v [];
+v -> err [label="Não"];
+err -> a [constraint=false];
+v -> b [label="Sim"];
+b -> q [];
+q -> m [label="Não"];
+m -> b [constraint=false];
+q -> c [label="Sim"];
+c -> o [];
+o -> p [];
+r -> p [];
+p -> e [];
+}

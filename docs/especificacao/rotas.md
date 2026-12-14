@@ -1,6 +1,6 @@
 # Inventário de rotas da aplicação
 
-Extração de `php artisan route:list --json` em 12/12/2026. Inclui rotas de controladores próprios, inclusive configurações auxiliares. Omite rotas do framework, closures e HEAD implícito. A lista mostra o middleware declarado. Restrições de domínio e vínculo de empresa também podem ser aplicadas no controlador e nos serviços.
+Extração de `php artisan route:list --json` em 12/12/2026. Em 14/12/2026, as 165 entradas foram conferidas novamente em `b027617` por método, caminho, ação e middleware. Inclui rotas de controladores próprios, inclusive configurações auxiliares. Omite rotas do framework, closures e HEAD implícito. A lista mostra o middleware declarado. Restrições de domínio e vínculo de empresa também podem ser aplicadas no controlador e nos serviços.
 
 | Método e caminho | Controlador | Middleware |
 |---|---|---|

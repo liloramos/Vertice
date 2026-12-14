@@ -1,6 +1,6 @@
 # 04. Requisitos
 
-Catálogo extraído da referência do PFC. As prioridades são as da especificação. O estado de implementação foi confrontado com o código na [matriz](10-rastreabilidade.md). A [validação acadêmica](09-testes.md) permanece aberta. A reprodução de um critério não indica que foi atendido.
+Catálogo extraído da referência do PFC. As prioridades são as da especificação. O estado de implementação foi confrontado com o código na [matriz](10-rastreabilidade.md). Os [seis casos acadêmicos](09-testes.md) foram executados localmente. A matriz delimita os aspectos verificados. A reprodução de um critério não indica que foi atendido.
 
 ## Requisitos funcionais
 

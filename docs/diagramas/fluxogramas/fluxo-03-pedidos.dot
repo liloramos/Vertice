@@ -1,0 +1,33 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Montagem e acompanhamento de pedidos", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+s [label="Início", shape=oval, style="filled", fillcolor="#eaf4ed"];
+a [label="Criar rascunho e definir\nmodalidade", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+b [label="Selecionar produto, quantidade e\nopções", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+v [label="Composição e disponibilidade\nválidas?", shape=diamond, style="filled", fillcolor="#fff4df"];
+err [label="Corrigir seleção", shape=box, style="filled,rounded", fillcolor="#fff4df"];
+c [label="Persistir item e recalcular total", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+more [label="Adicionar outro item?", shape=diamond, style="filled", fillcolor="#fff4df"];
+d [label="Revisar pedido e confirmar\nconforme regras", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e1 [label="Avançar estado operacional\npermitido", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+f [label="Saldo pendente ao encerrar?", shape=diamond, style="filled", fillcolor="#fff4df"];
+g [label="Confirmar encerramento\nexplicitamente", shape=box, style="filled,rounded", fillcolor="#f3f5f7"];
+h [label="Encerrar pedido", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e [label="Fim", shape=oval, style="filled", fillcolor="#eaf4ed"];
+s -> a [];
+a -> b [];
+b -> v [];
+v -> err [label="Não"];
+err -> b [constraint=false];
+v -> c [label="Sim"];
+c -> more [];
+more -> b [label="Sim",constraint=false];
+more -> d [label="Não"];
+d -> e1 [];
+e1 -> f [];
+f -> g [label="Sim"];
+f -> h [label="Não"];
+g -> h [label="Se autorizado"];
+h -> e [];
+}

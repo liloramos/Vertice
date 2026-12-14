@@ -101,3 +101,14 @@ jobs:
             --fail-on-risky \
             --log-junit reports/resultado-academico.xml \
             2>&1 | tee reports/resultado-academico.txt
+
+      - name: Publicar relatorios dos testes academicos
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: academic-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            backend/reports/ambiente.txt
+            backend/reports/resultado-academico.txt
+            backend/reports/resultado-academico.xml
+          if-no-files-found: warn

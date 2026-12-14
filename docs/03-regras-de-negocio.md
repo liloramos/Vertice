@@ -1,6 +1,6 @@
 # 03. Regras de negócio
 
-A referência do PFC estabelece as condições abaixo. As associações preservam a numeração original. A [matriz](10-rastreabilidade.md) aponta onde verificar cada regra. A existência de uma validação em um fluxo não garante sua aplicação por todas as entradas.
+A referência do PFC estabelece as condições abaixo. As associações preservam a numeração original. A [matriz](10-rastreabilidade.md) aponta onde verificar cada regra. Os [casos acadêmicos](09-testes.md) verificam condições específicas. Por exemplo, o CT-ACA-004 repete uma confirmação de Pix sem anexar comprovante e, por isso, não avalia RNE-008. A existência de uma validação em um fluxo não garante sua aplicação por todas as entradas.
 
 ### RNE-001
 
@@ -118,7 +118,7 @@ O perfil e as permissões individuais determinam as responsabilidades administra
 
 **Valores pendentes não equivalem a recebimentos confirmados.**
 
-O estado financeiro é independente do andamento operacional; os indicadores devem preservar essa distinção.
+O estado financeiro é independente do andamento operacional. Os indicadores devem preservar essa distinção.
 
 **Requisitos relacionados** — RF-013, 015, 023, 028
 
@@ -134,7 +134,7 @@ O valor é definido conforme a distância e a modalidade de preço configurada, 
 
 **Endereços são vinculados ao cliente e à empresa correspondentes.**
 
-Um pedido deve utilizar o endereço autorizado para aquele cliente; o histórico da venda deve ser preservado mesmo quando o cadastro mudar.
+Um pedido deve utilizar o endereço autorizado para aquele cliente. O histórico da venda deve ser preservado mesmo quando o cadastro mudar.
 
 **Requisitos relacionados** — RF-025, 026
 

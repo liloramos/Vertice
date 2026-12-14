@@ -1,6 +1,19 @@
-# Levantamento para modelagem
+# Diagramas acadêmicos do Vértice
 
-Este inventário antecede a escolha de notação, convenções e formato das figuras. Os exemplos do professor ainda precisam ser analisados. Não há diagramas definitivos nesta etapa.
+O [conjunto acadêmico em Draw.io](Vertice_Diagramas_Academicos.drawio) reúne 23 pranchas. O [DER físico revisado](banco-de-dados/DER_Fisico_Vertice_Revisado.drawio) acrescenta a vista integral e 11 recortes. A seleção usa exclusivamente o pacote revisado fornecido pela equipe.
+
+Escolha uma categoria para abrir o SVG ampliável, a imagem PNG quando disponível e os arquivos de edição. As classes e os fluxogramas têm fontes DOT para Graphviz. Os processos têm fontes BPMN. A modelagem descreve a solução e deve ser lida junto à [matriz](../10-rastreabilidade.md) e às [evidências de execução](../evidencias/README.md).
+
+## Organização das figuras
+
+- [Arquitetura](arquitetura/README.md)
+- [Banco de dados](banco-de-dados/README.md)
+- [Casos de uso](casos-de-uso/README.md)
+- [Classes](classes/README.md)
+- [BPMN](bpmn/README.md)
+- [Fluxogramas](fluxogramas/README.md)
+
+O material de origem referencia a especificação, a matriz e serviços da revisão `a817d8d`. Confira as [decisões da versão acadêmica](../02-arquitetura.md) ao interpretar integrações ou dados de demonstração. Para o documento institucional, mantenha legendas externas conforme o modelo da instituição.
 
 ## Fronteiras, atores e casos de uso
 

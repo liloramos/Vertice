@@ -1,0 +1,36 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Fluxo geral — Atendimento e venda", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+s [label="Início", shape=oval, style="filled", fillcolor="#eaf4ed"];
+ch [label="Canal de venda?", shape=diamond, style="filled", fillcolor="#fff4df"];
+wa [label="Receber mensagem e identificar\ncliente", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+bal [label="Abrir venda de balcão", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+p [label="Montar pedido e validar itens", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+mod [label="Entrega?", shape=diamond, style="filled", fillcolor="#fff4df"];
+d [label="Validar endereço e calcular taxa", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+r [label="Registrar venda e total", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+f [label="Controlar pagamento e saldo", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+i [label="Gerar comanda quando aplicável", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+o [label="Acompanhar preparo e entrega /\nretirada", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+c [label="Encerrar conforme regras", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e [label="Fim", shape=oval, style="filled", fillcolor="#eaf4ed"];
+{rank=same; wa;bal;}
+{rank=same; f;i;o;}
+s -> ch [];
+ch -> wa [label="WhatsApp"];
+ch -> bal [label="Balcão"];
+wa -> p [];
+bal -> p [];
+p -> mod [];
+mod -> d [label="Sim"];
+mod -> r [label="Não"];
+d -> r [];
+r -> f [];
+r -> i [];
+r -> o [];
+f -> c [];
+i -> c [];
+o -> c [];
+c -> e [];
+}

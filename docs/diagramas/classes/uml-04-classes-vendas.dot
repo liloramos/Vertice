@@ -1,0 +1,27 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Classes — Catálogo, pedidos e pagamentos", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+pr [label="{Product|id: bigint\ncategory_id: bigint\nbase_price_cents: int?\nis_active: bool}", shape=record, style="filled", fillcolor="#edf4fa"];
+pc [label="{ProductCategory|id: bigint\ncompany_id: bigint\nname: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+od [label="{Order|id: bigint\ncompany_id: bigint\nstatus: string\ntotal_cents: int\npayment_status: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+it [label="{OrderItem|id: bigint\norder_id: bigint\nproduct_id: bigint?\nquantity: int\ntotal_price_cents: int}", shape=record, style="filled", fillcolor="#edf4fa"];
+op [label="{OrderItemOption|id: bigint\norder_item_id: bigint\nname: string\nprice_delta_cents: int}", shape=record, style="filled", fillcolor="#edf4fa"];
+pa [label="{Payment|id: bigint\norder_id: bigint\nmethod: string\nstatus: string\namount_cents: int}", shape=record, style="filled", fillcolor="#edf4fa"];
+pf [label="{PaymentProof|id: bigint\npayment_id: bigint\nstatus: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+os [label="{OrderWorkflowService|+ createDraft(): Order\n+ addItem(): OrderItem\n+ recalculateTotals(): Order\n+ validTransitions(): array}", shape=record, style="filled", fillcolor="#edf4fa"];
+ps [label="{PaymentWorkflowService|+ recordPayment(): Payment\n+ attachProof(): PaymentProof\n+ confirmOrderPayment(): Payment\n+ voidPayment(): Payment}", shape=record, style="filled", fillcolor="#edf4fa"];
+{rank=same; pc;ps;}
+{rank=same; pr;os;}
+{rank=same; it;pa;}
+{rank=same; op;pf;}
+pc -> pr [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+od -> it [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+pr -> it [arrowhead=none,taillabel="0..1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+it -> op [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+od -> pa [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+pa -> pf [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+os -> od [style=dashed,arrowhead=vee];
+ps -> pa [style=dashed,arrowhead=vee];
+ps -> os [style=dashed,arrowhead=vee];
+}
