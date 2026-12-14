@@ -6,7 +6,7 @@ O Vértice nasceu da necessidade de manter o vínculo entre o atendimento, a ven
 
 | Data | Referência | Decisão ou entrega |
 |---|---|---|
-| 23/07/2026 | `cde2873` | Ajuste dos controles de navegação da barra lateral. |
+| 19/08/2026 | `cde2873` | Ajuste dos controles de navegação da barra lateral. |
 | 22/08/2026 | `031cae4` | Aplicação da identidade visual Vértice. |
 | 30/08/2026 | `f4ee030` | Estabilização do CRM e da automação no sistema de origem. |
 | 04/09/2026 | `af346ef` | Consolidação da base acadêmica inicial. |
