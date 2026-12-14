@@ -141,20 +141,15 @@ class Order extends Model
         self::STATUS_CANCELLED,
     ];
 
-    /**
-     * @var list<string>
-     */
-    public const PREPARATION_PRINT_RELEASE_STATUSES = [
-        self::PRINT_STATUS_PRINTED,
-        self::PRINT_STATUS_MANUAL_CONFIRMED,
-        self::PRINT_STATUS_WAIVED,
-    ];
-
     protected $fillable = [
         'company_id',
         'payer_customer_id',
+        'customer_name_snapshot',
+        'customer_phone_snapshot',
         'conversation_id',
         'created_by_user_id',
+        'seller_user_id',
+        'seller_name_snapshot',
         'recurring_order_reference_id',
         'delivery_address_id',
         'latest_print_job_id',
@@ -276,6 +271,11 @@ class Order extends Model
         return $this->belongsTo(User::class, 'created_by_user_id');
     }
 
+    public function seller(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'seller_user_id');
+    }
+
     public function recurringOrderReference(): BelongsTo
     {
         return $this->belongsTo(self::class, 'recurring_order_reference_id');
@@ -345,5 +345,26 @@ class Order extends Model
     {
         return $this->editing_locked_at === null
             && ! in_array($this->status, self::LOCKED_STATUSES, true);
+    }
+
+    public function hasConfirmedPrintEvidence(): bool
+    {
+        if ($this->printed_at !== null || in_array($this->print_status, [
+            self::PRINT_STATUS_PRINTED,
+            self::PRINT_STATUS_MANUAL_CONFIRMED,
+        ], true)) {
+            return true;
+        }
+
+        if ($this->relationLoaded('latestPrintJob') && in_array($this->latestPrintJob?->status, [
+            PrintJob::STATUS_PRINTED,
+            PrintJob::STATUS_MANUAL_CONFIRMED,
+        ], true)) {
+            return true;
+        }
+
+        return $this->printJobs()
+            ->whereIn('status', [PrintJob::STATUS_PRINTED, PrintJob::STATUS_MANUAL_CONFIRMED])
+            ->exists();
     }
 }

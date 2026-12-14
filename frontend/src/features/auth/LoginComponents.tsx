@@ -18,6 +18,9 @@ import {
 import { Button } from '../../components/ui/Button'
 
 const AUTH_ICON_STROKE = 1.85
+const AUTH_BRAND_ICON_SRC = '/favicon.svg'
+const HERO_BRAND_LOGO_SRC = '/favicon.svg'
+
 const authIcons = {
   lock: Lock,
   mail: Mail,
@@ -38,10 +41,10 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
   return (
     <div className={compact ? 'auth-brand auth-brand--compact' : 'auth-brand'}>
       <span className="auth-brand__halo">
-        <span aria-hidden="true" className="auth-brand__mark">V</span>
+        <img alt="" aria-hidden="true" decoding="async" src={AUTH_BRAND_ICON_SRC} />
       </span>
       <div>
-        <strong>Vertice</strong>
+        <strong>Vértice</strong>
         <small>CRM operacional</small>
       </div>
     </div>
@@ -302,7 +305,7 @@ type LoginHeroPanelProps = {
 
 export function LoginHeroPanel({ children }: LoginHeroPanelProps) {
   return (
-    <section className="login-hero-panel auth-hero-panel" aria-label="Resumo visual do Vertice">
+    <section className="login-hero-panel auth-hero-panel" aria-label="Resumo visual do CRM operacional">
       <div className="login-hero-panel__glow" />
       <div className="login-brand-composition" aria-hidden="true">
         <div className="login-brand-composition__mesh" />
@@ -315,7 +318,12 @@ export function LoginHeroPanel({ children }: LoginHeroPanelProps) {
           <circle cx="386" cy="190" r="4" />
           <circle cx="432" cy="348" r="4" />
         </svg>
-        <div className="login-brand-composition__logo">V</div>
+        <img
+          alt=""
+          className="login-brand-composition__logo"
+          decoding="async"
+          src={HERO_BRAND_LOGO_SRC}
+        />
         <div className="login-brand-composition__panel login-brand-composition__panel--dashboard">
           <LoginIcon IconComponent={LayoutDashboard} size={16} />
           <span />
@@ -360,12 +368,12 @@ export function LoginHeroPanel({ children }: LoginHeroPanelProps) {
       </div>
 
       <div className="login-hero-panel__copy">
-        <span className="eyebrow">Gestao operacional</span>
+        <span className="eyebrow">Gestão operacional</span>
         <h1>
-          <span>Operacao mais clara.</span>
+        <span>Operação mais clara.</span>
           <strong>Atendimento mais rapido.</strong>
         </h1>
-        <p>Organize pedidos, cardapio e comandas em uma rotina mais simples e visual.</p>
+        <p>Organize pedidos, cardápio e comandas em uma rotina mais simples e visual.</p>
         <span className="login-hero-panel__accent" />
       </div>
 
@@ -389,7 +397,7 @@ export function LoginSubmitButton({ isSubmitting }: LoginSubmitButtonProps) {
       ) : (
         <>
           <LoginIcon IconComponent={LogIn} />
-          Entrar no Vertice
+          Entrar no Vértice
         </>
       )}
     </Button>

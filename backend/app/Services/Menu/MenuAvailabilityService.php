@@ -3,6 +3,7 @@
 namespace App\Services\Menu;
 
 use App\Models\Company;
+use App\Models\CompanySetting;
 use App\Models\DailyMenuOptionOverride;
 use App\Models\DailyMenuOverride;
 use App\Models\Product;
@@ -17,7 +18,9 @@ class MenuAvailabilityService
     public function availableProducts(Company|int $company, ?CarbonInterface $date = null): Builder
     {
         $companyId = $company instanceof Company ? $company->id : $company;
-        $serviceDate = $date ?? now();
+        $serviceDate = $date ?? now($company instanceof Company
+            ? $company->setting?->timezone
+            : CompanySetting::where('company_id', $companyId)->value('timezone'));
         $availabilityDate = $serviceDate->toDateString();
         $dayKey = WeeklyMenuItem::DAY_KEYS[$serviceDate->dayOfWeek] ?? WeeklyMenuItem::DAY_EVERYDAY;
 
@@ -33,6 +36,22 @@ class MenuAvailabilityService
             ->where('status', DailyMenuOverride::STATUS_AVAILABLE)
             ->pluck('product_id');
 
+        $scheduled = static function (Builder $products) use ($companyId, $dayKey): void {
+            $products->whereHas('serviceDays', fn (Builder $days) => $days
+                ->where('company_id', $companyId)
+                ->where('service_day', $dayKey)
+                ->where('is_active', true));
+
+            // O vínculo legado "everyday" não pode reabrir um dia fora da escala.
+            $products->orWhere(function (Builder $legacy) use ($companyId, $dayKey): void {
+                $legacy->doesntHave('serviceDays')
+                    ->whereHas('weeklyMenuItems', fn (Builder $items) => $items
+                        ->where('is_available_by_default', true)
+                        ->whereIn('service_day', [WeeklyMenuItem::DAY_EVERYDAY, $dayKey])
+                        ->whereHas('weeklyMenu', fn (Builder $menu) => $menu->where('company_id', $companyId)->active()));
+            });
+        };
+
         return Product::query()
             ->with([
                 'category',
@@ -40,18 +59,11 @@ class MenuAvailabilityService
             ])
             ->where('company_id', $companyId)
             ->active()
-            ->whereHas('category', fn (Builder $query): Builder => $query->active())
+            ->whereHas('category', fn (Builder $query): Builder => $query->where('company_id', $companyId)->active())
             ->whereNotIn('id', $unavailableProductIds)
-            ->where(function (Builder $query) use ($availableOverrideProductIds, $dayKey): void {
+            ->where(function (Builder $query) use ($availableOverrideProductIds, $scheduled): void {
                 $query->whereIn('id', $availableOverrideProductIds)
-                    ->orWhere(function (Builder $query) use ($dayKey): void {
-                        $query->availableByDefault()
-                            ->whereHas('weeklyMenuItems', function (Builder $query) use ($dayKey): void {
-                                $query->where('is_available_by_default', true)
-                                    ->whereIn('service_day', [WeeklyMenuItem::DAY_EVERYDAY, $dayKey])
-                                    ->whereHas('weeklyMenu', fn (Builder $query): Builder => $query->active());
-                            });
-                    });
+                    ->orWhere(fn (Builder $defaults) => $defaults->availableByDefault()->where($scheduled));
             })
             ->orderBy('display_order')
             ->orderBy('name');

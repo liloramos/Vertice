@@ -19,7 +19,7 @@ class MenuAuditCommand extends Command
         {--restaurant=restaurante-sol : Company id or slug to audit}
         {--format=table : Output format: table or json}';
 
-    protected $description = 'Audit Sol Restaurante menu catalog data without changing records.';
+    protected $description = 'Compara o catálogo legado de opções simples, sem alterar registros.';
 
     public function handle(): int
     {
@@ -119,9 +119,10 @@ class MenuAuditCommand extends Command
                     'slug' => $company->slug,
                 ],
                 'official_sources' => [
-                    'docs/backlog/00_DOCUMENTO_MESTRE_CHATBOTCRM_SOL_RESTAURANTE_V1_8.md',
-                    'docs/backlog/modules/M03_CARDAPIO_PRODUTOS_DISPONIBILIDADE.md',
+                    'backend/app/Console/Commands/MenuAuditCommand.php::officialProducts',
+                    'backend/database/seeders/MenuSeeder.php',
                 ],
+                'catalog_model' => 'legacy_product_options',
                 'read_only' => true,
             ],
             'summary' => [

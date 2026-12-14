@@ -12,7 +12,7 @@ class WhatsAppSeeder extends Seeder
     {
         $company = Company::query()->firstOrCreate(
             ['slug' => 'restaurante-sol'],
-            ['name' => 'Restaurante Sol'],
+            ['name' => 'Vértice Demo'],
         );
 
         $company->whatsappAccounts()->updateOrCreate(

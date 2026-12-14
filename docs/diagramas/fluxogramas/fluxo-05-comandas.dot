@@ -1,0 +1,29 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Comandas e impressão", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+s [label="Pedido identificado", shape=oval, style="filled", fillcolor="#eaf4ed"];
+p [label="Gerar prévia da comanda", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+d [label="Imprimir ou dispensar?", shape=diamond, style="filled", fillcolor="#fff4df"];
+a [label="Registrar justificativa de\ndispensa", shape=box, style="filled,rounded", fillcolor="#f3f5f7"];
+b [label="Acionar impressão pelo navegador", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+c [label="Impressão confirmada?", shape=diamond, style="filled", fillcolor="#fff4df"];
+f [label="Registrar falha /\nindisponibilidade", shape=box, style="filled,rounded", fillcolor="#fff4df"];
+r [label="Solicitar nova via?", shape=diamond, style="filled", fillcolor="#fff4df"];
+ok [label="Registrar confirmação", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+h [label="Manter histórico de impressão", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e [label="Fim", shape=oval, style="filled", fillcolor="#eaf4ed"];
+s -> p [];
+p -> d [];
+d -> a [label="Dispensar"];
+d -> b [label="Imprimir"];
+a -> h [];
+b -> c [];
+c -> ok [label="Sim"];
+c -> f [label="Não"];
+f -> r [];
+r -> b [label="Sim",constraint=false];
+r -> h [label="Não"];
+ok -> h [];
+h -> e [];
+}

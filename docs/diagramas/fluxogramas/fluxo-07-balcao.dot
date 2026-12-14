@@ -1,0 +1,28 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Venda de balcão", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+s [label="Início", shape=oval, style="filled", fillcolor="#eaf4ed"];
+a [label="Abrir venda de balcão", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+b [label="Selecionar produtos e quantidade\n/ peso", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+c [label="Itens e preços válidos?", shape=diamond, style="filled", fillcolor="#fff4df"];
+x [label="Corrigir itens", shape=box, style="filled,rounded", fillcolor="#fff4df"];
+d [label="Calcular total da venda", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+id [label="Identificar cliente?", shape=diamond, style="filled", fillcolor="#fff4df"];
+u [label="Associar cliente autorizado", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+p [label="Selecionar forma de pagamento", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+f [label="Finalizar venda conforme regras", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e [label="Fim", shape=oval, style="filled", fillcolor="#eaf4ed"];
+s -> a [];
+a -> b [];
+b -> c [];
+c -> x [label="Não"];
+x -> b [constraint=false];
+c -> d [label="Sim"];
+d -> id [];
+id -> u [label="Sim"];
+id -> p [label="Não"];
+u -> p [];
+p -> f [];
+f -> e [];
+}

@@ -38,6 +38,11 @@ class Company extends Model
         return $this->hasMany(OperatingHour::class);
     }
 
+    public function operatingHourExceptions(): HasMany
+    {
+        return $this->hasMany(OperatingHourException::class);
+    }
+
     public function productCategories(): HasMany
     {
         return $this->hasMany(ProductCategory::class);
@@ -48,9 +53,34 @@ class Company extends Model
         return $this->hasMany(Product::class);
     }
 
+    public function productServiceDays(): HasMany
+    {
+        return $this->hasMany(ProductServiceDay::class);
+    }
+
+    public function comboItems(): HasMany
+    {
+        return $this->hasMany(ComboItem::class);
+    }
+
+    public function menuComponents(): HasMany
+    {
+        return $this->hasMany(MenuComponent::class);
+    }
+
+    public function productOptionGroups(): HasMany
+    {
+        return $this->hasMany(ProductOptionGroup::class);
+    }
+
     public function weeklyMenus(): HasMany
     {
         return $this->hasMany(WeeklyMenu::class);
+    }
+
+    public function weeklyMenuComponentItems(): HasMany
+    {
+        return $this->hasMany(WeeklyMenuComponentItem::class);
     }
 
     public function dailyMenuOverrides(): HasMany
@@ -61,6 +91,21 @@ class Company extends Model
     public function dailyMenuOptionOverrides(): HasMany
     {
         return $this->hasMany(DailyMenuOptionOverride::class);
+    }
+
+    public function dailyComponentAvailabilities(): HasMany
+    {
+        return $this->hasMany(DailyComponentAvailability::class);
+    }
+
+    public function dailyProductComponentOverrides(): HasMany
+    {
+        return $this->hasMany(DailyProductComponentOverride::class);
+    }
+
+    public function dailyMenuComponentAdjustments(): HasMany
+    {
+        return $this->hasMany(DailyMenuComponentAdjustment::class);
     }
 
     public function orders(): HasMany
@@ -146,5 +191,10 @@ class Company extends Model
     public function automationEvents(): HasMany
     {
         return $this->hasMany(AutomationEvent::class);
+    }
+
+    public function conversationQuickReplies(): HasMany
+    {
+        return $this->hasMany(ConversationQuickReply::class);
     }
 }

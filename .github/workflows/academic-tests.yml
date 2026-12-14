@@ -1,0 +1,114 @@
+name: Testes Academicos
+
+on:
+  push:
+    branches:
+      - main
+      - feature/sync-restaurant-crm
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  academic-tests:
+    name: Validacao academica do Vertice
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: backend
+        shell: bash
+
+    env:
+      APP_ENV: testing
+      APP_CONFIG_CACHE: bootstrap/cache/config-testing.php
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      DB_URL: ''
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      AI_PROVIDER: fake
+      AI_COPILOT_PROVIDER: fake
+      WHATSAPP_PROVIDER: fake
+      DELIVERY_MAPS_PROVIDER: fake
+      DEMO_DATA_ENABLED: 'false'
+
+    steps:
+      - name: Obter codigo-fonte
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_sqlite, sqlite3, dom, curl, fileinfo
+          tools: composer:v2
+          coverage: none
+
+      - name: Preparar ambiente de testes
+        run: |
+          cp .env.example .env
+
+          key=$(php -r 'echo "base64:".base64_encode(random_bytes(32));')
+
+          echo "::add-mask::$key"
+          echo "APP_KEY=$key" >> "$GITHUB_ENV"
+
+      - name: Instalar dependencias
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          composer check-platform-reqs
+
+      - name: Registrar ambiente de execucao
+        run: |
+          mkdir -p reports
+
+          {
+            echo "Projeto: Vertice"
+            echo "Suite: Academic"
+            echo "Commit: $GITHUB_SHA"
+            echo "Referencia: $GITHUB_REF"
+            echo "Execucao: $GITHUB_RUN_ID"
+            date -u
+            php --version
+            php vendor/bin/phpunit --version
+          } > reports/ambiente.txt
+
+      - name: Executar testes academicos
+        run: |
+          set -o pipefail
+
+          php vendor/bin/phpunit \
+            --testsuite Academic \
+            --testdox \
+            --colors=never \
+            --fail-on-empty-test-suite \
+            --fail-on-skipped \
+            --fail-on-incomplete \
+            --fail-on-risky \
+            --log-junit reports/resultado-academico.xml \
+            2>&1 | tee reports/resultado-academico.txt
+
+      - name: Publicar relatorios dos testes academicos
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: academic-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            backend/reports/ambiente.txt
+            backend/reports/resultado-academico.txt
+            backend/reports/resultado-academico.xml
+          if-no-files-found: warn

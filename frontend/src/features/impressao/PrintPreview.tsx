@@ -1,27 +1,31 @@
 import { Button } from '../../components/ui/Button'
 import { Card, SectionTitle } from '../../components/ui/Card'
-import { StatusBadge } from '../../components/ui/StatusBadge'
+import { Badge } from '../../components/ui/Badge'
 import type { Order } from '../../types/crm'
 import { formatCurrency } from '../../utils/formatters'
+import { getOrderOperationalState } from '../pedidos/orderOperationalState'
 
 type PrintPreviewProps = {
   order: Order
   onPreviewTicket: (orderId: string) => void
+  onPrintTicket: (orderId: string) => void
 }
 
-export function PrintPreview({ onPreviewTicket, order }: PrintPreviewProps) {
+export function PrintPreview({ onPreviewTicket, onPrintTicket, order }: PrintPreviewProps) {
+  const orderState = getOrderOperationalState(order)
+
   return (
     <Card className="print-panel">
       <SectionTitle
-        action={<StatusBadge status={order.printStatus} type="print" />}
+        action={<Badge tone={orderState.printBadge.tone}>{orderState.printBadge.label}</Badge>}
         eyebrow="Fluxo obrigatorio"
-        title="Comanda / previa de impressao"
+        title="Comanda / prévia de impressão"
       />
 
       <div className="print-panel__layout">
         <div className="receipt-preview" aria-label="Previa visual da comanda">
           <div className="receipt-preview__brand">
-            <strong>VERTICE</strong>
+            <strong>VÉRTICE</strong>
             <span>COMANDA DE PEDIDO</span>
           </div>
           <div className="receipt-row">
@@ -59,10 +63,10 @@ export function PrintPreview({ onPreviewTicket, order }: PrintPreviewProps) {
               <strong>
                 {item.quantity}x {item.name}
               </strong>
-              <span>Para: {item.beneficiary}</span>
+              {item.beneficiary ? <span>Para: {item.beneficiary}</span> : null}
               {item.additions.length > 0 ? <span>Opcoes: {item.additions.join(', ')}</span> : null}
               <span>Obs: {item.notes}</span>
-              <b>{formatCurrency(item.quantity * item.unitPrice)}</b>
+              <b>{formatCurrency(item.totalPrice ?? item.quantity * item.unitPrice)}</b>
             </div>
           ))}
           <hr />
@@ -71,7 +75,7 @@ export function PrintPreview({ onPreviewTicket, order }: PrintPreviewProps) {
             <strong>{formatCurrency(order.deliveryFee)}</strong>
           </div>
           <div className="receipt-row">
-            <span>Credito usado</span>
+            <span>Crédito usado</span>
             <strong>{formatCurrency(order.creditUsed)}</strong>
           </div>
           <div className="receipt-row">
@@ -87,7 +91,7 @@ export function PrintPreview({ onPreviewTicket, order }: PrintPreviewProps) {
             <strong>{formatCurrency(order.total)}</strong>
           </div>
           <p className="receipt-note">{order.generalNotes}</p>
-          <p className="receipt-note">Previa HTML. Impressao fisica real depende de confirmacao/configuracao.</p>
+          <p className="receipt-note">Prévia da comanda. A impressão física depende da configuração disponível.</p>
         </div>
 
         <div className="print-panel__side">
@@ -102,24 +106,32 @@ export function PrintPreview({ onPreviewTicket, order }: PrintPreviewProps) {
             <span>2</span>
             <div>
               <strong>Gerar comanda</strong>
-              <p>Previa HTML antes da impressao termica.</p>
+              <p>Prévia antes da impressão térmica.</p>
             </div>
           </div>
           <div className={order.printStatus === 'impresso' ? 'print-step is-done' : 'print-step'}>
             <span>3</span>
             <div>
               <strong>Imprimir antes do preparo</strong>
-              <p>Bloqueio operacional ate impressao ou autorizacao manual.</p>
+              <p>Bloqueio operacional até a impressão ou autorização manual.</p>
             </div>
           </div>
           <div className="print-actions">
-            <Button icon="printer" onClick={() => onPreviewTicket(order.id)} variant="primary">
+            <Button disabled={!orderState.canPrint} icon="printer" onClick={() => onPrintTicket(order.id)} variant="primary">
+              Imprimir comanda
+            </Button>
+            <Button disabled={!orderState.canPrint} icon="printer" onClick={() => onPreviewTicket(order.id)} variant="secondary">
               Gerar previa HTML
             </Button>
-            <Button icon="arrow" onClick={() => onPreviewTicket(order.id)} variant="secondary">
+            <Button disabled={!orderState.canPrint} icon="arrow" onClick={() => onPreviewTicket(order.id)} variant="ghost">
               Regerar previa
             </Button>
           </div>
+          {!orderState.canPrint ? (
+            <p className="muted-text">
+              {orderState.isCancelled ? 'Pedido cancelado não libera impressão operacional.' : 'Adicione itens antes de gerar a comanda.'}
+            </p>
+          ) : null}
         </div>
       </div>
     </Card>

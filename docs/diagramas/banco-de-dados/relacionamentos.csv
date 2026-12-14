@@ -1,0 +1,161 @@
+﻿constraint;tabela filha;coluna FK;tabela pai;coluna referenciada;pais por filho;filhos por pai;ação referencial
+ai_automation_settings_company_id_foreign;ai_automation_settings;company_id;companies;id;1;0..N;ON DELETE CASCADE
+ai_response_suggestions_company_id_foreign;ai_response_suggestions;company_id;companies;id;1;0..N;ON DELETE CASCADE
+ai_response_suggestions_conversation_id_foreign;ai_response_suggestions;conversation_id;conversations;id;1;0..N;ON DELETE CASCADE
+ai_response_suggestions_message_id_foreign;ai_response_suggestions;message_id;messages;id;0..1;0..N;ON DELETE SET NULL
+ai_response_suggestions_requested_by_user_id_foreign;ai_response_suggestions;requested_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+ai_response_suggestions_reviewed_by_user_id_foreign;ai_response_suggestions;reviewed_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+automation_events_ai_response_suggestion_id_foreign;automation_events;ai_response_suggestion_id;ai_response_suggestions;id;0..1;0..N;ON DELETE SET NULL
+automation_events_company_id_foreign;automation_events;company_id;companies;id;1;0..N;ON DELETE CASCADE
+automation_events_conversation_id_foreign;automation_events;conversation_id;conversations;id;0..1;0..N;ON DELETE SET NULL
+automation_events_created_by_user_id_foreign;automation_events;created_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+automation_events_message_id_foreign;automation_events;message_id;messages;id;0..1;0..N;ON DELETE SET NULL
+automation_events_order_id_foreign;automation_events;order_id;orders;id;0..1;0..N;ON DELETE SET NULL
+combo_items_combo_product_id_foreign;combo_items;combo_product_id;products;id;1;0..N;ON DELETE CASCADE
+combo_items_company_id_foreign;combo_items;company_id;companies;id;1;0..N;ON DELETE CASCADE
+combo_items_included_product_id_foreign;combo_items;included_product_id;products;id;1;0..N;ON DELETE CASCADE
+company_settings_company_id_foreign;company_settings;company_id;companies;id;1;0..1;ON DELETE CASCADE
+conversation_alerts_acknowledged_by_user_id_foreign;conversation_alerts;acknowledged_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+conversation_alerts_assigned_user_id_foreign;conversation_alerts;assigned_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+conversation_alerts_company_id_foreign;conversation_alerts;company_id;companies;id;1;0..N;ON DELETE CASCADE
+conversation_alerts_conversation_id_foreign;conversation_alerts;conversation_id;conversations;id;0..1;0..N;ON DELETE CASCADE
+conversation_alerts_message_id_foreign;conversation_alerts;message_id;messages;id;0..1;0..N;ON DELETE SET NULL
+conversation_alerts_order_id_foreign;conversation_alerts;order_id;orders;id;0..1;0..N;ON DELETE SET NULL
+conversation_alerts_payment_id_foreign;conversation_alerts;payment_id;payments;id;0..1;0..N;ON DELETE SET NULL
+conversation_alerts_payment_proof_id_foreign;conversation_alerts;payment_proof_id;payment_proofs;id;0..1;0..N;ON DELETE SET NULL
+conversation_alerts_resolved_by_user_id_foreign;conversation_alerts;resolved_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+conversation_quick_replies_company_id_foreign;conversation_quick_replies;company_id;companies;id;1;0..N;ON DELETE CASCADE
+conversation_quick_replies_created_by_foreign;conversation_quick_replies;created_by;users;id;0..1;0..N;ON DELETE SET NULL
+conversation_quick_replies_updated_by_foreign;conversation_quick_replies;updated_by;users;id;0..1;0..N;ON DELETE SET NULL
+conversations_active_order_id_foreign;conversations;active_order_id;orders;id;0..1;0..N;ON DELETE SET NULL
+conversations_assigned_user_id_foreign;conversations;assigned_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+conversations_company_id_foreign;conversations;company_id;companies;id;1;0..N;ON DELETE CASCADE
+conversations_customer_id_foreign;conversations;customer_id;customers;id;1;0..N;ON DELETE CASCADE
+conversations_manual_takeover_by_user_id_foreign;conversations;manual_takeover_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+conversations_pinned_by_user_id_foreign;conversations;pinned_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+customer_addresses_company_id_foreign;customer_addresses;company_id;companies;id;1;0..N;ON DELETE CASCADE
+customer_addresses_customer_id_foreign;customer_addresses;customer_id;customers;id;0..1;0..N;ON DELETE SET NULL
+customer_credit_movements_company_id_foreign;customer_credit_movements;company_id;companies;id;1;0..N;ON DELETE CASCADE
+customer_credit_movements_created_by_user_id_foreign;customer_credit_movements;created_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+customer_credit_movements_customer_id_foreign;customer_credit_movements;customer_id;customers;id;1;0..N;ON DELETE CASCADE
+customer_credit_movements_order_id_foreign;customer_credit_movements;order_id;orders;id;0..1;0..N;ON DELETE SET NULL
+customer_credit_movements_payment_id_foreign;customer_credit_movements;payment_id;payments;id;0..1;0..N;ON DELETE SET NULL
+customers_company_id_foreign;customers;company_id;companies;id;1;0..N;ON DELETE CASCADE
+daily_component_availability_company_id_foreign;daily_component_availability;company_id;companies;id;1;0..N;ON DELETE CASCADE
+daily_component_availability_marked_by_user_id_foreign;daily_component_availability;marked_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+daily_component_availability_menu_component_id_foreign;daily_component_availability;menu_component_id;menu_components;id;1;0..N;ON DELETE CASCADE
+daily_component_availability_replacement_component_id_foreign;daily_component_availability;replacement_component_id;menu_components;id;0..1;0..N;ON DELETE SET NULL
+daily_menu_component_adjustments_company_id_foreign;daily_menu_component_adjustments;company_id;companies;id;1;0..N;ON DELETE CASCADE
+daily_menu_component_adjustments_marked_by_user_id_foreign;daily_menu_component_adjustments;marked_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+daily_menu_component_adjustments_menu_component_id_foreign;daily_menu_component_adjustments;menu_component_id;menu_components;id;1;0..N;ON DELETE CASCADE
+daily_menu_option_overrides_company_id_foreign;daily_menu_option_overrides;company_id;companies;id;1;0..N;ON DELETE CASCADE
+daily_menu_option_overrides_marked_by_user_id_foreign;daily_menu_option_overrides;marked_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+daily_menu_option_overrides_product_option_id_foreign;daily_menu_option_overrides;product_option_id;product_options;id;1;0..N;ON DELETE CASCADE
+daily_menu_overrides_company_id_foreign;daily_menu_overrides;company_id;companies;id;1;0..N;ON DELETE CASCADE
+daily_menu_overrides_marked_by_user_id_foreign;daily_menu_overrides;marked_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+daily_menu_overrides_product_id_foreign;daily_menu_overrides;product_id;products;id;1;0..N;ON DELETE CASCADE
+daily_menu_overrides_replacement_product_id_foreign;daily_menu_overrides;replacement_product_id;products;id;0..1;0..N;ON DELETE SET NULL
+daily_product_component_overrides_company_id_foreign;daily_product_component_overrides;company_id;companies;id;1;0..N;ON DELETE CASCADE
+daily_product_component_overrides_marked_by_user_id_foreign;daily_product_component_overrides;marked_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+daily_product_component_overrides_menu_component_id_foreign;daily_product_component_overrides;menu_component_id;menu_components;id;1;0..N;ON DELETE CASCADE
+daily_product_component_overrides_product_id_foreign;daily_product_component_overrides;product_id;products;id;1;0..N;ON DELETE CASCADE
+delivery_quotes_company_id_foreign;delivery_quotes;company_id;companies;id;1;0..N;ON DELETE CASCADE
+delivery_quotes_customer_address_id_foreign;delivery_quotes;customer_address_id;customer_addresses;id;0..1;0..N;ON DELETE SET NULL
+delivery_quotes_delivery_setting_id_foreign;delivery_quotes;delivery_setting_id;delivery_settings;id;0..1;0..N;ON DELETE SET NULL
+delivery_quotes_order_id_foreign;delivery_quotes;order_id;orders;id;1;0..N;ON DELETE CASCADE
+delivery_quotes_quoted_by_user_id_foreign;delivery_quotes;quoted_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+delivery_settings_company_id_foreign;delivery_settings;company_id;companies;id;1;0..1;ON DELETE CASCADE
+menu_components_company_id_foreign;menu_components;company_id;companies;id;1;0..N;ON DELETE CASCADE
+messages_conversation_id_foreign;messages;conversation_id;conversations;id;1;0..N;ON DELETE CASCADE
+messages_hidden_by_user_id_foreign;messages;hidden_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+messages_pinned_by_user_id_foreign;messages;pinned_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+messages_reply_to_message_id_foreign;messages;reply_to_message_id;messages;id;0..1;0..N;ON DELETE SET NULL
+operating_hour_exceptions_company_id_foreign;operating_hour_exceptions;company_id;companies;id;1;0..N;ON DELETE CASCADE
+operating_hours_company_id_foreign;operating_hours;company_id;companies;id;1;0..N;ON DELETE CASCADE
+order_fragments_conversation_id_foreign;order_fragments;conversation_id;conversations;id;0..1;0..N;ON DELETE SET NULL
+order_fragments_created_by_user_id_foreign;order_fragments;created_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+order_fragments_message_id_foreign;order_fragments;message_id;messages;id;0..1;0..N;ON DELETE SET NULL
+order_fragments_order_id_foreign;order_fragments;order_id;orders;id;1;0..N;ON DELETE CASCADE
+order_item_options_order_item_id_foreign;order_item_options;order_item_id;order_items;id;1;0..N;ON DELETE CASCADE
+order_item_options_product_option_id_foreign;order_item_options;product_option_id;product_options;id;0..1;0..N;ON DELETE SET NULL
+order_items_order_id_foreign;order_items;order_id;orders;id;1;0..N;ON DELETE CASCADE
+order_items_product_id_foreign;order_items;product_id;products;id;0..1;0..N;ON DELETE SET NULL
+order_status_histories_order_id_foreign;order_status_histories;order_id;orders;id;1;0..N;ON DELETE CASCADE
+order_status_histories_user_id_foreign;order_status_histories;user_id;users;id;0..1;0..N;ON DELETE SET NULL
+orders_company_id_foreign;orders;company_id;companies;id;1;0..N;ON DELETE CASCADE
+orders_conversation_id_foreign;orders;conversation_id;conversations;id;0..1;0..N;ON DELETE SET NULL
+orders_created_by_user_id_foreign;orders;created_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+orders_delivery_address_id_foreign;orders;delivery_address_id;customer_addresses;id;0..1;0..N;ON DELETE SET NULL
+orders_latest_print_job_id_foreign;orders;latest_print_job_id;print_jobs;id;0..1;0..N;ON DELETE SET NULL
+orders_payer_customer_id_foreign;orders;payer_customer_id;customers;id;0..1;0..N;ON DELETE SET NULL
+orders_print_waived_by_user_id_foreign;orders;print_waived_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+orders_recurring_order_reference_id_foreign;orders;recurring_order_reference_id;orders;id;0..1;0..N;ON DELETE SET NULL
+orders_seller_user_id_foreign;orders;seller_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+passkeys_user_id_foreign;passkeys;user_id;users;id;1;0..N;ON DELETE CASCADE
+payment_proofs_order_id_foreign;payment_proofs;order_id;orders;id;1;0..N;ON DELETE CASCADE
+payment_proofs_payment_id_foreign;payment_proofs;payment_id;payments;id;1;0..N;ON DELETE CASCADE
+payment_proofs_uploaded_by_user_id_foreign;payment_proofs;uploaded_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+payments_company_id_foreign;payments;company_id;companies;id;1;0..N;ON DELETE CASCADE
+payments_confirmed_by_user_id_foreign;payments;confirmed_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+payments_created_by_user_id_foreign;payments;created_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+payments_customer_id_foreign;payments;customer_id;customers;id;0..1;0..N;ON DELETE SET NULL
+payments_order_id_foreign;payments;order_id;orders;id;1;0..N;ON DELETE CASCADE
+payments_rejected_by_user_id_foreign;payments;rejected_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+payments_voided_by_user_id_foreign;payments;voided_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+permission_role_permission_id_foreign;permission_role;permission_id;permissions;id;1;0..N;ON DELETE CASCADE
+permission_role_role_id_foreign;permission_role;role_id;roles;id;1;0..N;ON DELETE CASCADE
+permission_user_permission_id_foreign;permission_user;permission_id;permissions;id;1;0..N;ON DELETE CASCADE
+permission_user_user_id_foreign;permission_user;user_id;users;id;1;0..N;ON DELETE CASCADE
+print_job_events_company_id_foreign;print_job_events;company_id;companies;id;1;0..N;ON DELETE CASCADE
+print_job_events_order_id_foreign;print_job_events;order_id;orders;id;1;0..N;ON DELETE CASCADE
+print_job_events_print_job_id_foreign;print_job_events;print_job_id;print_jobs;id;0..1;0..N;ON DELETE SET NULL
+print_job_events_user_id_foreign;print_job_events;user_id;users;id;0..1;0..N;ON DELETE SET NULL
+print_jobs_company_id_foreign;print_jobs;company_id;companies;id;1;0..N;ON DELETE CASCADE
+print_jobs_order_id_foreign;print_jobs;order_id;orders;id;1;0..N;ON DELETE CASCADE
+print_jobs_parent_print_job_id_foreign;print_jobs;parent_print_job_id;print_jobs;id;0..1;0..N;ON DELETE SET NULL
+print_jobs_printed_by_user_id_foreign;print_jobs;printed_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+print_jobs_printer_setting_id_foreign;print_jobs;printer_setting_id;printer_settings;id;0..1;0..N;ON DELETE SET NULL
+print_jobs_receipt_template_id_foreign;print_jobs;receipt_template_id;receipt_templates;id;0..1;0..N;ON DELETE SET NULL
+print_jobs_requested_by_user_id_foreign;print_jobs;requested_by_user_id;users;id;0..1;0..N;ON DELETE SET NULL
+printer_settings_company_id_foreign;printer_settings;company_id;companies;id;1;0..N;ON DELETE CASCADE
+product_categories_company_id_foreign;product_categories;company_id;companies;id;1;0..N;ON DELETE CASCADE
+product_group_components_menu_component_id_foreign;product_group_components;menu_component_id;menu_components;id;1;0..N;ON DELETE CASCADE
+product_group_components_product_option_group_id_foreign;product_group_components;product_option_group_id;product_option_groups;id;1;0..N;ON DELETE CASCADE
+product_group_products_product_option_group_id_foreign;product_group_products;product_option_group_id;product_option_groups;id;1;0..N;ON DELETE CASCADE
+product_group_products_selectable_product_id_foreign;product_group_products;selectable_product_id;products;id;1;0..N;ON DELETE CASCADE
+product_option_groups_company_id_foreign;product_option_groups;company_id;companies;id;1;0..N;ON DELETE CASCADE
+product_option_groups_product_id_foreign;product_option_groups;product_id;products;id;1;0..N;ON DELETE CASCADE
+product_options_company_id_foreign;product_options;company_id;companies;id;1;0..N;ON DELETE CASCADE
+product_options_product_id_foreign;product_options;product_id;products;id;0..1;0..N;ON DELETE CASCADE
+product_service_days_company_id_foreign;product_service_days;company_id;companies;id;1;0..N;ON DELETE CASCADE
+product_service_days_product_id_foreign;product_service_days;product_id;products;id;1;0..N;ON DELETE CASCADE
+products_category_id_foreign;products;category_id;product_categories;id;1;0..N;ON DELETE CASCADE
+products_company_id_foreign;products;company_id;companies;id;1;0..N;ON DELETE CASCADE
+receipt_templates_company_id_foreign;receipt_templates;company_id;companies;id;1;0..N;ON DELETE CASCADE
+restaurant_profiles_company_id_foreign;restaurant_profiles;company_id;companies;id;1;0..1;ON DELETE CASCADE
+role_user_role_id_foreign;role_user;role_id;roles;id;1;0..N;ON DELETE CASCADE
+role_user_user_id_foreign;role_user;user_id;users;id;1;0..N;ON DELETE CASCADE
+support_tickets_company_id_foreign;support_tickets;company_id;companies;id;1;0..N;ON DELETE CASCADE
+support_tickets_related_customer_id_foreign;support_tickets;related_customer_id;customers;id;0..1;0..N;ON DELETE SET NULL
+support_tickets_related_order_id_foreign;support_tickets;related_order_id;orders;id;0..1;0..N;ON DELETE SET NULL
+support_tickets_user_id_foreign;support_tickets;user_id;users;id;1;0..N;ON DELETE CASCADE
+users_company_id_foreign;users;company_id;companies;id;0..1;0..N;ON DELETE SET NULL
+weekly_menu_component_items_company_id_foreign;weekly_menu_component_items;company_id;companies;id;1;0..N;ON DELETE CASCADE
+weekly_menu_component_items_menu_component_id_foreign;weekly_menu_component_items;menu_component_id;menu_components;id;1;0..N;ON DELETE CASCADE
+weekly_menu_component_items_weekly_menu_id_foreign;weekly_menu_component_items;weekly_menu_id;weekly_menus;id;1;0..N;ON DELETE CASCADE
+weekly_menu_items_product_id_foreign;weekly_menu_items;product_id;products;id;1;0..N;ON DELETE CASCADE
+weekly_menu_items_weekly_menu_id_foreign;weekly_menu_items;weekly_menu_id;weekly_menus;id;1;0..N;ON DELETE CASCADE
+weekly_menus_company_id_foreign;weekly_menus;company_id;companies;id;1;0..N;ON DELETE CASCADE
+whatsapp_accounts_company_id_foreign;whatsapp_accounts;company_id;companies;id;1;0..N;ON DELETE CASCADE
+whatsapp_media_files_company_id_foreign;whatsapp_media_files;company_id;companies;id;1;0..N;ON DELETE CASCADE
+whatsapp_media_files_message_id_foreign;whatsapp_media_files;message_id;messages;id;0..1;0..N;ON DELETE SET NULL
+whatsapp_media_files_whatsapp_account_id_foreign;whatsapp_media_files;whatsapp_account_id;whatsapp_accounts;id;0..1;0..N;ON DELETE SET NULL
+whatsapp_media_files_whatsapp_webhook_event_id_foreign;whatsapp_media_files;whatsapp_webhook_event_id;whatsapp_webhook_events;id;0..1;0..N;ON DELETE SET NULL
+whatsapp_message_deliveries_company_id_foreign;whatsapp_message_deliveries;company_id;companies;id;1;0..N;ON DELETE CASCADE
+whatsapp_message_deliveries_conversation_id_foreign;whatsapp_message_deliveries;conversation_id;conversations;id;0..1;0..N;ON DELETE SET NULL
+whatsapp_message_deliveries_message_id_foreign;whatsapp_message_deliveries;message_id;messages;id;0..1;0..N;ON DELETE SET NULL
+whatsapp_message_deliveries_whatsapp_account_id_foreign;whatsapp_message_deliveries;whatsapp_account_id;whatsapp_accounts;id;0..1;0..N;ON DELETE SET NULL
+whatsapp_sticker_favorites_company_id_foreign;whatsapp_sticker_favorites;company_id;companies;id;1;0..N;ON DELETE CASCADE
+whatsapp_sticker_favorites_whatsapp_media_file_id_foreign;whatsapp_sticker_favorites;whatsapp_media_file_id;whatsapp_media_files;id;0..1;0..N;ON DELETE SET NULL
+whatsapp_webhook_events_company_id_foreign;whatsapp_webhook_events;company_id;companies;id;0..1;0..N;ON DELETE SET NULL
+whatsapp_webhook_events_whatsapp_account_id_foreign;whatsapp_webhook_events;whatsapp_account_id;whatsapp_accounts;id;0..1;0..N;ON DELETE SET NULL

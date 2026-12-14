@@ -14,16 +14,16 @@ export function AuthPreviewPage({ mode }: AuthPreviewPageProps) {
   return (
     <PageContainer>
       <PageHeader
-        description="Previa visual publica seguindo a identidade escura premium do Vertice."
+        description="Previa visual publica seguindo o mesmo tema escuro premium do CRM."
         title={isSignup ? 'Cadastro' : 'Login'}
       />
       <div className="auth-preview">
         <Card className="auth-panel" tone="glow">
-          <span className="eyebrow">Vertice</span>
-          <h2>{isSignup ? 'Criar acesso operacional' : 'Entrar no Vertice'}</h2>
+          <span className="eyebrow">Vértice</span>
+          <h2>{isSignup ? 'Criar acesso operacional' : 'Entrar no Vértice'}</h2>
           <label>
             Nome
-            <input placeholder={isSignup ? 'Usuario administrativo' : 'usuario@exemplo.local'} />
+            <input placeholder={isSignup ? 'Usuário administrativo' : 'usuario@exemplo.local'} />
           </label>
           {isSignup ? (
             <label>
@@ -43,8 +43,8 @@ export function AuthPreviewPage({ mode }: AuthPreviewPageProps) {
           </Button>
         </Card>
         <Card className="auth-side">
-          <h2>Operacao sem ruído</h2>
-          <p>Atendimento, pedidos, pagamento e impressao em um fluxo unico para a equipe.</p>
+          <h2>Operação sem ruído</h2>
+          <p>Atendimento, pedidos, pagamento e impressão em um fluxo único para a equipe.</p>
           <div className="auth-side__steps">
             <span>Atendimento</span>
             <span>Conferencia</span>

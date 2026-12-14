@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Concerns;
 
 use App\Models\Company;
 use App\Models\Order;
+use App\Models\Role;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -18,6 +19,8 @@ trait ResolvesOperationalCompany
         if ($user->company_id !== null) {
             return Company::query()->whereKey($user->company_id)->firstOrFail();
         }
+
+        abort_unless($user->hasRole(Role::SUPER_ADMIN), Response::HTTP_FORBIDDEN);
 
         return Company::query()
             ->where('slug', $request->string('company', 'restaurante-sol')->toString())

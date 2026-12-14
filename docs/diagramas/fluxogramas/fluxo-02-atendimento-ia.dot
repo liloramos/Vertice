@@ -1,0 +1,33 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Atendimento por WhatsApp e IA", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+s [label="Mensagem recebida", shape=oval, style="filled", fillcolor="#eaf4ed"];
+w [label="Identificar conta, empresa e\ncliente", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+d [label="Evento já processado?", shape=diamond, style="filled", fillcolor="#fff4df"];
+dup [label="Ignorar repetição", shape=box, style="filled,rounded", fillcolor="#f3f5f7"];
+m [label="Registrar conversa e mensagem", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+a [label="Automação habilitada e\nautorizada?", shape=diamond, style="filled", fillcolor="#fff4df"];
+h [label="Atendente conduz conversa", shape=box, style="filled,rounded", fillcolor="#f3f5f7"];
+i [label="Interpretar contexto e cardápio", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+v [label="Ação segura e permitida?", shape=diamond, style="filled", fillcolor="#fff4df"];
+ok [label="Gerar sugestão ou executar ação\nautorizada", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+f [label="Sinalizar revisão humana", shape=box, style="filled,rounded", fillcolor="#fff4df"];
+r [label="Registrar resultado e manter\nhistórico", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e [label="Fim do tratamento da mensagem", shape=oval, style="filled", fillcolor="#eaf4ed"];
+s -> w [];
+w -> d [];
+d -> dup [label="Sim"];
+d -> m [label="Não"];
+dup -> e [];
+m -> a [];
+a -> h [label="Não"];
+a -> i [label="Sim"];
+i -> v [];
+v -> ok [label="Sim"];
+v -> f [label="Não / falha"];
+f -> h [];
+ok -> r [];
+h -> r [];
+r -> e [];
+}

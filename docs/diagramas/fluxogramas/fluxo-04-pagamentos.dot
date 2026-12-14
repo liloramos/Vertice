@@ -1,0 +1,31 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Registro e confirmação de pagamentos", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+s [label="Início", shape=oval, style="filled", fillcolor="#eaf4ed"];
+a [label="Selecionar pedido, método e valor", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+v [label="Valor positivo e operação válida?", shape=diamond, style="filled", fillcolor="#fff4df"];
+err [label="Rejeitar operação", shape=box, style="filled,rounded", fillcolor="#fff4df"];
+b [label="Registrar ou localizar cobrança", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+p [label="Comprovante recebido?", shape=diamond, style="filled", fillcolor="#fff4df"];
+c [label="Vincular evidência à cobrança", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+d [label="Recebimento conferido e\nautorizado?", shape=diamond, style="filled", fillcolor="#fff4df"];
+pend [label="Manter pendente ou rejeitar", shape=box, style="filled,rounded", fillcolor="#f3f5f7"];
+e1 [label="Confirmar sem duplicar\nrecebimento", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+f [label="Atualizar saldo e histórico", shape=box, style="filled,rounded", fillcolor="#edf4fa"];
+e [label="Fim", shape=oval, style="filled", fillcolor="#eaf4ed"];
+s -> a [];
+a -> v [];
+v -> err [label="Não"];
+err -> e [];
+v -> b [label="Sim"];
+b -> p [];
+p -> c [label="Sim"];
+p -> d [label="Não"];
+c -> d [];
+d -> pend [label="Não"];
+d -> e1 [label="Sim"];
+pend -> f [];
+e1 -> f [];
+f -> e [];
+}

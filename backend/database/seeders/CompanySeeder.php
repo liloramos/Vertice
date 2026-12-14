@@ -13,8 +13,8 @@ class CompanySeeder extends Seeder
     public function run(): void
     {
         Company::query()->updateOrCreate(
-            ['slug' => 'vertice'],
-            ['name' => 'Vertice'],
+            ['slug' => 'restaurante-sol'],
+            ['name' => 'Vértice Demo'],
         );
     }
 }

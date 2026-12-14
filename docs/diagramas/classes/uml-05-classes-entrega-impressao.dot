@@ -1,0 +1,24 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Classes — Entrega e impressão", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+od [label="{Order|id: bigint\nstatus: string\nfulfillment_type: string?\nprint_status: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+cu [label="{Customer|id: bigint\ncompany_id: bigint}", shape=record, style="filled", fillcolor="#edf4fa"];
+ad [label="{CustomerAddress|id: bigint\ncustomer_id: bigint?\nstreet: string?\nis_default: bool}", shape=record, style="filled", fillcolor="#edf4fa"];
+dq [label="{DeliveryQuote|id: bigint\norder_id: bigint\ndelivery_fee_cents: int\nstatus: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+pj [label="{PrintJob|id: bigint\norder_id: bigint\nstatus: string\ncopy_number: smallint}", shape=record, style="filled", fillcolor="#edf4fa"];
+ev [label="{PrintJobEvent|id: bigint\nprint_job_id: bigint?\nevent_type: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+ds [label="{DeliveryWorkflowService|+ quoteDelivery(): DeliveryQuote\n+ acceptQuote(): Order\n+ markDelivered(): Order}", shape=record, style="filled", fillcolor="#edf4fa"];
+ps [label="{PrintWorkflowService|+ generateTicket(): PrintJob\n+ markPrinted(): PrintJob\n+ requestReprint(): PrintJob\n+ waivePrinting(): Order}", shape=record, style="filled", fillcolor="#edf4fa"];
+{rank=same; cu;ds;ps;}
+{rank=same; ad;od;}
+{rank=same; dq;pj;}
+{rank=same; ev;}
+cu -> ad [arrowhead=none,taillabel="0..1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+ad -> dq [arrowhead=none,taillabel="0..1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+od -> dq [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+od -> pj [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+pj -> ev [arrowhead=none,taillabel="0..1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+ds -> dq [style=dashed,arrowhead=vee];
+ps -> pj [style=dashed,arrowhead=vee];
+}

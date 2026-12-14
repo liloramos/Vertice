@@ -1,0 +1,910 @@
+﻿domínio;tabela;posição;coluna;tipo PostgreSQL;permite NULL;PK;FK;referência;UNIQUE simples;default;definição original
+Inteligência artificial e WhatsApp;ai_automation_settings;1;id;bigint;não;sim;não;;não;nextval('public.ai_automation_settings_id_seq'::regclass);id bigint NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;3;provider;character varying(255);não;não;não;;não;'fake'::character varying;provider character varying(255) DEFAULT 'fake'::character varying NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;4;default_mode;character varying(255);não;não;não;;não;'assisted'::character varying;default_mode character varying(255) DEFAULT 'assisted'::character varying NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;5;automation_enabled;boolean;não;não;não;;não;true;automation_enabled boolean DEFAULT true NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;6;allow_auto_send;boolean;não;não;não;;não;false;allow_auto_send boolean DEFAULT false NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;7;require_human_confirmation_for_ambiguous;boolean;não;não;não;;não;true;require_human_confirmation_for_ambiguous boolean DEFAULT true CONSTRAINT ai_automation_settings_require_human_confirmation_for__not_null NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;8;require_human_confirmation_for_payments;boolean;não;não;não;;não;true;require_human_confirmation_for_payments boolean DEFAULT true CONSTRAINT ai_automation_settings_require_human_confirmation_for_not_null1 NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;9;n8n_webhook_path;character varying(255);sim;não;não;;não;;n8n_webhook_path character varying(255)
+Inteligência artificial e WhatsApp;ai_automation_settings;10;status;character varying(255);não;não;não;;não;'active'::character varying;status character varying(255) DEFAULT 'active'::character varying NOT NULL
+Inteligência artificial e WhatsApp;ai_automation_settings;11;settings;json;sim;não;não;;não;;settings json
+Inteligência artificial e WhatsApp;ai_automation_settings;12;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;ai_automation_settings;13;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;ai_response_suggestions;1;id;bigint;não;sim;não;;não;nextval('public.ai_response_suggestions_id_seq'::regclass);id bigint NOT NULL
+Inteligência artificial e WhatsApp;ai_response_suggestions;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Inteligência artificial e WhatsApp;ai_response_suggestions;3;conversation_id;bigint;não;não;sim;conversations.id;não;;conversation_id bigint NOT NULL
+Inteligência artificial e WhatsApp;ai_response_suggestions;4;message_id;bigint;sim;não;sim;messages.id;não;;message_id bigint
+Inteligência artificial e WhatsApp;ai_response_suggestions;5;requested_by_user_id;bigint;sim;não;sim;users.id;não;;requested_by_user_id bigint
+Inteligência artificial e WhatsApp;ai_response_suggestions;6;reviewed_by_user_id;bigint;sim;não;sim;users.id;não;;reviewed_by_user_id bigint
+Inteligência artificial e WhatsApp;ai_response_suggestions;7;provider;character varying(255);não;não;não;;não;'fake'::character varying;provider character varying(255) DEFAULT 'fake'::character varying NOT NULL
+Inteligência artificial e WhatsApp;ai_response_suggestions;8;suggestion_type;character varying(255);não;não;não;;não;'reply'::character varying;suggestion_type character varying(255) DEFAULT 'reply'::character varying NOT NULL
+Inteligência artificial e WhatsApp;ai_response_suggestions;9;status;character varying(255);não;não;não;;não;'suggested'::character varying;status character varying(255) DEFAULT 'suggested'::character varying NOT NULL
+Inteligência artificial e WhatsApp;ai_response_suggestions;10;prompt_summary;text;sim;não;não;;não;;prompt_summary text
+Inteligência artificial e WhatsApp;ai_response_suggestions;11;suggested_text;text;não;não;não;;não;;suggested_text text NOT NULL
+Inteligência artificial e WhatsApp;ai_response_suggestions;12;confidence_score;numeric(5,2);sim;não;não;;não;;confidence_score numeric(5,2)
+Inteligência artificial e WhatsApp;ai_response_suggestions;13;requires_human_confirmation;boolean;não;não;não;;não;true;requires_human_confirmation boolean DEFAULT true NOT NULL
+Inteligência artificial e WhatsApp;ai_response_suggestions;14;ambiguity_reason;character varying(255);sim;não;não;;não;;ambiguity_reason character varying(255)
+Inteligência artificial e WhatsApp;ai_response_suggestions;15;safety_notes;text;sim;não;não;;não;;safety_notes text
+Inteligência artificial e WhatsApp;ai_response_suggestions;16;metadata;json;sim;não;não;;não;;metadata json
+Inteligência artificial e WhatsApp;ai_response_suggestions;17;requested_at;timestamp(0) without time zone;sim;não;não;;não;;requested_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;ai_response_suggestions;18;reviewed_at;timestamp(0) without time zone;sim;não;não;;não;;reviewed_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;ai_response_suggestions;19;approved_at;timestamp(0) without time zone;sim;não;não;;não;;approved_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;ai_response_suggestions;20;rejected_at;timestamp(0) without time zone;sim;não;não;;não;;rejected_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;ai_response_suggestions;21;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;ai_response_suggestions;22;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;automation_events;1;id;bigint;não;sim;não;;não;nextval('public.automation_events_id_seq'::regclass);id bigint NOT NULL
+Inteligência artificial e WhatsApp;automation_events;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Inteligência artificial e WhatsApp;automation_events;3;conversation_id;bigint;sim;não;sim;conversations.id;não;;conversation_id bigint
+Inteligência artificial e WhatsApp;automation_events;4;order_id;bigint;sim;não;sim;orders.id;não;;order_id bigint
+Inteligência artificial e WhatsApp;automation_events;5;message_id;bigint;sim;não;sim;messages.id;não;;message_id bigint
+Inteligência artificial e WhatsApp;automation_events;6;ai_response_suggestion_id;bigint;sim;não;sim;ai_response_suggestions.id;não;;ai_response_suggestion_id bigint
+Inteligência artificial e WhatsApp;automation_events;7;created_by_user_id;bigint;sim;não;sim;users.id;não;;created_by_user_id bigint
+Inteligência artificial e WhatsApp;automation_events;8;provider;character varying(255);não;não;não;;não;'fake'::character varying;provider character varying(255) DEFAULT 'fake'::character varying NOT NULL
+Inteligência artificial e WhatsApp;automation_events;9;event_type;character varying(255);não;não;não;;não;;event_type character varying(255) NOT NULL
+Inteligência artificial e WhatsApp;automation_events;10;status;character varying(255);não;não;não;;não;'recorded'::character varying;status character varying(255) DEFAULT 'recorded'::character varying NOT NULL
+Inteligência artificial e WhatsApp;automation_events;11;requires_human_confirmation;boolean;não;não;não;;não;false;requires_human_confirmation boolean DEFAULT false NOT NULL
+Inteligência artificial e WhatsApp;automation_events;12;payload;json;sim;não;não;;não;;payload json
+Inteligência artificial e WhatsApp;automation_events;13;response_payload;json;sim;não;não;;não;;response_payload json
+Inteligência artificial e WhatsApp;automation_events;14;error_message;text;sim;não;não;;não;;error_message text
+Inteligência artificial e WhatsApp;automation_events;15;dispatched_at;timestamp(0) without time zone;sim;não;não;;não;;dispatched_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;automation_events;16;processed_at;timestamp(0) without time zone;sim;não;não;;não;;processed_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;automation_events;17;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;automation_events;18;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Infraestrutura do Laravel;cache;1;key;character varying(255);não;sim;não;;não;;key character varying(255) NOT NULL
+Infraestrutura do Laravel;cache;2;value;text;não;não;não;;não;;value text NOT NULL
+Infraestrutura do Laravel;cache;3;expiration;bigint;não;não;não;;não;;expiration bigint NOT NULL
+Infraestrutura do Laravel;cache_locks;1;key;character varying(255);não;sim;não;;não;;key character varying(255) NOT NULL
+Infraestrutura do Laravel;cache_locks;2;owner;character varying(255);não;não;não;;não;;owner character varying(255) NOT NULL
+Infraestrutura do Laravel;cache_locks;3;expiration;bigint;não;não;não;;não;;expiration bigint NOT NULL
+Catálogo e composição de produtos;combo_items;1;id;bigint;não;sim;não;;não;nextval('public.combo_items_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;combo_items;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Catálogo e composição de produtos;combo_items;3;combo_product_id;bigint;não;não;sim;products.id;não;;combo_product_id bigint NOT NULL
+Catálogo e composição de produtos;combo_items;4;included_product_id;bigint;não;não;sim;products.id;não;;included_product_id bigint NOT NULL
+Catálogo e composição de produtos;combo_items;5;quantity;smallint;não;não;não;;não;'1'::smallint;quantity smallint DEFAULT '1'::smallint NOT NULL
+Catálogo e composição de produtos;combo_items;6;price_behavior;character varying(255);não;não;não;;não;;price_behavior character varying(255) NOT NULL
+Catálogo e composição de produtos;combo_items;7;price_delta_cents;integer;não;não;não;;não;0;price_delta_cents integer DEFAULT 0 NOT NULL
+Catálogo e composição de produtos;combo_items;8;print_mode;character varying(255);não;não;não;;não;;print_mode character varying(255) NOT NULL
+Catálogo e composição de produtos;combo_items;9;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Catálogo e composição de produtos;combo_items;10;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;combo_items;11;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Empresa e configurações;companies;1;id;bigint;não;sim;não;;não;nextval('public.companies_id_seq'::regclass);id bigint NOT NULL
+Empresa e configurações;companies;2;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Empresa e configurações;companies;3;slug;character varying(255);não;não;não;;sim;;slug character varying(255) NOT NULL
+Empresa e configurações;companies;4;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Empresa e configurações;companies;5;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Empresa e configurações;company_settings;1;id;bigint;não;sim;não;;não;nextval('public.company_settings_id_seq'::regclass);id bigint NOT NULL
+Empresa e configurações;company_settings;2;company_id;bigint;não;não;sim;companies.id;sim;;company_id bigint NOT NULL
+Empresa e configurações;company_settings;3;status;character varying(255);não;não;não;;não;'active'::character varying;status character varying(255) DEFAULT 'active'::character varying NOT NULL
+Empresa e configurações;company_settings;4;timezone;character varying(255);não;não;não;;não;'America/Sao_Paulo'::character varying;timezone character varying(255) DEFAULT 'America/Sao_Paulo'::character varying NOT NULL
+Empresa e configurações;company_settings;5;locale;character varying(255);não;não;não;;não;'pt_BR'::character varying;locale character varying(255) DEFAULT 'pt_BR'::character varying NOT NULL
+Empresa e configurações;company_settings;6;currency;character varying(3);não;não;não;;não;'BRL'::character varying;currency character varying(3) DEFAULT 'BRL'::character varying NOT NULL
+Empresa e configurações;company_settings;7;default_attendance_mode;character varying(255);não;não;não;;não;'manual'::character varying;default_attendance_mode character varying(255) DEFAULT 'manual'::character varying NOT NULL
+Empresa e configurações;company_settings;8;settings;json;sim;não;não;;não;;settings json
+Empresa e configurações;company_settings;9;onboarding_completed_at;timestamp(0) without time zone;sim;não;não;;não;;onboarding_completed_at timestamp(0) without time zone
+Empresa e configurações;company_settings;10;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Empresa e configurações;company_settings;11;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+CRM e atendimento;conversation_alerts;1;id;bigint;não;sim;não;;não;nextval('public.conversation_alerts_id_seq'::regclass);id bigint NOT NULL
+CRM e atendimento;conversation_alerts;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+CRM e atendimento;conversation_alerts;3;conversation_id;bigint;sim;não;sim;conversations.id;não;;conversation_id bigint
+CRM e atendimento;conversation_alerts;4;order_id;bigint;sim;não;sim;orders.id;não;;order_id bigint
+CRM e atendimento;conversation_alerts;5;message_id;bigint;sim;não;sim;messages.id;não;;message_id bigint
+CRM e atendimento;conversation_alerts;6;payment_id;bigint;sim;não;sim;payments.id;não;;payment_id bigint
+CRM e atendimento;conversation_alerts;7;payment_proof_id;bigint;sim;não;sim;payment_proofs.id;não;;payment_proof_id bigint
+CRM e atendimento;conversation_alerts;8;type;character varying(255);não;não;não;;não;;type character varying(255) NOT NULL
+CRM e atendimento;conversation_alerts;9;severity;character varying(255);não;não;não;;não;'info'::character varying;severity character varying(255) DEFAULT 'info'::character varying NOT NULL
+CRM e atendimento;conversation_alerts;10;title;character varying(255);não;não;não;;não;;title character varying(255) NOT NULL
+CRM e atendimento;conversation_alerts;11;message;text;sim;não;não;;não;;message text
+CRM e atendimento;conversation_alerts;12;deduplication_key;character varying(255);sim;não;não;;não;;deduplication_key character varying(255)
+CRM e atendimento;conversation_alerts;13;status;character varying(255);não;não;não;;não;'open'::character varying;status character varying(255) DEFAULT 'open'::character varying NOT NULL
+CRM e atendimento;conversation_alerts;14;assigned_user_id;bigint;sim;não;sim;users.id;não;;assigned_user_id bigint
+CRM e atendimento;conversation_alerts;15;acknowledged_at;timestamp(0) without time zone;sim;não;não;;não;;acknowledged_at timestamp(0) without time zone
+CRM e atendimento;conversation_alerts;16;acknowledged_by_user_id;bigint;sim;não;sim;users.id;não;;acknowledged_by_user_id bigint
+CRM e atendimento;conversation_alerts;17;resolved_at;timestamp(0) without time zone;sim;não;não;;não;;resolved_at timestamp(0) without time zone
+CRM e atendimento;conversation_alerts;18;resolved_by_user_id;bigint;sim;não;sim;users.id;não;;resolved_by_user_id bigint
+CRM e atendimento;conversation_alerts;19;metadata;json;sim;não;não;;não;;metadata json
+CRM e atendimento;conversation_alerts;20;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+CRM e atendimento;conversation_alerts;21;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+CRM e atendimento;conversation_quick_replies;1;id;bigint;não;sim;não;;não;nextval('public.conversation_quick_replies_id_seq'::regclass);id bigint NOT NULL
+CRM e atendimento;conversation_quick_replies;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+CRM e atendimento;conversation_quick_replies;3;title;character varying(120);não;não;não;;não;;title character varying(120) NOT NULL
+CRM e atendimento;conversation_quick_replies;4;shortcut;character varying(60);não;não;não;;não;;shortcut character varying(60) NOT NULL
+CRM e atendimento;conversation_quick_replies;5;body;text;não;não;não;;não;;body text NOT NULL
+CRM e atendimento;conversation_quick_replies;6;category;character varying(60);não;não;não;;não;;category character varying(60) NOT NULL
+CRM e atendimento;conversation_quick_replies;7;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+CRM e atendimento;conversation_quick_replies;8;display_order;integer;não;não;não;;não;0;display_order integer DEFAULT 0 NOT NULL
+CRM e atendimento;conversation_quick_replies;9;created_by;bigint;sim;não;sim;users.id;não;;created_by bigint
+CRM e atendimento;conversation_quick_replies;10;updated_by;bigint;sim;não;sim;users.id;não;;updated_by bigint
+CRM e atendimento;conversation_quick_replies;11;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+CRM e atendimento;conversation_quick_replies;12;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+CRM e atendimento;conversations;1;id;bigint;não;sim;não;;não;nextval('public.conversations_id_seq'::regclass);id bigint NOT NULL
+CRM e atendimento;conversations;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+CRM e atendimento;conversations;3;customer_id;bigint;não;não;sim;customers.id;não;;customer_id bigint NOT NULL
+CRM e atendimento;conversations;4;channel;character varying(255);não;não;não;;não;'whatsapp'::character varying;channel character varying(255) DEFAULT 'whatsapp'::character varying NOT NULL
+CRM e atendimento;conversations;5;status;character varying(255);não;não;não;;não;'open'::character varying;status character varying(255) DEFAULT 'open'::character varying NOT NULL
+CRM e atendimento;conversations;6;started_at;timestamp(0) without time zone;sim;não;não;;não;;started_at timestamp(0) without time zone
+CRM e atendimento;conversations;7;closed_at;timestamp(0) without time zone;sim;não;não;;não;;closed_at timestamp(0) without time zone
+CRM e atendimento;conversations;8;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+CRM e atendimento;conversations;9;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+CRM e atendimento;conversations;10;automation_mode;character varying(255);não;não;não;;não;'assisted'::character varying;automation_mode character varying(255) DEFAULT 'assisted'::character varying NOT NULL
+CRM e atendimento;conversations;11;automation_status;character varying(255);não;não;não;;não;'active'::character varying;automation_status character varying(255) DEFAULT 'active'::character varying NOT NULL
+CRM e atendimento;conversations;12;human_review_required;boolean;não;não;não;;não;false;human_review_required boolean DEFAULT false NOT NULL
+CRM e atendimento;conversations;13;manual_takeover_reason;text;sim;não;não;;não;;manual_takeover_reason text
+CRM e atendimento;conversations;14;manual_takeover_at;timestamp(0) without time zone;sim;não;não;;não;;manual_takeover_at timestamp(0) without time zone
+CRM e atendimento;conversations;15;manual_takeover_by_user_id;bigint;sim;não;sim;users.id;não;;manual_takeover_by_user_id bigint
+CRM e atendimento;conversations;16;automation_paused_until;timestamp(0) without time zone;sim;não;não;;não;;automation_paused_until timestamp(0) without time zone
+CRM e atendimento;conversations;17;last_ai_suggestion_at;timestamp(0) without time zone;sim;não;não;;não;;last_ai_suggestion_at timestamp(0) without time zone
+CRM e atendimento;conversations;18;ai_context_summary;text;sim;não;não;;não;;ai_context_summary text
+CRM e atendimento;conversations;19;active_order_id;bigint;sim;não;sim;orders.id;não;;active_order_id bigint
+CRM e atendimento;conversations;20;whatsapp_identifier;character varying(255);sim;não;não;;não;;whatsapp_identifier character varying(255)
+CRM e atendimento;conversations;21;whatsapp_profile_name;character varying(255);sim;não;não;;não;;whatsapp_profile_name character varying(255)
+CRM e atendimento;conversations;22;assigned_user_id;bigint;sim;não;sim;users.id;não;;assigned_user_id bigint
+CRM e atendimento;conversations;23;unread_count;integer;não;não;não;;não;0;unread_count integer DEFAULT 0 NOT NULL
+CRM e atendimento;conversations;24;automation_version;integer;não;não;não;;não;0;automation_version integer DEFAULT 0 NOT NULL
+CRM e atendimento;conversations;25;last_message_at;timestamp(0) without time zone;sim;não;não;;não;;last_message_at timestamp(0) without time zone
+CRM e atendimento;conversations;26;last_customer_message_at;timestamp(0) without time zone;sim;não;não;;não;;last_customer_message_at timestamp(0) without time zone
+CRM e atendimento;conversations;27;last_business_message_at;timestamp(0) without time zone;sim;não;não;;não;;last_business_message_at timestamp(0) without time zone
+CRM e atendimento;conversations;28;ai_paused_at;timestamp(0) without time zone;sim;não;não;;não;;ai_paused_at timestamp(0) without time zone
+CRM e atendimento;conversations;29;handoff_reason;text;sim;não;não;;não;;handoff_reason text
+CRM e atendimento;conversations;30;pinned_at;timestamp(0) without time zone;sim;não;não;;não;;pinned_at timestamp(0) without time zone
+CRM e atendimento;conversations;31;pinned_by_user_id;bigint;sim;não;sim;users.id;não;;pinned_by_user_id bigint
+CRM e atendimento;customer_addresses;1;id;bigint;não;sim;não;;não;nextval('public.customer_addresses_id_seq'::regclass);id bigint NOT NULL
+CRM e atendimento;customer_addresses;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+CRM e atendimento;customer_addresses;3;customer_id;bigint;sim;não;sim;customers.id;não;;customer_id bigint
+CRM e atendimento;customer_addresses;4;label;character varying(255);sim;não;não;;não;;label character varying(255)
+CRM e atendimento;customer_addresses;5;recipient_name;character varying(255);sim;não;não;;não;;recipient_name character varying(255)
+CRM e atendimento;customer_addresses;6;recipient_phone;character varying(255);sim;não;não;;não;;recipient_phone character varying(255)
+CRM e atendimento;customer_addresses;7;postal_code;character varying(255);sim;não;não;;não;;postal_code character varying(255)
+CRM e atendimento;customer_addresses;8;street;character varying(255);sim;não;não;;não;;street character varying(255)
+CRM e atendimento;customer_addresses;9;number;character varying(255);sim;não;não;;não;;number character varying(255)
+CRM e atendimento;customer_addresses;10;complement;character varying(255);sim;não;não;;não;;complement character varying(255)
+CRM e atendimento;customer_addresses;11;neighborhood;character varying(255);sim;não;não;;não;;neighborhood character varying(255)
+CRM e atendimento;customer_addresses;12;city;character varying(255);sim;não;não;;não;;city character varying(255)
+CRM e atendimento;customer_addresses;13;state;character varying(255);sim;não;não;;não;;state character varying(255)
+CRM e atendimento;customer_addresses;14;country_code;character varying(2);não;não;não;;não;'BR'::character varying;country_code character varying(2) DEFAULT 'BR'::character varying NOT NULL
+CRM e atendimento;customer_addresses;15;reference;character varying(255);sim;não;não;;não;;reference character varying(255)
+CRM e atendimento;customer_addresses;16;latitude;numeric(10,7);sim;não;não;;não;;latitude numeric(10,7)
+CRM e atendimento;customer_addresses;17;longitude;numeric(10,7);sim;não;não;;não;;longitude numeric(10,7)
+CRM e atendimento;customer_addresses;18;is_default;boolean;não;não;não;;não;false;is_default boolean DEFAULT false NOT NULL
+CRM e atendimento;customer_addresses;19;metadata;json;sim;não;não;;não;;metadata json
+CRM e atendimento;customer_addresses;20;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+CRM e atendimento;customer_addresses;21;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pagamentos e crédito;customer_credit_movements;1;id;bigint;não;sim;não;;não;nextval('public.customer_credit_movements_id_seq'::regclass);id bigint NOT NULL
+Pagamentos e crédito;customer_credit_movements;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Pagamentos e crédito;customer_credit_movements;3;customer_id;bigint;não;não;sim;customers.id;não;;customer_id bigint NOT NULL
+Pagamentos e crédito;customer_credit_movements;4;order_id;bigint;sim;não;sim;orders.id;não;;order_id bigint
+Pagamentos e crédito;customer_credit_movements;5;payment_id;bigint;sim;não;sim;payments.id;não;;payment_id bigint
+Pagamentos e crédito;customer_credit_movements;6;created_by_user_id;bigint;sim;não;sim;users.id;não;;created_by_user_id bigint
+Pagamentos e crédito;customer_credit_movements;7;type;character varying(255);não;não;não;;não;;type character varying(255) NOT NULL
+Pagamentos e crédito;customer_credit_movements;8;direction;character varying(255);não;não;não;;não;;direction character varying(255) NOT NULL
+Pagamentos e crédito;customer_credit_movements;9;amount_cents;integer;não;não;não;;não;;amount_cents integer NOT NULL
+Pagamentos e crédito;customer_credit_movements;10;balance_before_cents;integer;não;não;não;;não;;balance_before_cents integer NOT NULL
+Pagamentos e crédito;customer_credit_movements;11;balance_after_cents;integer;não;não;não;;não;;balance_after_cents integer NOT NULL
+Pagamentos e crédito;customer_credit_movements;12;currency;character varying(3);não;não;não;;não;'BRL'::character varying;currency character varying(3) DEFAULT 'BRL'::character varying NOT NULL
+Pagamentos e crédito;customer_credit_movements;13;reason;character varying(255);sim;não;não;;não;;reason character varying(255)
+Pagamentos e crédito;customer_credit_movements;14;notes;text;sim;não;não;;não;;notes text
+Pagamentos e crédito;customer_credit_movements;15;metadata;json;sim;não;não;;não;;metadata json
+Pagamentos e crédito;customer_credit_movements;16;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pagamentos e crédito;customer_credit_movements;17;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+CRM e atendimento;customers;1;id;bigint;não;sim;não;;não;nextval('public.customers_id_seq'::regclass);id bigint NOT NULL
+CRM e atendimento;customers;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+CRM e atendimento;customers;3;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+CRM e atendimento;customers;4;phone;character varying(255);sim;não;não;;não;;phone character varying(255)
+CRM e atendimento;customers;5;email;character varying(255);sim;não;não;;não;;email character varying(255)
+CRM e atendimento;customers;6;notes;text;sim;não;não;;não;;notes text
+CRM e atendimento;customers;7;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+CRM e atendimento;customers;8;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+CRM e atendimento;customers;9;credit_balance_cents;integer;não;não;não;;não;0;credit_balance_cents integer DEFAULT 0 NOT NULL
+CRM e atendimento;customers;10;credit_currency;character varying(3);não;não;não;;não;'BRL'::character varying;credit_currency character varying(3) DEFAULT 'BRL'::character varying NOT NULL
+CRM e atendimento;customers;11;whatsapp_id;character varying(255);sim;não;não;;não;;whatsapp_id character varying(255)
+CRM e atendimento;customers;12;whatsapp_profile_name;character varying(255);sim;não;não;;não;;whatsapp_profile_name character varying(255)
+CRM e atendimento;customers;13;source_channel;character varying(255);não;não;não;;não;'manual'::character varying;source_channel character varying(255) DEFAULT 'manual'::character varying NOT NULL
+CRM e atendimento;customers;14;last_whatsapp_at;timestamp(0) without time zone;sim;não;não;;não;;last_whatsapp_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_component_availability;1;id;bigint;não;sim;não;;não;nextval('public.daily_component_availability_id_seq'::regclass);id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_component_availability;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_component_availability;3;menu_component_id;bigint;não;não;sim;menu_components.id;não;;menu_component_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_component_availability;4;availability_date;date;não;não;não;;não;;availability_date date NOT NULL
+Cardápio semanal e disponibilidade;daily_component_availability;5;status;character varying(255);não;não;não;;não;;status character varying(255) NOT NULL
+Cardápio semanal e disponibilidade;daily_component_availability;6;reason;text;sim;não;não;;não;;reason text
+Cardápio semanal e disponibilidade;daily_component_availability;7;replacement_component_id;bigint;sim;não;sim;menu_components.id;não;;replacement_component_id bigint
+Cardápio semanal e disponibilidade;daily_component_availability;8;marked_by_user_id;bigint;sim;não;sim;users.id;não;;marked_by_user_id bigint
+Cardápio semanal e disponibilidade;daily_component_availability;9;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_component_availability;10;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;1;id;bigint;não;sim;não;;não;nextval('public.daily_menu_component_adjustments_id_seq'::regclass);id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;3;availability_date;date;não;não;não;;não;;availability_date date NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;4;menu_component_id;bigint;não;não;sim;menu_components.id;não;;menu_component_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;5;section;character varying(255);não;não;não;;não;;section character varying(255) NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;6;action;character varying(255);não;não;não;;não;;action character varying(255) NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;7;display_order;smallint;sim;não;não;;não;;display_order smallint
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;8;notes;text;sim;não;não;;não;;notes text
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;9;marked_by_user_id;bigint;sim;não;sim;users.id;não;;marked_by_user_id bigint
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;10;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_menu_component_adjustments;11;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;1;id;bigint;não;sim;não;;não;nextval('public.daily_menu_option_overrides_id_seq'::regclass);id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;3;product_option_id;bigint;não;não;sim;product_options.id;não;;product_option_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;4;availability_date;date;não;não;não;;não;;availability_date date NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;5;status;character varying(255);não;não;não;;não;'available'::character varying;status character varying(255) DEFAULT 'available'::character varying NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;6;reason;text;sim;não;não;;não;;reason text
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;7;marked_by_user_id;bigint;sim;não;sim;users.id;não;;marked_by_user_id bigint
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;8;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_menu_option_overrides;9;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_menu_overrides;1;id;bigint;não;sim;não;;não;nextval('public.daily_menu_overrides_id_seq'::regclass);id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_overrides;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_overrides;3;product_id;bigint;não;não;sim;products.id;não;;product_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_overrides;4;availability_date;date;não;não;não;;não;;availability_date date NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_overrides;5;status;character varying(255);não;não;não;;não;'available'::character varying;status character varying(255) DEFAULT 'available'::character varying NOT NULL
+Cardápio semanal e disponibilidade;daily_menu_overrides;6;reason;text;sim;não;não;;não;;reason text
+Cardápio semanal e disponibilidade;daily_menu_overrides;7;replacement_product_id;bigint;sim;não;sim;products.id;não;;replacement_product_id bigint
+Cardápio semanal e disponibilidade;daily_menu_overrides;8;marked_by_user_id;bigint;sim;não;sim;users.id;não;;marked_by_user_id bigint
+Cardápio semanal e disponibilidade;daily_menu_overrides;9;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_menu_overrides;10;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_product_component_overrides;1;id;bigint;não;sim;não;;não;nextval('public.daily_product_component_overrides_id_seq'::regclass);id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_product_component_overrides;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_product_component_overrides;3;product_id;bigint;não;não;sim;products.id;não;;product_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_product_component_overrides;4;menu_component_id;bigint;não;não;sim;menu_components.id;não;;menu_component_id bigint NOT NULL
+Cardápio semanal e disponibilidade;daily_product_component_overrides;5;availability_date;date;não;não;não;;não;;availability_date date NOT NULL
+Cardápio semanal e disponibilidade;daily_product_component_overrides;6;status;character varying(255);não;não;não;;não;;status character varying(255) NOT NULL
+Cardápio semanal e disponibilidade;daily_product_component_overrides;7;reason;text;sim;não;não;;não;;reason text
+Cardápio semanal e disponibilidade;daily_product_component_overrides;8;marked_by_user_id;bigint;sim;não;sim;users.id;não;;marked_by_user_id bigint
+Cardápio semanal e disponibilidade;daily_product_component_overrides;9;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;daily_product_component_overrides;10;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Entregas e endereços;delivery_quotes;1;id;bigint;não;sim;não;;não;nextval('public.delivery_quotes_id_seq'::regclass);id bigint NOT NULL
+Entregas e endereços;delivery_quotes;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Entregas e endereços;delivery_quotes;3;order_id;bigint;não;não;sim;orders.id;não;;order_id bigint NOT NULL
+Entregas e endereços;delivery_quotes;4;customer_address_id;bigint;sim;não;sim;customer_addresses.id;não;;customer_address_id bigint
+Entregas e endereços;delivery_quotes;5;delivery_setting_id;bigint;sim;não;sim;delivery_settings.id;não;;delivery_setting_id bigint
+Entregas e endereços;delivery_quotes;6;quoted_by_user_id;bigint;sim;não;sim;users.id;não;;quoted_by_user_id bigint
+Entregas e endereços;delivery_quotes;7;fulfillment_type;character varying(255);não;não;não;;não;'delivery'::character varying;fulfillment_type character varying(255) DEFAULT 'delivery'::character varying NOT NULL
+Entregas e endereços;delivery_quotes;8;status;character varying(255);não;não;não;;não;'quoted'::character varying;status character varying(255) DEFAULT 'quoted'::character varying NOT NULL
+Entregas e endereços;delivery_quotes;9;distance_km;numeric(8,3);sim;não;não;;não;;distance_km numeric(8,3)
+Entregas e endereços;delivery_quotes;10;price_per_km_cents;integer;não;não;não;;não;200;price_per_km_cents integer DEFAULT 200 NOT NULL
+Entregas e endereços;delivery_quotes;11;base_fee_cents;integer;não;não;não;;não;0;base_fee_cents integer DEFAULT 0 NOT NULL
+Entregas e endereços;delivery_quotes;12;surcharge_percent;numeric(5,2);não;não;não;;não;'10'::numeric;surcharge_percent numeric(5,2) DEFAULT '10'::numeric NOT NULL
+Entregas e endereços;delivery_quotes;13;surcharge_cents;integer;não;não;não;;não;0;surcharge_cents integer DEFAULT 0 NOT NULL
+Entregas e endereços;delivery_quotes;14;delivery_fee_cents;integer;não;não;não;;não;0;delivery_fee_cents integer DEFAULT 0 NOT NULL
+Entregas e endereços;delivery_quotes;15;currency;character varying(3);não;não;não;;não;'BRL'::character varying;currency character varying(3) DEFAULT 'BRL'::character varying NOT NULL
+Entregas e endereços;delivery_quotes;16;calculation_mode;character varying(255);não;não;não;;não;'manual_distance'::character varying;calculation_mode character varying(255) DEFAULT 'manual_distance'::character varying NOT NULL
+Entregas e endereços;delivery_quotes;17;maps_provider;character varying(255);não;não;não;;não;'none'::character varying;maps_provider character varying(255) DEFAULT 'none'::character varying NOT NULL
+Entregas e endereços;delivery_quotes;18;external_route_id;character varying(255);sim;não;não;;não;;external_route_id character varying(255)
+Entregas e endereços;delivery_quotes;19;delivery_address_snapshot;json;sim;não;não;;não;;delivery_address_snapshot json
+Entregas e endereços;delivery_quotes;20;recipient_name;character varying(255);sim;não;não;;não;;recipient_name character varying(255)
+Entregas e endereços;delivery_quotes;21;recipient_phone;character varying(255);sim;não;não;;não;;recipient_phone character varying(255)
+Entregas e endereços;delivery_quotes;22;address_reference;character varying(255);sim;não;não;;não;;address_reference character varying(255)
+Entregas e endereços;delivery_quotes;23;delivery_notes;text;sim;não;não;;não;;delivery_notes text
+Entregas e endereços;delivery_quotes;24;maps_metadata;json;sim;não;não;;não;;maps_metadata json
+Entregas e endereços;delivery_quotes;25;quoted_at;timestamp(0) without time zone;sim;não;não;;não;;quoted_at timestamp(0) without time zone
+Entregas e endereços;delivery_quotes;26;accepted_at;timestamp(0) without time zone;sim;não;não;;não;;accepted_at timestamp(0) without time zone
+Entregas e endereços;delivery_quotes;27;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Entregas e endereços;delivery_quotes;28;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Entregas e endereços;delivery_settings;1;id;bigint;não;sim;não;;não;nextval('public.delivery_settings_id_seq'::regclass);id bigint NOT NULL
+Entregas e endereços;delivery_settings;2;company_id;bigint;não;não;sim;companies.id;sim;;company_id bigint NOT NULL
+Entregas e endereços;delivery_settings;3;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Entregas e endereços;delivery_settings;4;calculation_mode;character varying(255);não;não;não;;não;'manual_distance'::character varying;calculation_mode character varying(255) DEFAULT 'manual_distance'::character varying NOT NULL
+Entregas e endereços;delivery_settings;5;price_per_km_cents;integer;não;não;não;;não;200;price_per_km_cents integer DEFAULT 200 NOT NULL
+Entregas e endereços;delivery_settings;6;surcharge_percent;numeric(5,2);não;não;não;;não;'10'::numeric;surcharge_percent numeric(5,2) DEFAULT '10'::numeric NOT NULL
+Entregas e endereços;delivery_settings;7;minimum_fee_cents;integer;sim;não;não;;não;;minimum_fee_cents integer
+Entregas e endereços;delivery_settings;8;maximum_distance_km;numeric(8,3);sim;não;não;;não;;maximum_distance_km numeric(8,3)
+Entregas e endereços;delivery_settings;9;rounding_mode;character varying(255);não;não;não;;não;'nearest_cent'::character varying;rounding_mode character varying(255) DEFAULT 'nearest_cent'::character varying NOT NULL
+Entregas e endereços;delivery_settings;10;maps_provider;character varying(255);não;não;não;;não;'none'::character varying;maps_provider character varying(255) DEFAULT 'none'::character varying NOT NULL
+Entregas e endereços;delivery_settings;11;provider_options;json;sim;não;não;;não;;provider_options json
+Entregas e endereços;delivery_settings;12;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Entregas e endereços;delivery_settings;13;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Infraestrutura do Laravel;failed_jobs;1;id;bigint;não;sim;não;;não;nextval('public.failed_jobs_id_seq'::regclass);id bigint NOT NULL
+Infraestrutura do Laravel;failed_jobs;2;uuid;character varying(255);não;não;não;;sim;;uuid character varying(255) NOT NULL
+Infraestrutura do Laravel;failed_jobs;3;connection;character varying(255);não;não;não;;não;;connection character varying(255) NOT NULL
+Infraestrutura do Laravel;failed_jobs;4;queue;character varying(255);não;não;não;;não;;queue character varying(255) NOT NULL
+Infraestrutura do Laravel;failed_jobs;5;payload;text;não;não;não;;não;;payload text NOT NULL
+Infraestrutura do Laravel;failed_jobs;6;exception;text;não;não;não;;não;;exception text NOT NULL
+Infraestrutura do Laravel;failed_jobs;7;failed_at;timestamp(0) without time zone;não;não;não;;não;CURRENT_TIMESTAMP;failed_at timestamp(0) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+Infraestrutura do Laravel;job_batches;1;id;character varying(255);não;sim;não;;não;;id character varying(255) NOT NULL
+Infraestrutura do Laravel;job_batches;2;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Infraestrutura do Laravel;job_batches;3;total_jobs;integer;não;não;não;;não;;total_jobs integer NOT NULL
+Infraestrutura do Laravel;job_batches;4;pending_jobs;integer;não;não;não;;não;;pending_jobs integer NOT NULL
+Infraestrutura do Laravel;job_batches;5;failed_jobs;integer;não;não;não;;não;;failed_jobs integer NOT NULL
+Infraestrutura do Laravel;job_batches;6;failed_job_ids;text;não;não;não;;não;;failed_job_ids text NOT NULL
+Infraestrutura do Laravel;job_batches;7;options;text;sim;não;não;;não;;options text
+Infraestrutura do Laravel;job_batches;8;cancelled_at;integer;sim;não;não;;não;;cancelled_at integer
+Infraestrutura do Laravel;job_batches;9;created_at;integer;não;não;não;;não;;created_at integer NOT NULL
+Infraestrutura do Laravel;job_batches;10;finished_at;integer;sim;não;não;;não;;finished_at integer
+Infraestrutura do Laravel;jobs;1;id;bigint;não;sim;não;;não;nextval('public.jobs_id_seq'::regclass);id bigint NOT NULL
+Infraestrutura do Laravel;jobs;2;queue;character varying(255);não;não;não;;não;;queue character varying(255) NOT NULL
+Infraestrutura do Laravel;jobs;3;payload;text;não;não;não;;não;;payload text NOT NULL
+Infraestrutura do Laravel;jobs;4;attempts;smallint;não;não;não;;não;;attempts smallint NOT NULL
+Infraestrutura do Laravel;jobs;5;reserved_at;integer;sim;não;não;;não;;reserved_at integer
+Infraestrutura do Laravel;jobs;6;available_at;integer;não;não;não;;não;;available_at integer NOT NULL
+Infraestrutura do Laravel;jobs;7;created_at;integer;não;não;não;;não;;created_at integer NOT NULL
+Catálogo e composição de produtos;menu_components;1;id;bigint;não;sim;não;;não;nextval('public.menu_components_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;menu_components;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Catálogo e composição de produtos;menu_components;3;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Catálogo e composição de produtos;menu_components;4;slug;character varying(255);não;não;não;;não;;slug character varying(255) NOT NULL
+Catálogo e composição de produtos;menu_components;5;component_type;character varying(255);não;não;não;;não;;component_type character varying(255) NOT NULL
+Catálogo e composição de produtos;menu_components;6;description;text;sim;não;não;;não;;description text
+Catálogo e composição de produtos;menu_components;7;default_price_delta_cents;integer;não;não;não;;não;0;default_price_delta_cents integer DEFAULT 0 NOT NULL
+Catálogo e composição de produtos;menu_components;8;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;menu_components;9;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Catálogo e composição de produtos;menu_components;10;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;menu_components;11;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+CRM e atendimento;messages;1;id;bigint;não;sim;não;;não;nextval('public.messages_id_seq'::regclass);id bigint NOT NULL
+CRM e atendimento;messages;2;conversation_id;bigint;não;não;sim;conversations.id;não;;conversation_id bigint NOT NULL
+CRM e atendimento;messages;3;sender;character varying(255);não;não;não;;não;;sender character varying(255) NOT NULL
+CRM e atendimento;messages;4;content;text;não;não;não;;não;;content text NOT NULL
+CRM e atendimento;messages;5;type;character varying(255);não;não;não;;não;'text'::character varying;type character varying(255) DEFAULT 'text'::character varying NOT NULL
+CRM e atendimento;messages;6;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+CRM e atendimento;messages;7;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+CRM e atendimento;messages;8;provider;character varying(255);sim;não;não;;não;;provider character varying(255)
+CRM e atendimento;messages;9;external_message_id;character varying(255);sim;não;não;;não;;external_message_id character varying(255)
+CRM e atendimento;messages;10;external_sender_id;character varying(255);sim;não;não;;não;;external_sender_id character varying(255)
+CRM e atendimento;messages;11;external_recipient_id;character varying(255);sim;não;não;;não;;external_recipient_id character varying(255)
+CRM e atendimento;messages;12;delivery_status;character varying(255);sim;não;não;;não;;delivery_status character varying(255)
+CRM e atendimento;messages;13;metadata;json;sim;não;não;;não;;metadata json
+CRM e atendimento;messages;14;received_at;timestamp(0) without time zone;sim;não;não;;não;;received_at timestamp(0) without time zone
+CRM e atendimento;messages;15;sent_at;timestamp(0) without time zone;sim;não;não;;não;;sent_at timestamp(0) without time zone
+CRM e atendimento;messages;16;direction;character varying(255);sim;não;não;;não;;direction character varying(255)
+CRM e atendimento;messages;17;sender_type;character varying(255);sim;não;não;;não;;sender_type character varying(255)
+CRM e atendimento;messages;18;reply_to_message_id;bigint;sim;não;sim;messages.id;não;;reply_to_message_id bigint
+CRM e atendimento;messages;19;delivered_at;timestamp(0) without time zone;sim;não;não;;não;;delivered_at timestamp(0) without time zone
+CRM e atendimento;messages;20;read_at;timestamp(0) without time zone;sim;não;não;;não;;read_at timestamp(0) without time zone
+CRM e atendimento;messages;21;failed_at;timestamp(0) without time zone;sim;não;não;;não;;failed_at timestamp(0) without time zone
+CRM e atendimento;messages;22;error_code;character varying(255);sim;não;não;;não;;error_code character varying(255)
+CRM e atendimento;messages;23;pinned_at;timestamp(0) without time zone;sim;não;não;;não;;pinned_at timestamp(0) without time zone
+CRM e atendimento;messages;24;pinned_by_user_id;bigint;sim;não;sim;users.id;não;;pinned_by_user_id bigint
+CRM e atendimento;messages;25;hidden_at;timestamp(0) without time zone;sim;não;não;;não;;hidden_at timestamp(0) without time zone
+CRM e atendimento;messages;26;hidden_by_user_id;bigint;sim;não;sim;users.id;não;;hidden_by_user_id bigint
+Infraestrutura do Laravel;migrations;1;id;integer;não;sim;não;;não;nextval('public.migrations_id_seq'::regclass);id integer NOT NULL
+Infraestrutura do Laravel;migrations;2;migration;character varying(255);não;não;não;;não;;migration character varying(255) NOT NULL
+Infraestrutura do Laravel;migrations;3;batch;integer;não;não;não;;não;;batch integer NOT NULL
+Empresa e configurações;operating_hour_exceptions;1;id;bigint;não;sim;não;;não;nextval('public.operating_hour_exceptions_id_seq'::regclass);id bigint NOT NULL
+Empresa e configurações;operating_hour_exceptions;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Empresa e configurações;operating_hour_exceptions;3;date;date;não;não;não;;não;;date date NOT NULL
+Empresa e configurações;operating_hour_exceptions;4;is_open;boolean;não;não;não;;não;false;is_open boolean DEFAULT false NOT NULL
+Empresa e configurações;operating_hour_exceptions;5;opens_at;time(0) without time zone;sim;não;não;;não;;opens_at time(0) without time zone
+Empresa e configurações;operating_hour_exceptions;6;closes_at;time(0) without time zone;sim;não;não;;não;;closes_at time(0) without time zone
+Empresa e configurações;operating_hour_exceptions;7;notes;character varying(255);sim;não;não;;não;;notes character varying(255)
+Empresa e configurações;operating_hour_exceptions;8;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Empresa e configurações;operating_hour_exceptions;9;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Empresa e configurações;operating_hours;1;id;bigint;não;sim;não;;não;nextval('public.operating_hours_id_seq'::regclass);id bigint NOT NULL
+Empresa e configurações;operating_hours;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Empresa e configurações;operating_hours;3;weekday;smallint;não;não;não;;não;;weekday smallint NOT NULL
+Empresa e configurações;operating_hours;4;opens_at;time(0) without time zone;sim;não;não;;não;;opens_at time(0) without time zone
+Empresa e configurações;operating_hours;5;closes_at;time(0) without time zone;sim;não;não;;não;;closes_at time(0) without time zone
+Empresa e configurações;operating_hours;6;is_open;boolean;não;não;não;;não;false;is_open boolean DEFAULT false NOT NULL
+Empresa e configurações;operating_hours;7;notes;character varying(255);sim;não;não;;não;;notes character varying(255)
+Empresa e configurações;operating_hours;8;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Empresa e configurações;operating_hours;9;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pedidos e vendas;order_fragments;1;id;bigint;não;sim;não;;não;nextval('public.order_fragments_id_seq'::regclass);id bigint NOT NULL
+Pedidos e vendas;order_fragments;2;order_id;bigint;não;não;sim;orders.id;não;;order_id bigint NOT NULL
+Pedidos e vendas;order_fragments;3;conversation_id;bigint;sim;não;sim;conversations.id;não;;conversation_id bigint
+Pedidos e vendas;order_fragments;4;message_id;bigint;sim;não;sim;messages.id;não;;message_id bigint
+Pedidos e vendas;order_fragments;5;created_by_user_id;bigint;sim;não;sim;users.id;não;;created_by_user_id bigint
+Pedidos e vendas;order_fragments;6;source_channel;character varying(255);não;não;não;;não;'manual'::character varying;source_channel character varying(255) DEFAULT 'manual'::character varying NOT NULL
+Pedidos e vendas;order_fragments;7;fragment_type;character varying(255);não;não;não;;não;'message'::character varying;fragment_type character varying(255) DEFAULT 'message'::character varying NOT NULL
+Pedidos e vendas;order_fragments;8;content_summary;text;sim;não;não;;não;;content_summary text
+Pedidos e vendas;order_fragments;9;parsed_payload;json;sim;não;não;;não;;parsed_payload json
+Pedidos e vendas;order_fragments;10;is_resolved;boolean;não;não;não;;não;false;is_resolved boolean DEFAULT false NOT NULL
+Pedidos e vendas;order_fragments;11;resolved_at;timestamp(0) without time zone;sim;não;não;;não;;resolved_at timestamp(0) without time zone
+Pedidos e vendas;order_fragments;12;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pedidos e vendas;order_fragments;13;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pedidos e vendas;order_item_options;1;id;bigint;não;sim;não;;não;nextval('public.order_item_options_id_seq'::regclass);id bigint NOT NULL
+Pedidos e vendas;order_item_options;2;order_item_id;bigint;não;não;sim;order_items.id;não;;order_item_id bigint NOT NULL
+Pedidos e vendas;order_item_options;3;product_option_id;bigint;sim;não;sim;product_options.id;não;;product_option_id bigint
+Pedidos e vendas;order_item_options;4;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Pedidos e vendas;order_item_options;5;option_type;character varying(255);não;não;não;;não;'addon'::character varying;option_type character varying(255) DEFAULT 'addon'::character varying NOT NULL
+Pedidos e vendas;order_item_options;6;group_code;character varying(255);sim;não;não;;não;;group_code character varying(255)
+Pedidos e vendas;order_item_options;7;quantity;integer;não;não;não;;não;1;quantity integer DEFAULT 1 NOT NULL
+Pedidos e vendas;order_item_options;8;price_delta_cents;integer;não;não;não;;não;0;price_delta_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;order_item_options;9;total_price_cents;integer;não;não;não;;não;0;total_price_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;order_item_options;10;metadata;json;sim;não;não;;não;;metadata json
+Pedidos e vendas;order_item_options;11;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pedidos e vendas;order_item_options;12;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pedidos e vendas;order_items;1;id;bigint;não;sim;não;;não;nextval('public.order_items_id_seq'::regclass);id bigint NOT NULL
+Pedidos e vendas;order_items;2;order_id;bigint;não;não;sim;orders.id;não;;order_id bigint NOT NULL
+Pedidos e vendas;order_items;3;product_id;bigint;sim;não;sim;products.id;não;;product_id bigint
+Pedidos e vendas;order_items;4;product_name;character varying(255);não;não;não;;não;;product_name character varying(255) NOT NULL
+Pedidos e vendas;order_items;5;product_type;character varying(255);sim;não;não;;não;;product_type character varying(255)
+Pedidos e vendas;order_items;6;menu_rule_code;character varying(255);sim;não;não;;não;;menu_rule_code character varying(255)
+Pedidos e vendas;order_items;7;quantity;integer;não;não;não;;não;1;quantity integer DEFAULT 1 NOT NULL
+Pedidos e vendas;order_items;8;unit_price_cents;integer;não;não;não;;não;0;unit_price_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;order_items;9;options_total_cents;integer;não;não;não;;não;0;options_total_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;order_items;10;total_price_cents;integer;não;não;não;;não;0;total_price_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;order_items;11;currency;character varying(3);não;não;não;;não;'BRL'::character varying;currency character varying(3) DEFAULT 'BRL'::character varying NOT NULL
+Pedidos e vendas;order_items;12;item_notes;text;sim;não;não;;não;;item_notes text
+Pedidos e vendas;order_items;13;beneficiary_name;character varying(255);sim;não;não;;não;;beneficiary_name character varying(255)
+Pedidos e vendas;order_items;14;beneficiary_notes;text;sim;não;não;;não;;beneficiary_notes text
+Pedidos e vendas;order_items;15;preferences;json;sim;não;não;;não;;preferences json
+Pedidos e vendas;order_items;16;restrictions;json;sim;não;não;;não;;restrictions json
+Pedidos e vendas;order_items;17;removed_ingredients;json;sim;não;não;;não;;removed_ingredients json
+Pedidos e vendas;order_items;18;selected_components;json;sim;não;não;;não;;selected_components json
+Pedidos e vendas;order_items;19;substitution_notes;text;sim;não;não;;não;;substitution_notes text
+Pedidos e vendas;order_items;20;sort_order;smallint;não;não;não;;não;'0'::smallint;sort_order smallint DEFAULT '0'::smallint NOT NULL
+Pedidos e vendas;order_items;21;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pedidos e vendas;order_items;22;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pedidos e vendas;order_items;23;weight_grams;integer;sim;não;não;;não;;weight_grams integer
+Pedidos e vendas;order_items;24;price_per_kg_cents;integer;sim;não;não;;não;;price_per_kg_cents integer
+Pedidos e vendas;order_status_histories;1;id;bigint;não;sim;não;;não;nextval('public.order_status_histories_id_seq'::regclass);id bigint NOT NULL
+Pedidos e vendas;order_status_histories;2;order_id;bigint;não;não;sim;orders.id;não;;order_id bigint NOT NULL
+Pedidos e vendas;order_status_histories;3;user_id;bigint;sim;não;sim;users.id;não;;user_id bigint
+Pedidos e vendas;order_status_histories;4;from_status;character varying(255);sim;não;não;;não;;from_status character varying(255)
+Pedidos e vendas;order_status_histories;5;to_status;character varying(255);não;não;não;;não;;to_status character varying(255) NOT NULL
+Pedidos e vendas;order_status_histories;6;reason;character varying(255);sim;não;não;;não;;reason character varying(255)
+Pedidos e vendas;order_status_histories;7;notes;text;sim;não;não;;não;;notes text
+Pedidos e vendas;order_status_histories;8;metadata;json;sim;não;não;;não;;metadata json
+Pedidos e vendas;order_status_histories;9;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pedidos e vendas;order_status_histories;10;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pedidos e vendas;orders;1;id;bigint;não;sim;não;;não;nextval('public.orders_id_seq'::regclass);id bigint NOT NULL
+Pedidos e vendas;orders;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Pedidos e vendas;orders;3;payer_customer_id;bigint;sim;não;sim;customers.id;não;;payer_customer_id bigint
+Pedidos e vendas;orders;4;conversation_id;bigint;sim;não;sim;conversations.id;não;;conversation_id bigint
+Pedidos e vendas;orders;5;created_by_user_id;bigint;sim;não;sim;users.id;não;;created_by_user_id bigint
+Pedidos e vendas;orders;6;recurring_order_reference_id;bigint;sim;não;sim;orders.id;não;;recurring_order_reference_id bigint
+Pedidos e vendas;orders;7;order_date;date;não;não;não;;não;;order_date date NOT NULL
+Pedidos e vendas;orders;8;daily_sequence;integer;não;não;não;;não;;daily_sequence integer NOT NULL
+Pedidos e vendas;orders;9;code;character varying(255);não;não;não;;não;;code character varying(255) NOT NULL
+Pedidos e vendas;orders;10;status;character varying(255);não;não;não;;não;'draft'::character varying;status character varying(255) DEFAULT 'draft'::character varying NOT NULL
+Pedidos e vendas;orders;11;origin_channel;character varying(255);não;não;não;;não;'manual'::character varying;origin_channel character varying(255) DEFAULT 'manual'::character varying NOT NULL
+Pedidos e vendas;orders;12;entry_mode;character varying(255);não;não;não;;não;'manual'::character varying;entry_mode character varying(255) DEFAULT 'manual'::character varying NOT NULL
+Pedidos e vendas;orders;13;fulfillment_type;character varying(255);sim;não;não;;não;;fulfillment_type character varying(255)
+Pedidos e vendas;orders;14;priority;character varying(255);não;não;não;;não;'normal'::character varying;priority character varying(255) DEFAULT 'normal'::character varying NOT NULL
+Pedidos e vendas;orders;15;is_manual;boolean;não;não;não;;não;false;is_manual boolean DEFAULT false NOT NULL
+Pedidos e vendas;orders;16;is_fragmented;boolean;não;não;não;;não;false;is_fragmented boolean DEFAULT false NOT NULL
+Pedidos e vendas;orders;17;customer_confirmation_required;boolean;não;não;não;;não;true;customer_confirmation_required boolean DEFAULT true NOT NULL
+Pedidos e vendas;orders;18;human_review_required;boolean;não;não;não;;não;true;human_review_required boolean DEFAULT true NOT NULL
+Pedidos e vendas;orders;19;recurrence_requested;boolean;não;não;não;;não;false;recurrence_requested boolean DEFAULT false NOT NULL
+Pedidos e vendas;orders;20;recurrence_note;text;sim;não;não;;não;;recurrence_note text
+Pedidos e vendas;orders;21;general_notes;text;sim;não;não;;não;;general_notes text
+Pedidos e vendas;orders;22;kitchen_notes;text;sim;não;não;;não;;kitchen_notes text
+Pedidos e vendas;orders;23;pickup_person_name;character varying(255);sim;não;não;;não;;pickup_person_name character varying(255)
+Pedidos e vendas;orders;24;pickup_person_phone;character varying(255);sim;não;não;;não;;pickup_person_phone character varying(255)
+Pedidos e vendas;orders;25;pickup_authorized_by;character varying(255);sim;não;não;;não;;pickup_authorized_by character varying(255)
+Pedidos e vendas;orders;26;pickup_notes;text;sim;não;não;;não;;pickup_notes text
+Pedidos e vendas;orders;27;subtotal_cents;integer;não;não;não;;não;0;subtotal_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;28;adjustments_cents;integer;não;não;não;;não;0;adjustments_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;29;total_cents;integer;não;não;não;;não;0;total_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;30;currency;character varying(3);não;não;não;;não;'BRL'::character varying;currency character varying(3) DEFAULT 'BRL'::character varying NOT NULL
+Pedidos e vendas;orders;31;confirmed_at;timestamp(0) without time zone;sim;não;não;;não;;confirmed_at timestamp(0) without time zone
+Pedidos e vendas;orders;32;cancelled_at;timestamp(0) without time zone;sim;não;não;;não;;cancelled_at timestamp(0) without time zone
+Pedidos e vendas;orders;33;finished_at;timestamp(0) without time zone;sim;não;não;;não;;finished_at timestamp(0) without time zone
+Pedidos e vendas;orders;34;editing_locked_at;timestamp(0) without time zone;sim;não;não;;não;;editing_locked_at timestamp(0) without time zone
+Pedidos e vendas;orders;35;editing_locked_reason;character varying(255);sim;não;não;;não;;editing_locked_reason character varying(255)
+Pedidos e vendas;orders;36;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pedidos e vendas;orders;37;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pedidos e vendas;orders;38;payment_method;character varying(255);sim;não;não;;não;;payment_method character varying(255)
+Pedidos e vendas;orders;39;payment_status;character varying(255);não;não;não;;não;'unpaid'::character varying;payment_status character varying(255) DEFAULT 'unpaid'::character varying NOT NULL
+Pedidos e vendas;orders;40;amount_paid_cents;integer;não;não;não;;não;0;amount_paid_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;41;amount_due_cents;integer;não;não;não;;não;0;amount_due_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;42;credit_used_cents;integer;não;não;não;;não;0;credit_used_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;43;credit_generated_cents;integer;não;não;não;;não;0;credit_generated_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;44;last_payment_at;timestamp(0) without time zone;sim;não;não;;não;;last_payment_at timestamp(0) without time zone
+Pedidos e vendas;orders;45;payment_confirmed_at;timestamp(0) without time zone;sim;não;não;;não;;payment_confirmed_at timestamp(0) without time zone
+Pedidos e vendas;orders;46;delivery_address_id;bigint;sim;não;sim;customer_addresses.id;não;;delivery_address_id bigint
+Pedidos e vendas;orders;47;fulfillment_status;character varying(255);não;não;não;;não;'pending'::character varying;fulfillment_status character varying(255) DEFAULT 'pending'::character varying NOT NULL
+Pedidos e vendas;orders;48;delivery_status;character varying(255);sim;não;não;;não;;delivery_status character varying(255)
+Pedidos e vendas;orders;49;pickup_status;character varying(255);sim;não;não;;não;;pickup_status character varying(255)
+Pedidos e vendas;orders;50;delivery_distance_km;numeric(8,3);sim;não;não;;não;;delivery_distance_km numeric(8,3)
+Pedidos e vendas;orders;51;delivery_fee_base_cents;integer;não;não;não;;não;0;delivery_fee_base_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;52;delivery_fee_surcharge_percent;numeric(5,2);não;não;não;;não;'10'::numeric;delivery_fee_surcharge_percent numeric(5,2) DEFAULT '10'::numeric NOT NULL
+Pedidos e vendas;orders;53;delivery_fee_surcharge_cents;integer;não;não;não;;não;0;delivery_fee_surcharge_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;54;delivery_fee_cents;integer;não;não;não;;não;0;delivery_fee_cents integer DEFAULT 0 NOT NULL
+Pedidos e vendas;orders;55;delivery_recipient_name;character varying(255);sim;não;não;;não;;delivery_recipient_name character varying(255)
+Pedidos e vendas;orders;56;delivery_recipient_phone;character varying(255);sim;não;não;;não;;delivery_recipient_phone character varying(255)
+Pedidos e vendas;orders;57;delivery_reference;character varying(255);sim;não;não;;não;;delivery_reference character varying(255)
+Pedidos e vendas;orders;58;delivery_notes;text;sim;não;não;;não;;delivery_notes text
+Pedidos e vendas;orders;59;delivery_address_snapshot;json;sim;não;não;;não;;delivery_address_snapshot json
+Pedidos e vendas;orders;60;delivery_calculated_at;timestamp(0) without time zone;sim;não;não;;não;;delivery_calculated_at timestamp(0) without time zone
+Pedidos e vendas;orders;61;latest_print_job_id;bigint;sim;não;sim;print_jobs.id;não;;latest_print_job_id bigint
+Pedidos e vendas;orders;62;print_required;boolean;não;não;não;;não;true;print_required boolean DEFAULT true NOT NULL
+Pedidos e vendas;orders;63;print_status;character varying(255);não;não;não;;não;'pending'::character varying;print_status character varying(255) DEFAULT 'pending'::character varying NOT NULL
+Pedidos e vendas;orders;64;ticket_generated_at;timestamp(0) without time zone;sim;não;não;;não;;ticket_generated_at timestamp(0) without time zone
+Pedidos e vendas;orders;65;printed_at;timestamp(0) without time zone;sim;não;não;;não;;printed_at timestamp(0) without time zone
+Pedidos e vendas;orders;66;print_waived_at;timestamp(0) without time zone;sim;não;não;;não;;print_waived_at timestamp(0) without time zone
+Pedidos e vendas;orders;67;print_waived_by_user_id;bigint;sim;não;sim;users.id;não;;print_waived_by_user_id bigint
+Pedidos e vendas;orders;68;print_waiver_reason;text;sim;não;não;;não;;print_waiver_reason text
+Pedidos e vendas;orders;69;print_error_message;text;sim;não;não;;não;;print_error_message text
+Pedidos e vendas;orders;70;customer_name_snapshot;character varying(255);sim;não;não;;não;;customer_name_snapshot character varying(255)
+Pedidos e vendas;orders;71;customer_phone_snapshot;character varying(40);sim;não;não;;não;;customer_phone_snapshot character varying(40)
+Pedidos e vendas;orders;72;seller_user_id;bigint;sim;não;sim;users.id;não;;seller_user_id bigint
+Pedidos e vendas;orders;73;seller_name_snapshot;character varying(120);sim;não;não;;não;;seller_name_snapshot character varying(120)
+Autenticação e autorização;passkeys;1;id;bigint;não;sim;não;;não;nextval('public.passkeys_id_seq'::regclass);id bigint NOT NULL
+Autenticação e autorização;passkeys;2;user_id;bigint;não;não;sim;users.id;não;;user_id bigint NOT NULL
+Autenticação e autorização;passkeys;3;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Autenticação e autorização;passkeys;4;credential_id;character varying(255);não;não;não;;sim;;credential_id character varying(255) NOT NULL
+Autenticação e autorização;passkeys;5;credential;json;não;não;não;;não;;credential json NOT NULL
+Autenticação e autorização;passkeys;6;last_used_at;timestamp(0) without time zone;sim;não;não;;não;;last_used_at timestamp(0) without time zone
+Autenticação e autorização;passkeys;7;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Autenticação e autorização;passkeys;8;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Autenticação e autorização;password_reset_tokens;1;email;character varying(255);não;sim;não;;não;;email character varying(255) NOT NULL
+Autenticação e autorização;password_reset_tokens;2;token;character varying(255);não;não;não;;não;;token character varying(255) NOT NULL
+Autenticação e autorização;password_reset_tokens;3;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pagamentos e crédito;payment_proofs;1;id;bigint;não;sim;não;;não;nextval('public.payment_proofs_id_seq'::regclass);id bigint NOT NULL
+Pagamentos e crédito;payment_proofs;2;payment_id;bigint;não;não;sim;payments.id;não;;payment_id bigint NOT NULL
+Pagamentos e crédito;payment_proofs;3;order_id;bigint;não;não;sim;orders.id;não;;order_id bigint NOT NULL
+Pagamentos e crédito;payment_proofs;4;uploaded_by_user_id;bigint;sim;não;sim;users.id;não;;uploaded_by_user_id bigint
+Pagamentos e crédito;payment_proofs;5;source_channel;character varying(255);não;não;não;;não;'manual'::character varying;source_channel character varying(255) DEFAULT 'manual'::character varying NOT NULL
+Pagamentos e crédito;payment_proofs;6;storage_disk;character varying(255);sim;não;não;;não;;storage_disk character varying(255)
+Pagamentos e crédito;payment_proofs;7;file_path;character varying(255);sim;não;não;;não;;file_path character varying(255)
+Pagamentos e crédito;payment_proofs;8;original_filename;character varying(255);sim;não;não;;não;;original_filename character varying(255)
+Pagamentos e crédito;payment_proofs;9;mime_type;character varying(255);sim;não;não;;não;;mime_type character varying(255)
+Pagamentos e crédito;payment_proofs;10;amount_cents;integer;sim;não;não;;não;;amount_cents integer
+Pagamentos e crédito;payment_proofs;11;status;character varying(255);não;não;não;;não;'received'::character varying;status character varying(255) DEFAULT 'received'::character varying NOT NULL
+Pagamentos e crédito;payment_proofs;12;received_at;timestamp(0) without time zone;sim;não;não;;não;;received_at timestamp(0) without time zone
+Pagamentos e crédito;payment_proofs;13;review_notes;text;sim;não;não;;não;;review_notes text
+Pagamentos e crédito;payment_proofs;14;metadata;json;sim;não;não;;não;;metadata json
+Pagamentos e crédito;payment_proofs;15;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pagamentos e crédito;payment_proofs;16;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pagamentos e crédito;payments;1;id;bigint;não;sim;não;;não;nextval('public.payments_id_seq'::regclass);id bigint NOT NULL
+Pagamentos e crédito;payments;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Pagamentos e crédito;payments;3;order_id;bigint;não;não;sim;orders.id;não;;order_id bigint NOT NULL
+Pagamentos e crédito;payments;4;customer_id;bigint;sim;não;sim;customers.id;não;;customer_id bigint
+Pagamentos e crédito;payments;5;created_by_user_id;bigint;sim;não;sim;users.id;não;;created_by_user_id bigint
+Pagamentos e crédito;payments;6;confirmed_by_user_id;bigint;sim;não;sim;users.id;não;;confirmed_by_user_id bigint
+Pagamentos e crédito;payments;7;rejected_by_user_id;bigint;sim;não;sim;users.id;não;;rejected_by_user_id bigint
+Pagamentos e crédito;payments;8;method;character varying(255);não;não;não;;não;;method character varying(255) NOT NULL
+Pagamentos e crédito;payments;9;provider;character varying(255);não;não;não;;não;'manual'::character varying;provider character varying(255) DEFAULT 'manual'::character varying NOT NULL
+Pagamentos e crédito;payments;10;status;character varying(255);não;não;não;;não;'pending'::character varying;status character varying(255) DEFAULT 'pending'::character varying NOT NULL
+Pagamentos e crédito;payments;11;amount_cents;integer;não;não;não;;não;0;amount_cents integer DEFAULT 0 NOT NULL
+Pagamentos e crédito;payments;12;confirmed_amount_cents;integer;não;não;não;;não;0;confirmed_amount_cents integer DEFAULT 0 NOT NULL
+Pagamentos e crédito;payments;13;amount_due_after_payment_cents;integer;não;não;não;;não;0;amount_due_after_payment_cents integer DEFAULT 0 NOT NULL
+Pagamentos e crédito;payments;14;currency;character varying(3);não;não;não;;não;'BRL'::character varying;currency character varying(3) DEFAULT 'BRL'::character varying NOT NULL
+Pagamentos e crédito;payments;15;external_reference;character varying(255);sim;não;não;;não;;external_reference character varying(255)
+Pagamentos e crédito;payments;16;overpayment_action;character varying(255);sim;não;não;;não;;overpayment_action character varying(255)
+Pagamentos e crédito;payments;17;paid_at;timestamp(0) without time zone;sim;não;não;;não;;paid_at timestamp(0) without time zone
+Pagamentos e crédito;payments;18;confirmed_at;timestamp(0) without time zone;sim;não;não;;não;;confirmed_at timestamp(0) without time zone
+Pagamentos e crédito;payments;19;rejected_at;timestamp(0) without time zone;sim;não;não;;não;;rejected_at timestamp(0) without time zone
+Pagamentos e crédito;payments;20;rejection_reason;character varying(255);sim;não;não;;não;;rejection_reason character varying(255)
+Pagamentos e crédito;payments;21;notes;text;sim;não;não;;não;;notes text
+Pagamentos e crédito;payments;22;metadata;json;sim;não;não;;não;;metadata json
+Pagamentos e crédito;payments;23;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Pagamentos e crédito;payments;24;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Pagamentos e crédito;payments;25;voided_by_user_id;bigint;sim;não;sim;users.id;não;;voided_by_user_id bigint
+Pagamentos e crédito;payments;26;voided_at;timestamp(0) without time zone;sim;não;não;;não;;voided_at timestamp(0) without time zone
+Pagamentos e crédito;payments;27;void_reason;text;sim;não;não;;não;;void_reason text
+Autenticação e autorização;permission_role;1;permission_id;bigint;não;sim;sim;permissions.id;não;;permission_id bigint NOT NULL
+Autenticação e autorização;permission_role;2;role_id;bigint;não;sim;sim;roles.id;não;;role_id bigint NOT NULL
+Autenticação e autorização;permission_role;3;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Autenticação e autorização;permission_role;4;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Autenticação e autorização;permission_user;1;permission_id;bigint;não;sim;sim;permissions.id;não;;permission_id bigint NOT NULL
+Autenticação e autorização;permission_user;2;user_id;bigint;não;sim;sim;users.id;não;;user_id bigint NOT NULL
+Autenticação e autorização;permission_user;3;granted;boolean;não;não;não;;não;;granted boolean NOT NULL
+Autenticação e autorização;permission_user;4;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Autenticação e autorização;permission_user;5;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Autenticação e autorização;permissions;1;id;bigint;não;sim;não;;não;nextval('public.permissions_id_seq'::regclass);id bigint NOT NULL
+Autenticação e autorização;permissions;2;name;character varying(255);não;não;não;;sim;;name character varying(255) NOT NULL
+Autenticação e autorização;permissions;3;label;character varying(255);não;não;não;;não;;label character varying(255) NOT NULL
+Autenticação e autorização;permissions;4;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Autenticação e autorização;permissions;5;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Comandas e impressão;print_job_events;1;id;bigint;não;sim;não;;não;nextval('public.print_job_events_id_seq'::regclass);id bigint NOT NULL
+Comandas e impressão;print_job_events;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Comandas e impressão;print_job_events;3;order_id;bigint;não;não;sim;orders.id;não;;order_id bigint NOT NULL
+Comandas e impressão;print_job_events;4;print_job_id;bigint;sim;não;sim;print_jobs.id;não;;print_job_id bigint
+Comandas e impressão;print_job_events;5;user_id;bigint;sim;não;sim;users.id;não;;user_id bigint
+Comandas e impressão;print_job_events;6;event_type;character varying(255);não;não;não;;não;;event_type character varying(255) NOT NULL
+Comandas e impressão;print_job_events;7;from_status;character varying(255);sim;não;não;;não;;from_status character varying(255)
+Comandas e impressão;print_job_events;8;to_status;character varying(255);sim;não;não;;não;;to_status character varying(255)
+Comandas e impressão;print_job_events;9;message;text;sim;não;não;;não;;message text
+Comandas e impressão;print_job_events;10;metadata;json;sim;não;não;;não;;metadata json
+Comandas e impressão;print_job_events;11;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Comandas e impressão;print_job_events;12;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Comandas e impressão;print_jobs;1;id;bigint;não;sim;não;;não;nextval('public.print_jobs_id_seq'::regclass);id bigint NOT NULL
+Comandas e impressão;print_jobs;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Comandas e impressão;print_jobs;3;order_id;bigint;não;não;sim;orders.id;não;;order_id bigint NOT NULL
+Comandas e impressão;print_jobs;4;receipt_template_id;bigint;sim;não;sim;receipt_templates.id;não;;receipt_template_id bigint
+Comandas e impressão;print_jobs;5;printer_setting_id;bigint;sim;não;sim;printer_settings.id;não;;printer_setting_id bigint
+Comandas e impressão;print_jobs;6;requested_by_user_id;bigint;sim;não;sim;users.id;não;;requested_by_user_id bigint
+Comandas e impressão;print_jobs;7;printed_by_user_id;bigint;sim;não;sim;users.id;não;;printed_by_user_id bigint
+Comandas e impressão;print_jobs;8;parent_print_job_id;bigint;sim;não;sim;print_jobs.id;não;;parent_print_job_id bigint
+Comandas e impressão;print_jobs;9;job_type;character varying(255);não;não;não;;não;'order_ticket'::character varying;job_type character varying(255) DEFAULT 'order_ticket'::character varying NOT NULL
+Comandas e impressão;print_jobs;10;target_audience;character varying(255);não;não;não;;não;'kitchen'::character varying;target_audience character varying(255) DEFAULT 'kitchen'::character varying NOT NULL
+Comandas e impressão;print_jobs;11;status;character varying(255);não;não;não;;não;'previewed'::character varying;status character varying(255) DEFAULT 'previewed'::character varying NOT NULL
+Comandas e impressão;print_jobs;12;copy_number;smallint;não;não;não;;não;'1'::smallint;copy_number smallint DEFAULT '1'::smallint NOT NULL
+Comandas e impressão;print_jobs;13;is_reprint;boolean;não;não;não;;não;false;is_reprint boolean DEFAULT false NOT NULL
+Comandas e impressão;print_jobs;14;preview_url;character varying(255);sim;não;não;;não;;preview_url character varying(255)
+Comandas e impressão;print_jobs;15;html_content;text;sim;não;não;;não;;html_content text
+Comandas e impressão;print_jobs;16;text_content;text;sim;não;não;;não;;text_content text
+Comandas e impressão;print_jobs;17;rendered_payload;json;sim;não;não;;não;;rendered_payload json
+Comandas e impressão;print_jobs;18;error_message;text;sim;não;não;;não;;error_message text
+Comandas e impressão;print_jobs;19;requested_at;timestamp(0) without time zone;sim;não;não;;não;;requested_at timestamp(0) without time zone
+Comandas e impressão;print_jobs;20;previewed_at;timestamp(0) without time zone;sim;não;não;;não;;previewed_at timestamp(0) without time zone
+Comandas e impressão;print_jobs;21;printing_started_at;timestamp(0) without time zone;sim;não;não;;não;;printing_started_at timestamp(0) without time zone
+Comandas e impressão;print_jobs;22;printed_at;timestamp(0) without time zone;sim;não;não;;não;;printed_at timestamp(0) without time zone
+Comandas e impressão;print_jobs;23;failed_at;timestamp(0) without time zone;sim;não;não;;não;;failed_at timestamp(0) without time zone
+Comandas e impressão;print_jobs;24;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Comandas e impressão;print_jobs;25;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Comandas e impressão;printer_settings;1;id;bigint;não;sim;não;;não;nextval('public.printer_settings_id_seq'::regclass);id bigint NOT NULL
+Comandas e impressão;printer_settings;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Comandas e impressão;printer_settings;3;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Comandas e impressão;printer_settings;4;printer_model;character varying(255);sim;não;não;;não;;printer_model character varying(255)
+Comandas e impressão;printer_settings;5;print_mode;character varying(255);não;não;não;;não;'browser_html'::character varying;print_mode character varying(255) DEFAULT 'browser_html'::character varying NOT NULL
+Comandas e impressão;printer_settings;6;connection_type;character varying(255);não;não;não;;não;'browser_driver'::character varying;connection_type character varying(255) DEFAULT 'browser_driver'::character varying NOT NULL
+Comandas e impressão;printer_settings;7;status;character varying(255);não;não;não;;não;'active'::character varying;status character varying(255) DEFAULT 'active'::character varying NOT NULL
+Comandas e impressão;printer_settings;8;paper_width_mm;smallint;não;não;não;;não;'80'::smallint;paper_width_mm smallint DEFAULT '80'::smallint NOT NULL
+Comandas e impressão;printer_settings;9;is_default;boolean;não;não;não;;não;false;is_default boolean DEFAULT false NOT NULL
+Comandas e impressão;printer_settings;10;settings;json;sim;não;não;;não;;settings json
+Comandas e impressão;printer_settings;11;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Comandas e impressão;printer_settings;12;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_categories;1;id;bigint;não;sim;não;;não;nextval('public.product_categories_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;product_categories;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Catálogo e composição de produtos;product_categories;3;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Catálogo e composição de produtos;product_categories;4;slug;character varying(255);não;não;não;;não;;slug character varying(255) NOT NULL
+Catálogo e composição de produtos;product_categories;5;category_type;character varying(255);não;não;não;;não;'general'::character varying;category_type character varying(255) DEFAULT 'general'::character varying NOT NULL
+Catálogo e composição de produtos;product_categories;6;description;text;sim;não;não;;não;;description text
+Catálogo e composição de produtos;product_categories;7;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Catálogo e composição de produtos;product_categories;8;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;product_categories;9;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_categories;10;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_group_components;1;id;bigint;não;sim;não;;não;nextval('public.product_group_components_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;product_group_components;2;product_option_group_id;bigint;não;não;sim;product_option_groups.id;não;;product_option_group_id bigint NOT NULL
+Catálogo e composição de produtos;product_group_components;3;menu_component_id;bigint;não;não;sim;menu_components.id;não;;menu_component_id bigint NOT NULL
+Catálogo e composição de produtos;product_group_components;4;price_delta_cents;integer;não;não;não;;não;0;price_delta_cents integer DEFAULT 0 NOT NULL
+Catálogo e composição de produtos;product_group_components;5;final_price_cents;integer;sim;não;não;;não;;final_price_cents integer
+Catálogo e composição de produtos;product_group_components;6;included_quantity;smallint;sim;não;não;;não;;included_quantity smallint
+Catálogo e composição de produtos;product_group_components;7;is_default;boolean;não;não;não;;não;false;is_default boolean DEFAULT false NOT NULL
+Catálogo e composição de produtos;product_group_components;8;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;product_group_components;9;requires_confirmation;boolean;não;não;não;;não;false;requires_confirmation boolean DEFAULT false NOT NULL
+Catálogo e composição de produtos;product_group_components;10;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Catálogo e composição de produtos;product_group_components;11;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_group_components;12;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_group_products;1;id;bigint;não;sim;não;;não;nextval('public.product_group_products_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;product_group_products;2;product_option_group_id;bigint;não;não;sim;product_option_groups.id;não;;product_option_group_id bigint NOT NULL
+Catálogo e composição de produtos;product_group_products;3;selectable_product_id;bigint;não;não;sim;products.id;não;;selectable_product_id bigint NOT NULL
+Catálogo e composição de produtos;product_group_products;4;price_delta_cents;integer;não;não;não;;não;0;price_delta_cents integer DEFAULT 0 NOT NULL
+Catálogo e composição de produtos;product_group_products;5;final_price_cents;integer;sim;não;não;;não;;final_price_cents integer
+Catálogo e composição de produtos;product_group_products;6;included_quantity;smallint;sim;não;não;;não;;included_quantity smallint
+Catálogo e composição de produtos;product_group_products;7;is_default;boolean;não;não;não;;não;false;is_default boolean DEFAULT false NOT NULL
+Catálogo e composição de produtos;product_group_products;8;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;product_group_products;9;requires_confirmation;boolean;não;não;não;;não;false;requires_confirmation boolean DEFAULT false NOT NULL
+Catálogo e composição de produtos;product_group_products;10;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Catálogo e composição de produtos;product_group_products;11;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_group_products;12;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_option_groups;1;id;bigint;não;sim;não;;não;nextval('public.product_option_groups_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;product_option_groups;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Catálogo e composição de produtos;product_option_groups;3;product_id;bigint;não;não;sim;products.id;não;;product_id bigint NOT NULL
+Catálogo e composição de produtos;product_option_groups;4;code;character varying(255);não;não;não;;não;;code character varying(255) NOT NULL
+Catálogo e composição de produtos;product_option_groups;5;label;character varying(255);não;não;não;;não;;label character varying(255) NOT NULL
+Catálogo e composição de produtos;product_option_groups;6;selection_mode;character varying(255);não;não;não;;não;;selection_mode character varying(255) NOT NULL
+Catálogo e composição de produtos;product_option_groups;7;selection_actor;character varying(255);não;não;não;;não;;selection_actor character varying(255) NOT NULL
+Catálogo e composição de produtos;product_option_groups;8;is_required;boolean;não;não;não;;não;false;is_required boolean DEFAULT false NOT NULL
+Catálogo e composição de produtos;product_option_groups;9;min_choices;smallint;sim;não;não;;não;;min_choices smallint
+Catálogo e composição de produtos;product_option_groups;10;max_choices;smallint;sim;não;não;;não;;max_choices smallint
+Catálogo e composição de produtos;product_option_groups;11;min_quantity;smallint;sim;não;não;;não;;min_quantity smallint
+Catálogo e composição de produtos;product_option_groups;12;max_quantity;smallint;sim;não;não;;não;;max_quantity smallint
+Catálogo e composição de produtos;product_option_groups;13;same_component_only;boolean;não;não;não;;não;false;same_component_only boolean DEFAULT false NOT NULL
+Catálogo e composição de produtos;product_option_groups;14;included_in_base_price;boolean;não;não;não;;não;true;included_in_base_price boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;product_option_groups;15;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Catálogo e composição de produtos;product_option_groups;16;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_option_groups;17;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_options;1;id;bigint;não;sim;não;;não;nextval('public.product_options_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;product_options;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Catálogo e composição de produtos;product_options;3;product_id;bigint;sim;não;sim;products.id;não;;product_id bigint
+Catálogo e composição de produtos;product_options;4;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Catálogo e composição de produtos;product_options;5;slug;character varying(255);não;não;não;;não;;slug character varying(255) NOT NULL
+Catálogo e composição de produtos;product_options;6;option_type;character varying(255);não;não;não;;não;'addon'::character varying;option_type character varying(255) DEFAULT 'addon'::character varying NOT NULL
+Catálogo e composição de produtos;product_options;7;group_code;character varying(255);sim;não;não;;não;;group_code character varying(255)
+Catálogo e composição de produtos;product_options;8;price_delta_cents;integer;não;não;não;;não;0;price_delta_cents integer DEFAULT 0 NOT NULL
+Catálogo e composição de produtos;product_options;9;max_quantity;smallint;sim;não;não;;não;;max_quantity smallint
+Catálogo e composição de produtos;product_options;10;is_required;boolean;não;não;não;;não;false;is_required boolean DEFAULT false NOT NULL
+Catálogo e composição de produtos;product_options;11;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;product_options;12;rules;json;sim;não;não;;não;;rules json
+Catálogo e composição de produtos;product_options;13;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Catálogo e composição de produtos;product_options;14;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_options;15;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_service_days;1;id;bigint;não;sim;não;;não;nextval('public.product_service_days_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;product_service_days;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Catálogo e composição de produtos;product_service_days;3;product_id;bigint;não;não;sim;products.id;não;;product_id bigint NOT NULL
+Catálogo e composição de produtos;product_service_days;4;service_day;character varying(255);não;não;não;;não;;service_day character varying(255) NOT NULL
+Catálogo e composição de produtos;product_service_days;5;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;product_service_days;6;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;product_service_days;7;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Catálogo e composição de produtos;products;1;id;bigint;não;sim;não;;não;nextval('public.products_id_seq'::regclass);id bigint NOT NULL
+Catálogo e composição de produtos;products;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Catálogo e composição de produtos;products;3;category_id;bigint;não;não;sim;product_categories.id;não;;category_id bigint NOT NULL
+Catálogo e composição de produtos;products;4;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Catálogo e composição de produtos;products;5;slug;character varying(255);não;não;não;;não;;slug character varying(255) NOT NULL
+Catálogo e composição de produtos;products;6;product_type;character varying(255);não;não;não;;não;'product'::character varying;product_type character varying(255) DEFAULT 'product'::character varying NOT NULL
+Catálogo e composição de produtos;products;7;menu_rule_code;character varying(255);sim;não;não;;não;;menu_rule_code character varying(255)
+Catálogo e composição de produtos;products;8;description;text;sim;não;não;;não;;description text
+Catálogo e composição de produtos;products;9;base_price_cents;integer;sim;não;não;;não;;base_price_cents integer
+Catálogo e composição de produtos;products;10;currency;character varying(3);não;não;não;;não;'BRL'::character varying;currency character varying(3) DEFAULT 'BRL'::character varying NOT NULL
+Catálogo e composição de produtos;products;11;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;products;12;is_available_by_default;boolean;não;não;não;;não;true;is_available_by_default boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;products;13;allows_item_notes;boolean;não;não;não;;não;true;allows_item_notes boolean DEFAULT true NOT NULL
+Catálogo e composição de produtos;products;14;notes_hint;text;sim;não;não;;não;;notes_hint text
+Catálogo e composição de produtos;products;15;composition_rules;json;sim;não;não;;não;;composition_rules json
+Catálogo e composição de produtos;products;16;metadata;json;sim;não;não;;não;;metadata json
+Catálogo e composição de produtos;products;17;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Catálogo e composição de produtos;products;18;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Catálogo e composição de produtos;products;19;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Comandas e impressão;receipt_templates;1;id;bigint;não;sim;não;;não;nextval('public.receipt_templates_id_seq'::regclass);id bigint NOT NULL
+Comandas e impressão;receipt_templates;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Comandas e impressão;receipt_templates;3;code;character varying(255);não;não;não;;não;;code character varying(255) NOT NULL
+Comandas e impressão;receipt_templates;4;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Comandas e impressão;receipt_templates;5;template_type;character varying(255);não;não;não;;não;'order_ticket'::character varying;template_type character varying(255) DEFAULT 'order_ticket'::character varying NOT NULL
+Comandas e impressão;receipt_templates;6;target_audience;character varying(255);não;não;não;;não;'kitchen'::character varying;target_audience character varying(255) DEFAULT 'kitchen'::character varying NOT NULL
+Comandas e impressão;receipt_templates;7;view_name;character varying(255);não;não;não;;não;'printing.order-ticket'::character varying;view_name character varying(255) DEFAULT 'printing.order-ticket'::character varying NOT NULL
+Comandas e impressão;receipt_templates;8;width_chars;smallint;não;não;não;;não;'32'::smallint;width_chars smallint DEFAULT '32'::smallint NOT NULL
+Comandas e impressão;receipt_templates;9;includes_financials;boolean;não;não;não;;não;true;includes_financials boolean DEFAULT true NOT NULL
+Comandas e impressão;receipt_templates;10;is_default;boolean;não;não;não;;não;false;is_default boolean DEFAULT false NOT NULL
+Comandas e impressão;receipt_templates;11;settings;json;sim;não;não;;não;;settings json
+Comandas e impressão;receipt_templates;12;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Comandas e impressão;receipt_templates;13;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Empresa e configurações;restaurant_profiles;1;id;bigint;não;sim;não;;não;nextval('public.restaurant_profiles_id_seq'::regclass);id bigint NOT NULL
+Empresa e configurações;restaurant_profiles;2;company_id;bigint;não;não;sim;companies.id;sim;;company_id bigint NOT NULL
+Empresa e configurações;restaurant_profiles;3;display_name;character varying(255);não;não;não;;não;;display_name character varying(255) NOT NULL
+Empresa e configurações;restaurant_profiles;4;legal_name;character varying(255);sim;não;não;;não;;legal_name character varying(255)
+Empresa e configurações;restaurant_profiles;5;document;character varying(255);sim;não;não;;não;;document character varying(255)
+Empresa e configurações;restaurant_profiles;6;contact_email;character varying(255);sim;não;não;;não;;contact_email character varying(255)
+Empresa e configurações;restaurant_profiles;7;contact_phone;character varying(255);sim;não;não;;não;;contact_phone character varying(255)
+Empresa e configurações;restaurant_profiles;8;website;character varying(255);sim;não;não;;não;;website character varying(255)
+Empresa e configurações;restaurant_profiles;9;description;text;sim;não;não;;não;;description text
+Empresa e configurações;restaurant_profiles;10;address_line;character varying(255);sim;não;não;;não;;address_line character varying(255)
+Empresa e configurações;restaurant_profiles;11;address_number;character varying(255);sim;não;não;;não;;address_number character varying(255)
+Empresa e configurações;restaurant_profiles;12;address_complement;character varying(255);sim;não;não;;não;;address_complement character varying(255)
+Empresa e configurações;restaurant_profiles;13;district;character varying(255);sim;não;não;;não;;district character varying(255)
+Empresa e configurações;restaurant_profiles;14;city;character varying(255);sim;não;não;;não;;city character varying(255)
+Empresa e configurações;restaurant_profiles;15;state;character varying(2);sim;não;não;;não;;state character varying(2)
+Empresa e configurações;restaurant_profiles;16;postal_code;character varying(255);sim;não;não;;não;;postal_code character varying(255)
+Empresa e configurações;restaurant_profiles;17;country_code;character varying(2);não;não;não;;não;'BR'::character varying;country_code character varying(2) DEFAULT 'BR'::character varying NOT NULL
+Empresa e configurações;restaurant_profiles;18;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Empresa e configurações;restaurant_profiles;19;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Empresa e configurações;restaurant_profiles;20;responsible_name;character varying(255);sim;não;não;;não;;responsible_name character varying(255)
+Empresa e configurações;restaurant_profiles;21;logo_path;character varying(255);sim;não;não;;não;;logo_path character varying(255)
+Autenticação e autorização;role_user;1;role_id;bigint;não;sim;sim;roles.id;não;;role_id bigint NOT NULL
+Autenticação e autorização;role_user;2;user_id;bigint;não;sim;sim;users.id;não;;user_id bigint NOT NULL
+Autenticação e autorização;role_user;3;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Autenticação e autorização;role_user;4;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Autenticação e autorização;roles;1;id;bigint;não;sim;não;;não;nextval('public.roles_id_seq'::regclass);id bigint NOT NULL
+Autenticação e autorização;roles;2;name;character varying(255);não;não;não;;sim;;name character varying(255) NOT NULL
+Autenticação e autorização;roles;3;label;character varying(255);não;não;não;;não;;label character varying(255) NOT NULL
+Autenticação e autorização;roles;4;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Autenticação e autorização;roles;5;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Autenticação e autorização;sessions;1;id;character varying(255);não;sim;não;;não;;id character varying(255) NOT NULL
+Autenticação e autorização;sessions;2;user_id;bigint;sim;não;não;;não;;user_id bigint
+Autenticação e autorização;sessions;3;ip_address;character varying(45);sim;não;não;;não;;ip_address character varying(45)
+Autenticação e autorização;sessions;4;user_agent;text;sim;não;não;;não;;user_agent text
+Autenticação e autorização;sessions;5;payload;text;não;não;não;;não;;payload text NOT NULL
+Autenticação e autorização;sessions;6;last_activity;integer;não;não;não;;não;;last_activity integer NOT NULL
+Empresa e configurações;support_tickets;1;id;bigint;não;sim;não;;não;nextval('public.support_tickets_id_seq'::regclass);id bigint NOT NULL
+Empresa e configurações;support_tickets;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Empresa e configurações;support_tickets;3;user_id;bigint;não;não;sim;users.id;não;;user_id bigint NOT NULL
+Empresa e configurações;support_tickets;4;related_order_id;bigint;sim;não;sim;orders.id;não;;related_order_id bigint
+Empresa e configurações;support_tickets;5;related_customer_id;bigint;sim;não;sim;customers.id;não;;related_customer_id bigint
+Empresa e configurações;support_tickets;6;code;character varying(255);não;não;não;;sim;;code character varying(255) NOT NULL
+Empresa e configurações;support_tickets;7;category;character varying(40);não;não;não;;não;;category character varying(40) NOT NULL
+Empresa e configurações;support_tickets;8;subject;character varying(180);não;não;não;;não;;subject character varying(180) NOT NULL
+Empresa e configurações;support_tickets;9;description;text;não;não;não;;não;;description text NOT NULL
+Empresa e configurações;support_tickets;10;priority;character varying(20);não;não;não;;não;'normal'::character varying;priority character varying(20) DEFAULT 'normal'::character varying NOT NULL
+Empresa e configurações;support_tickets;11;status;character varying(20);não;não;não;;não;'open'::character varying;status character varying(20) DEFAULT 'open'::character varying NOT NULL
+Empresa e configurações;support_tickets;12;current_route;character varying(80);sim;não;não;;não;;current_route character varying(80)
+Empresa e configurações;support_tickets;13;technical_context;json;sim;não;não;;não;;technical_context json
+Empresa e configurações;support_tickets;14;email_delivery_status;character varying(30);não;não;não;;não;'not_configured'::character varying;email_delivery_status character varying(30) DEFAULT 'not_configured'::character varying NOT NULL
+Empresa e configurações;support_tickets;15;email_delivery_failed_at;timestamp(0) without time zone;sim;não;não;;não;;email_delivery_failed_at timestamp(0) without time zone
+Empresa e configurações;support_tickets;16;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Empresa e configurações;support_tickets;17;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Autenticação e autorização;users;1;id;bigint;não;sim;não;;não;nextval('public.users_id_seq'::regclass);id bigint NOT NULL
+Autenticação e autorização;users;2;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Autenticação e autorização;users;3;email;character varying(255);não;não;não;;sim;;email character varying(255) NOT NULL
+Autenticação e autorização;users;4;email_verified_at;timestamp(0) without time zone;sim;não;não;;não;;email_verified_at timestamp(0) without time zone
+Autenticação e autorização;users;5;password;character varying(255);não;não;não;;não;;password character varying(255) NOT NULL
+Autenticação e autorização;users;6;remember_token;character varying(100);sim;não;não;;não;;remember_token character varying(100)
+Autenticação e autorização;users;7;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Autenticação e autorização;users;8;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Autenticação e autorização;users;9;two_factor_secret;text;sim;não;não;;não;;two_factor_secret text
+Autenticação e autorização;users;10;two_factor_recovery_codes;text;sim;não;não;;não;;two_factor_recovery_codes text
+Autenticação e autorização;users;11;two_factor_confirmed_at;timestamp(0) without time zone;sim;não;não;;não;;two_factor_confirmed_at timestamp(0) without time zone
+Autenticação e autorização;users;12;company_id;bigint;sim;não;sim;companies.id;não;;company_id bigint
+Autenticação e autorização;users;13;phone;character varying(255);sim;não;não;;não;;phone character varying(255)
+Autenticação e autorização;users;14;job_title;character varying(255);sim;não;não;;não;;job_title character varying(255)
+Autenticação e autorização;users;15;avatar_path;character varying(255);sim;não;não;;não;;avatar_path character varying(255)
+Autenticação e autorização;users;16;can_be_seller;boolean;não;não;não;;não;false;can_be_seller boolean DEFAULT false NOT NULL
+Autenticação e autorização;users;17;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;1;id;bigint;não;sim;não;;não;nextval('public.weekly_menu_component_items_id_seq'::regclass);id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;3;weekly_menu_id;bigint;não;não;sim;weekly_menus.id;não;;weekly_menu_id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;4;service_day;character varying(255);não;não;não;;não;;service_day character varying(255) NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;5;section;character varying(255);não;não;não;;não;;section character varying(255) NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;6;menu_component_id;bigint;não;não;sim;menu_components.id;não;;menu_component_id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;7;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;8;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_component_items;9;notes;text;sim;não;não;;não;;notes text
+Cardápio semanal e disponibilidade;weekly_menu_component_items;10;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;weekly_menu_component_items;11;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;weekly_menu_items;1;id;bigint;não;sim;não;;não;nextval('public.weekly_menu_items_id_seq'::regclass);id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_items;2;weekly_menu_id;bigint;não;não;sim;weekly_menus.id;não;;weekly_menu_id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_items;3;product_id;bigint;não;não;sim;products.id;não;;product_id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_items;4;service_day;character varying(255);não;não;não;;não;'everyday'::character varying;service_day character varying(255) DEFAULT 'everyday'::character varying NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_items;5;is_available_by_default;boolean;não;não;não;;não;true;is_available_by_default boolean DEFAULT true NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_items;6;notes;text;sim;não;não;;não;;notes text
+Cardápio semanal e disponibilidade;weekly_menu_items;7;display_order;smallint;não;não;não;;não;'0'::smallint;display_order smallint DEFAULT '0'::smallint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menu_items;8;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;weekly_menu_items;9;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;weekly_menus;1;id;bigint;não;sim;não;;não;nextval('public.weekly_menus_id_seq'::regclass);id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menus;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Cardápio semanal e disponibilidade;weekly_menus;3;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Cardápio semanal e disponibilidade;weekly_menus;4;slug;character varying(255);não;não;não;;não;;slug character varying(255) NOT NULL
+Cardápio semanal e disponibilidade;weekly_menus;5;starts_on;date;sim;não;não;;não;;starts_on date
+Cardápio semanal e disponibilidade;weekly_menus;6;ends_on;date;sim;não;não;;não;;ends_on date
+Cardápio semanal e disponibilidade;weekly_menus;7;is_active;boolean;não;não;não;;não;true;is_active boolean DEFAULT true NOT NULL
+Cardápio semanal e disponibilidade;weekly_menus;8;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Cardápio semanal e disponibilidade;weekly_menus;9;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_accounts;1;id;bigint;não;sim;não;;não;nextval('public.whatsapp_accounts_id_seq'::regclass);id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_accounts;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_accounts;3;provider;character varying(255);não;não;não;;não;'fake'::character varying;provider character varying(255) DEFAULT 'fake'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_accounts;4;name;character varying(255);não;não;não;;não;;name character varying(255) NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_accounts;5;phone_number_id;character varying(255);sim;não;não;;não;;phone_number_id character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_accounts;6;business_account_id;character varying(255);sim;não;não;;não;;business_account_id character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_accounts;7;display_phone_number;character varying(255);sim;não;não;;não;;display_phone_number character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_accounts;8;status;character varying(255);não;não;não;;não;'disconnected'::character varying;status character varying(255) DEFAULT 'disconnected'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_accounts;9;connection_status_message;text;sim;não;não;;não;;connection_status_message text
+Inteligência artificial e WhatsApp;whatsapp_accounts;10;is_default;boolean;não;não;não;;não;false;is_default boolean DEFAULT false NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_accounts;11;webhook_verified_at;timestamp(0) without time zone;sim;não;não;;não;;webhook_verified_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_accounts;12;last_webhook_at;timestamp(0) without time zone;sim;não;não;;não;;last_webhook_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_accounts;13;connected_at;timestamp(0) without time zone;sim;não;não;;não;;connected_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_accounts;14;settings;json;sim;não;não;;não;;settings json
+Inteligência artificial e WhatsApp;whatsapp_accounts;15;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_accounts;16;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_media_files;1;id;bigint;não;sim;não;;não;nextval('public.whatsapp_media_files_id_seq'::regclass);id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_media_files;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_media_files;3;whatsapp_account_id;bigint;sim;não;sim;whatsapp_accounts.id;não;;whatsapp_account_id bigint
+Inteligência artificial e WhatsApp;whatsapp_media_files;4;message_id;bigint;sim;não;sim;messages.id;não;;message_id bigint
+Inteligência artificial e WhatsApp;whatsapp_media_files;5;whatsapp_webhook_event_id;bigint;sim;não;sim;whatsapp_webhook_events.id;não;;whatsapp_webhook_event_id bigint
+Inteligência artificial e WhatsApp;whatsapp_media_files;6;provider;character varying(255);não;não;não;;não;'meta_cloud'::character varying;provider character varying(255) DEFAULT 'meta_cloud'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_media_files;7;provider_media_id;character varying(255);sim;não;não;;não;;provider_media_id character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_media_files;8;media_type;character varying(255);não;não;não;;não;'unknown'::character varying;media_type character varying(255) DEFAULT 'unknown'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_media_files;9;mime_type;character varying(255);sim;não;não;;não;;mime_type character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_media_files;10;sha256;character varying(255);sim;não;não;;não;;sha256 character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_media_files;11;storage_disk;character varying(255);sim;não;não;;não;;storage_disk character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_media_files;12;file_path;character varying(255);sim;não;não;;não;;file_path character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_media_files;13;status;character varying(255);não;não;não;;não;'received'::character varying;status character varying(255) DEFAULT 'received'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_media_files;14;metadata;json;sim;não;não;;não;;metadata json
+Inteligência artificial e WhatsApp;whatsapp_media_files;15;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_media_files;16;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_media_files;17;original_filename;character varying(255);sim;não;não;;não;;original_filename character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_media_files;18;size_bytes;bigint;sim;não;não;;não;;size_bytes bigint
+Inteligência artificial e WhatsApp;whatsapp_media_files;19;checksum;character varying(255);sim;não;não;;não;;checksum character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_media_files;20;url_expires_at;timestamp(0) without time zone;sim;não;não;;não;;url_expires_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;1;id;bigint;não;sim;não;;não;nextval('public.whatsapp_message_deliveries_id_seq'::regclass);id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;3;whatsapp_account_id;bigint;sim;não;sim;whatsapp_accounts.id;não;;whatsapp_account_id bigint
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;4;conversation_id;bigint;sim;não;sim;conversations.id;não;;conversation_id bigint
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;5;message_id;bigint;sim;não;sim;messages.id;não;;message_id bigint
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;6;provider;character varying(255);não;não;não;;não;'fake'::character varying;provider character varying(255) DEFAULT 'fake'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;7;provider_message_id;character varying(255);sim;não;não;;não;;provider_message_id character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;8;direction;character varying(255);não;não;não;;não;'outbound'::character varying;direction character varying(255) DEFAULT 'outbound'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;9;message_type;character varying(255);não;não;não;;não;'text'::character varying;message_type character varying(255) DEFAULT 'text'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;10;recipient;character varying(255);sim;não;não;;não;;recipient character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;11;sender;character varying(255);sim;não;não;;não;;sender character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;12;status;character varying(255);não;não;não;;não;'queued'::character varying;status character varying(255) DEFAULT 'queued'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;13;content_preview;character varying(500);sim;não;não;;não;;content_preview character varying(500)
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;14;safe_payload;json;sim;não;não;;não;;safe_payload json
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;15;sent_at;timestamp(0) without time zone;sim;não;não;;não;;sent_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;16;delivered_at;timestamp(0) without time zone;sim;não;não;;não;;delivered_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;17;read_at;timestamp(0) without time zone;sim;não;não;;não;;read_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;18;failed_at;timestamp(0) without time zone;sim;não;não;;não;;failed_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;19;error_message;text;sim;não;não;;não;;error_message text
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;20;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_message_deliveries;21;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_sticker_favorites;1;id;bigint;não;sim;não;;não;nextval('public.whatsapp_sticker_favorites_id_seq'::regclass);id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_sticker_favorites;2;company_id;bigint;não;não;sim;companies.id;não;;company_id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_sticker_favorites;3;content_hash;character varying(128);não;não;não;;não;;content_hash character varying(128) NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_sticker_favorites;4;whatsapp_media_file_id;bigint;sim;não;sim;whatsapp_media_files.id;não;;whatsapp_media_file_id bigint
+Inteligência artificial e WhatsApp;whatsapp_sticker_favorites;5;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_sticker_favorites;6;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;1;id;bigint;não;sim;não;;não;nextval('public.whatsapp_webhook_events_id_seq'::regclass);id bigint NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;2;company_id;bigint;sim;não;sim;companies.id;não;;company_id bigint
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;3;whatsapp_account_id;bigint;sim;não;sim;whatsapp_accounts.id;não;;whatsapp_account_id bigint
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;4;provider;character varying(255);não;não;não;;não;'meta_cloud'::character varying;provider character varying(255) DEFAULT 'meta_cloud'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;5;event_type;character varying(255);não;não;não;;não;'webhook'::character varying;event_type character varying(255) DEFAULT 'webhook'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;6;provider_event_id;character varying(255);sim;não;não;;não;;provider_event_id character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;7;status;character varying(255);não;não;não;;não;'received'::character varying;status character varying(255) DEFAULT 'received'::character varying NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;8;request_method;character varying(255);sim;não;não;;não;;request_method character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;9;signature_present;boolean;não;não;não;;não;false;signature_present boolean DEFAULT false NOT NULL
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;10;source_ip_hash;character varying(255);sim;não;não;;não;;source_ip_hash character varying(255)
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;11;raw_payload;json;sim;não;não;;não;;raw_payload json
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;12;sanitized_payload;json;sim;não;não;;não;;sanitized_payload json
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;13;error_message;text;sim;não;não;;não;;error_message text
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;14;received_at;timestamp(0) without time zone;sim;não;não;;não;;received_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;15;processed_at;timestamp(0) without time zone;sim;não;não;;não;;processed_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;16;created_at;timestamp(0) without time zone;sim;não;não;;não;;created_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;17;updated_at;timestamp(0) without time zone;sim;não;não;;não;;updated_at timestamp(0) without time zone
+Inteligência artificial e WhatsApp;whatsapp_webhook_events;18;deduplication_key;character varying(255);sim;não;não;;não;;deduplication_key character varying(255)

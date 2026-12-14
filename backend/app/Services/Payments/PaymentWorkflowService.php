@@ -2,6 +2,7 @@
 
 namespace App\Services\Payments;
 
+use App\Models\CompanySetting;
 use App\Models\Customer;
 use App\Models\CustomerCreditMovement;
 use App\Models\Order;
@@ -24,10 +25,12 @@ class PaymentWorkflowService
     {
         return DB::transaction(function () use ($order, $attributes): Payment {
             $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $this->assertOrderAcceptsFinancialAction($order, 'registrar pagamento');
             $method = (string) ($attributes['method'] ?? Payment::METHOD_PIX);
             $status = (string) ($attributes['status'] ?? $this->defaultStatusFor($method));
 
             $this->assertPaymentMethod($method);
+            $this->assertPaymentMethodIsEnabled($order, $method);
             $this->assertPaymentStatus($status);
 
             $amountCents = $this->positiveOrDefault(
@@ -70,6 +73,20 @@ class PaymentWorkflowService
         return DB::transaction(function () use ($payment, $attributes): PaymentProof {
             $payment = Payment::query()->whereKey($payment->id)->lockForUpdate()->firstOrFail();
             $order = Order::query()->whereKey($payment->order_id)->lockForUpdate()->firstOrFail();
+            $this->assertOrderAcceptsFinancialAction($order, 'anexar comprovante');
+            $metadata = (array) ($attributes['metadata'] ?? []);
+            $mediaId = (int) ($metadata['whatsapp_media_file_id'] ?? 0);
+
+            if ($mediaId > 0) {
+                $existing = PaymentProof::query()
+                    ->where('payment_id', $payment->id)
+                    ->whereJsonContains('metadata->whatsapp_media_file_id', $mediaId)
+                    ->first();
+
+                if ($existing instanceof PaymentProof) {
+                    return $existing;
+                }
+            }
 
             $proof = PaymentProof::query()->create([
                 'payment_id' => $payment->id,
@@ -84,7 +101,7 @@ class PaymentWorkflowService
                 'status' => $attributes['status'] ?? PaymentProof::STATUS_RECEIVED,
                 'received_at' => $attributes['received_at'] ?? now(),
                 'review_notes' => $attributes['review_notes'] ?? null,
-                'metadata' => $attributes['metadata'] ?? null,
+                'metadata' => $metadata !== [] ? $metadata : null,
             ]);
 
             if (! in_array($payment->status, [Payment::STATUS_CONFIRMED, Payment::STATUS_REJECTED], true)) {
@@ -111,6 +128,8 @@ class PaymentWorkflowService
     {
         return DB::transaction(function () use ($payment, $user, $attributes): Payment {
             $payment = Payment::query()->whereKey($payment->id)->lockForUpdate()->firstOrFail();
+            $order = Order::query()->whereKey($payment->order_id)->lockForUpdate()->firstOrFail();
+            $this->assertOrderAcceptsFinancialAction($order, 'confirmar pagamento');
 
             if (in_array($payment->status, [Payment::STATUS_REJECTED, Payment::STATUS_CANCELLED], true)) {
                 throw new DomainException('Rejected or cancelled payments cannot be confirmed.');
@@ -136,7 +155,7 @@ class PaymentWorkflowService
                 'notes' => $attributes['notes'] ?? $payment->notes,
             ])->save();
 
-            $order = $this->recalculateOrderPaymentSummary($payment->order()->firstOrFail());
+            $order = $this->recalculateOrderPaymentSummary($order);
             $this->handleOverpayment($order, $payment, $user, $overpaymentAction, $attributes['credit_notes'] ?? null);
             $order = $this->recalculateOrderPaymentSummary($order);
 
@@ -147,6 +166,154 @@ class PaymentWorkflowService
             $this->transitionOrderAfterSummary($order, $user, 'payment_confirmed', ['payment_id' => $payment->id]);
 
             return $payment->refresh();
+        });
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    public function confirmOrderPayment(Order $order, ?User $user = null, array $attributes = []): Payment
+    {
+        return DB::transaction(function () use ($order, $user, $attributes): Payment {
+            $order = Order::query()
+                ->with('payments')
+                ->whereKey($order->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+            $this->assertOrderAcceptsFinancialAction($order, 'confirmar pagamento');
+
+            $order = $this->recalculateOrderPaymentSummary($order);
+
+            $latestConfirmedPayment = $order->payments()
+                ->where('status', Payment::STATUS_CONFIRMED)
+                ->latest('id')
+                ->first();
+
+            if ((int) $order->amount_due_cents <= 0 && $latestConfirmedPayment instanceof Payment) {
+                return $latestConfirmedPayment->refresh();
+            }
+
+            $method = (string) ($attributes['method'] ?? Payment::METHOD_PIX);
+            $this->assertPaymentMethod($method);
+
+            $reviewablePayments = $order->payments()
+                ->whereIn('status', [
+                    Payment::STATUS_PENDING,
+                    Payment::STATUS_AWAITING_PROOF,
+                    Payment::STATUS_PROOF_RECEIVED,
+                ])
+                ->lockForUpdate()
+                ->get();
+
+            if ($reviewablePayments->isNotEmpty()) {
+                $matchingPayments = $reviewablePayments
+                    ->where('method', $method)
+                    ->values();
+
+                if ($reviewablePayments->count() !== 1 || $matchingPayments->count() !== 1) {
+                    throw new DomainException('Existe mais de uma cobrança aberta ou uma cobrança com outra forma de pagamento. Confirme o comprovante pela conversa vinculada.');
+                }
+
+                return $this->confirmPayment($matchingPayments->sole(), $user, [
+                    'confirmed_amount_cents' => $attributes['amount_cents'] ?? null,
+                    'notes' => $attributes['notes'] ?? null,
+                    'overpayment_action' => $attributes['overpayment_action'] ?? Payment::OVERPAYMENT_PENDING_REVIEW,
+                    'credit_notes' => $attributes['credit_notes'] ?? null,
+                    'confirmed_at' => $attributes['confirmed_at'] ?? null,
+                    'paid_at' => $attributes['paid_at'] ?? null,
+                ]);
+            }
+
+            $this->assertPaymentMethodIsEnabled($order, $method);
+
+            $amountCents = $this->positiveOrDefault(
+                $attributes['amount_cents'] ?? null,
+                $this->defaultAmountFor($order),
+            );
+
+            $payment = Payment::query()->create([
+                'company_id' => $order->company_id,
+                'order_id' => $order->id,
+                'customer_id' => $attributes['customer_id'] ?? $order->payer_customer_id,
+                'created_by_user_id' => $user?->id,
+                'confirmed_by_user_id' => $user?->id,
+                'method' => $method,
+                'provider' => Payment::PROVIDER_MANUAL,
+                'status' => Payment::STATUS_CONFIRMED,
+                'amount_cents' => $amountCents,
+                'confirmed_amount_cents' => $amountCents,
+                'amount_due_after_payment_cents' => max((int) $order->amount_due_cents - $amountCents, 0),
+                'currency' => $attributes['currency'] ?? $order->currency,
+                'overpayment_action' => $attributes['overpayment_action'] ?? Payment::OVERPAYMENT_PENDING_REVIEW,
+                'paid_at' => $attributes['paid_at'] ?? now(),
+                'confirmed_at' => $attributes['confirmed_at'] ?? now(),
+                'notes' => $attributes['notes'] ?? null,
+                'metadata' => $attributes['metadata'] ?? null,
+            ]);
+
+            $order = $this->recalculateOrderPaymentSummary($order);
+            $this->handleOverpayment(
+                $order,
+                $payment,
+                $user,
+                (string) ($payment->overpayment_action ?? Payment::OVERPAYMENT_PENDING_REVIEW),
+                $attributes['credit_notes'] ?? null,
+            );
+            $order = $this->recalculateOrderPaymentSummary($order);
+
+            $payment->forceFill([
+                'amount_due_after_payment_cents' => (int) $order->amount_due_cents,
+            ])->save();
+
+            $this->transitionOrderAfterSummary($order, $user, 'manual_payment_confirmed', ['payment_id' => $payment->id]);
+
+            return $payment->refresh();
+        });
+    }
+
+    public function voidLatestConfirmedPayment(Order $order, User $user, string $reason): Payment
+    {
+        return DB::transaction(function () use ($order, $user, $reason): Payment {
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $payment = $order->payments()
+                ->where('status', Payment::STATUS_CONFIRMED)
+                ->latest('id')
+                ->lockForUpdate()
+                ->first();
+
+            if (! $payment instanceof Payment) {
+                $alreadyVoided = $order->payments()
+                    ->where('status', Payment::STATUS_CANCELLED)
+                    ->whereNotNull('voided_at')
+                    ->latest('id')
+                    ->first();
+
+                if ($alreadyVoided instanceof Payment) {
+                    return $alreadyVoided;
+                }
+
+                throw new DomainException('Nao existe pagamento confirmado para anular neste pedido.');
+            }
+
+            return $this->voidConfirmedPayment($order, $payment, $user, $reason);
+        });
+    }
+
+    public function voidPayment(Order $order, Payment $payment, User $user, string $reason): Payment
+    {
+        return DB::transaction(function () use ($order, $payment, $user, $reason): Payment {
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $payment = Payment::query()->whereKey($payment->id)->lockForUpdate()->firstOrFail();
+
+            if ((int) $payment->order_id !== (int) $order->id) {
+                throw new DomainException('O pagamento nao pertence a este pedido.');
+            }
+
+            if ($payment->status !== Payment::STATUS_CONFIRMED || $payment->voided_at !== null) {
+                throw new DomainException('Somente pagamentos confirmados podem ser anulados.');
+            }
+
+            return $this->voidConfirmedPayment($order, $payment, $user, $reason);
         });
     }
 
@@ -181,10 +348,55 @@ class PaymentWorkflowService
         });
     }
 
+    public function rejectProof(PaymentProof $proof, User $user, string $reason): PaymentProof
+    {
+        return DB::transaction(function () use ($proof, $user, $reason): PaymentProof {
+            $proof = PaymentProof::query()->whereKey($proof->id)->lockForUpdate()->firstOrFail();
+            $payment = Payment::query()->whereKey($proof->payment_id)->lockForUpdate()->firstOrFail();
+            $order = Order::query()->whereKey($proof->order_id)->lockForUpdate()->firstOrFail();
+
+            if ($proof->status === PaymentProof::STATUS_ACCEPTED || $payment->status === Payment::STATUS_CONFIRMED) {
+                throw new DomainException('Confirmed payment evidence must be handled by voiding the payment.');
+            }
+
+            if ($proof->status === PaymentProof::STATUS_REJECTED) {
+                return $proof;
+            }
+
+            $proof->forceFill([
+                'status' => PaymentProof::STATUS_REJECTED,
+                'review_notes' => $reason,
+            ])->save();
+
+            $hasPendingEvidence = PaymentProof::query()
+                ->where('payment_id', $payment->id)
+                ->where('status', PaymentProof::STATUS_RECEIVED)
+                ->exists();
+
+            if (! $hasPendingEvidence && $payment->status === Payment::STATUS_PROOF_RECEIVED) {
+                $payment->forceFill(['status' => Payment::STATUS_AWAITING_PROOF])->save();
+                $this->recalculateOrderPaymentSummary($order);
+
+                if ($order->status !== Order::STATUS_CANCELLED) {
+                    $this->transitionIfOpen(
+                        $order,
+                        Order::STATUS_AWAITING_PAYMENT_PROOF,
+                        $user,
+                        'payment_proof_rejected',
+                        ['payment_id' => $payment->id, 'proof_id' => $proof->id],
+                    );
+                }
+            }
+
+            return $proof->refresh();
+        });
+    }
+
     public function applyCreditToOrder(Order $order, Customer $customer, int $amountCents, ?User $user = null, ?string $notes = null): Payment
     {
         return DB::transaction(function () use ($order, $customer, $amountCents, $user, $notes): Payment {
             $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $this->assertOrderAcceptsFinancialAction($order, 'aplicar credito');
             $this->assertPositiveAmount($amountCents);
             $this->assertSameCompany($order, $customer);
 
@@ -380,6 +592,34 @@ class PaymentWorkflowService
         );
     }
 
+    private function voidConfirmedPayment(Order $order, Payment $payment, User $user, string $reason): Payment
+    {
+        $payment->forceFill([
+            'status' => Payment::STATUS_CANCELLED,
+            'voided_by_user_id' => $user->id,
+            'voided_at' => now(),
+            'void_reason' => $reason,
+        ])->save();
+
+        $order = $this->recalculateOrderPaymentSummary($order);
+
+        if (
+            $order->status !== Order::STATUS_AWAITING_PAYMENT
+            && ! in_array($order->status, [Order::STATUS_FINISHED, Order::STATUS_CANCELLED], true)
+        ) {
+            $this->orders->transitionTo(
+                $order,
+                Order::STATUS_AWAITING_PAYMENT,
+                $user,
+                'payment_confirmation_voided',
+                $reason,
+                ['payment_id' => $payment->id],
+            );
+        }
+
+        return $payment->refresh();
+    }
+
     private function transitionOrderAfterSummary(Order $order, ?User $user, string $reason, array $metadata): void
     {
         $targetStatus = match ($order->payment_status) {
@@ -408,7 +648,11 @@ class PaymentWorkflowService
     ): void {
         $order = $order->refresh();
 
-        if ($order->status === $status || in_array($order->status, Order::LOCKED_STATUSES, true)) {
+        if (
+            $order->status === $status
+            || $order->status === Order::STATUS_READY_TO_PRINT
+            || in_array($order->status, Order::LOCKED_STATUSES, true)
+        ) {
             return;
         }
 
@@ -520,10 +764,29 @@ class PaymentWorkflowService
         }
     }
 
+    private function assertOrderAcceptsFinancialAction(Order $order, string $action): void
+    {
+        if ($order->status === Order::STATUS_CANCELLED) {
+            throw new DomainException("Nao e possivel {$action} em pedido cancelado.");
+        }
+    }
+
     private function assertPaymentMethod(string $method): void
     {
         if (! in_array($method, Payment::METHODS, true)) {
             throw new DomainException("Unsupported payment method [{$method}].");
+        }
+    }
+
+    private function assertPaymentMethodIsEnabled(Order $order, string $method): void
+    {
+        $settings = CompanySetting::query()->where('company_id', $order->company_id)->first()?->settings;
+        $methods = is_array($settings) && is_array($settings['payments']['methods'] ?? null)
+            ? $settings['payments']['methods']
+            : [];
+
+        if (array_key_exists($method, $methods) && ! $methods[$method]) {
+            throw new DomainException('Esta forma de pagamento não está habilitada para novos pagamentos.');
         }
     }
 

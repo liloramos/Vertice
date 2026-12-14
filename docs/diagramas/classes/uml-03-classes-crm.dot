@@ -1,0 +1,28 @@
+digraph G {
+graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.52, ranksep=0.65, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Classes — Empresa, acesso e atendimento", fontsize=20, fontcolor="#18334c"];
+node [fontname="DejaVu Sans", fontsize=13, color="#37658a", fontcolor="#172b3d", penwidth=1.4, margin="0.16,0.11"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#536c80", fontcolor="#172b3d", arrowsize=0.75, penwidth=1.2];
+co [label="{Company|id: bigint\nname: string\nslug: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+us [label="{User|id: bigint\ncompany_id: bigint?\nemail: string\nis_active: bool}", shape=record, style="filled", fillcolor="#edf4fa"];
+cu [label="{Customer|id: bigint\ncompany_id: bigint\nname: string\nphone: string?}", shape=record, style="filled", fillcolor="#edf4fa"];
+cv [label="{Conversation|id: bigint\ncustomer_id: bigint\nautomation_mode: string\nhuman_review_required: bool}", shape=record, style="filled", fillcolor="#edf4fa"];
+me [label="{Message|id: bigint\nconversation_id: bigint\ncontent: text\nsender: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+al [label="{ConversationAlert|id: bigint\nconversation_id: bigint?\nstatus: string\nseverity: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+cs [label="{ConversationWorkflowService|+ switchMode(): Conversation\n+ sendHumanMessage()\n+ retryHumanMessage(): Conversation}", shape=record, style="filled", fillcolor="#edf4fa"];
+ai [label="{CopilotAutomationService|+ handle(): AutomationEvent?}", shape=record, style="filled", fillcolor="#edf4fa"];
+ro [label="{Role|id: bigint\nname: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+pe [label="{Permission|id: bigint\nname: string}", shape=record, style="filled", fillcolor="#edf4fa"];
+{rank=same; co;cs;ai;}
+{rank=same; cu;us;}
+{rank=same; cv;ro;}
+{rank=same; me;al;pe;}
+co -> us [arrowhead=none,taillabel="0..1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+co -> cu [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+us -> ro [arrowhead=none,taillabel="0..*",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+ro -> pe [arrowhead=none,taillabel="0..*",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+cu -> cv [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+cv -> me [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+cv -> al [arrowhead=none,taillabel="0..1",headlabel="0..*",labeldistance=1.5,labelangle=25,labelfontsize=11];
+cs -> cv [style=dashed,arrowhead=vee];
+ai -> me [style=dashed,arrowhead=vee];
+}
