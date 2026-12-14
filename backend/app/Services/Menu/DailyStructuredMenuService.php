@@ -3,6 +3,7 @@
 namespace App\Services\Menu;
 
 use App\Enums\DailyMenuAdjustmentAction;
+use App\Enums\ProductServiceDay;
 use App\Enums\WeeklyMenuSection;
 use App\Enums\WeeklyMenuServiceDay;
 use App\Models\Company;
@@ -29,9 +30,13 @@ class DailyStructuredMenuService
         $company->loadMissing('setting');
 
         $catalog = $this->catalog->catalog($company, $date);
-        $serviceDay = $this->serviceDay($date);
+        $serviceDay = ProductServiceDay::fromDate($date);
+        // Só a grade de componentes é reutilizada. Os ajustes continuam na data da venda.
+        $template = $serviceDay === ProductServiceDay::Sunday
+            ? WeeklyMenuServiceDay::tryFrom($company->setting?->settings['sunday_component_template'] ?? '')
+            : WeeklyMenuServiceDay::from($serviceDay->value);
 
-        if ($serviceDay === null) {
+        if ($template === null) {
             return [
                 'date' => $date->toDateString(),
                 'service_day' => null,
@@ -58,7 +63,7 @@ class DailyStructuredMenuService
                 'starts_on' => $weeklyMenu->starts_on?->toDateString(),
                 'ends_on' => $weeklyMenu->ends_on?->toDateString(),
             ] : null,
-            'sections' => $this->sections($company, $weeklyMenu, $serviceDay, $date),
+            'sections' => $this->sections($company, $weeklyMenu, $template, $date),
             'traditional_products' => $this->traditionalProducts($company, $date),
             'catalog' => $catalog,
         ];
@@ -233,19 +238,6 @@ class DailyStructuredMenuService
             ->orderByDesc('starts_on')
             ->orderBy('id')
             ->first();
-    }
-
-    private function serviceDay(CarbonInterface $date): ?WeeklyMenuServiceDay
-    {
-        return match ($date->dayOfWeekIso) {
-            1 => WeeklyMenuServiceDay::Monday,
-            2 => WeeklyMenuServiceDay::Tuesday,
-            3 => WeeklyMenuServiceDay::Wednesday,
-            4 => WeeklyMenuServiceDay::Thursday,
-            5 => WeeklyMenuServiceDay::Friday,
-            6 => WeeklyMenuServiceDay::Saturday,
-            default => null,
-        };
     }
 
     /**

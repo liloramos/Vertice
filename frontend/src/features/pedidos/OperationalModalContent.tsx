@@ -358,7 +358,16 @@ export function OperationalModalContent({
   }
 
   if (modal === 'add-product' || modal === 'edit-item') {
-    const baseProduct = addItemContext?.product ?? products.find((product) => product.id === selectedProductId)
+    if (!products.some((product) => product.available)) {
+      return (
+        <EmptyState
+          title="Nenhum produto disponível hoje"
+          description="Confira os dias de venda e a disponibilidade dos produtos no Cardápio."
+        />
+      )
+    }
+
+    const baseProduct = products.find((product) => product.id === (addItemContext?.product?.id ?? selectedProductId))
     const selectedProduct = baseProduct
       ? { ...baseProduct, resolvedConfiguration: resolvedProductConfiguration ?? baseProduct.resolvedConfiguration }
       : undefined
@@ -390,7 +399,7 @@ export function OperationalModalContent({
           <p>Crie ou selecione um pedido antes de adicionar itens.</p>
         )}
         <SelectField
-          disabled={!addItemContext || products.length === 0}
+          disabled={!addItemContext}
           label="Produto"
           onChange={onProductChange}
           options={products.map((product) => ({
@@ -399,7 +408,7 @@ export function OperationalModalContent({
             description: product.category,
             disabled: !product.available,
           }))}
-          placeholder={products.length === 0 ? 'Nenhum produto carregado' : 'Selecione um produto'}
+          placeholder="Selecione um produto"
           searchable
           searchPlaceholder="Buscar produto..."
           value={selectedProduct?.id ?? ''}
@@ -1627,6 +1636,12 @@ function buildCompositionSummary(
       if (selectedTokens.has(productOptionToken(option.id))) {
         composition.push(option.selectable_product.name)
       }
+    }
+  }
+
+  for (const component of product.resolvedConfiguration?.daily_components ?? []) {
+    if (selectedTokens.has(dailyComponentToken(component.id))) {
+      composition.push(component.name)
     }
   }
 

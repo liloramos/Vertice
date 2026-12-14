@@ -55,6 +55,8 @@ A carga inicial exige base operacional vazia e solicita uma senha local de pelo 
 
 **Na base já populada**, pule a carga inicial. Para definir uma nova senha dos três usuários fictícios, execute `php artisan db:seed --class=UserAccessSeeder` interativamente em `backend`, apenas nessa demonstração. O comando atualiza os acessos e exige a empresa e os papéis da carga inicial para uso normal. Não use senhas pessoais.
 
+O `AcademicDemoSeeder` inclui a oferta de domingo. Em uma base acadêmica anterior à correção, execute apenas `php artisan db:seed --class=AcademicMenuSeeder` em `backend` para acrescentar os vínculos ausentes. O domingo reutiliza a grade de componentes de segunda-feira, com os ajustes da própria data. As feijoadas continuam exclusivas de sábado.
+
 ## Execução
 
 Em terminais separados, partindo da raiz, mantenha os serviços no endereço local.

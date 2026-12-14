@@ -7023,6 +7023,12 @@ img.avatar {
   box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.22);
 }
 
+@media (max-height: 700px) {
+  .add-item-summary {
+    position: static;
+  }
+}
+
 .add-item-summary__header,
 .add-item-summary__footer {
   display: flex;

@@ -38,6 +38,12 @@ Os [resultados observados](evidencias/README.md) distinguem tentativas e execuç
 
 O Codex revisou a seleção de empresa, corrigiu controles de autorização, acrescentou duas regressões técnicas em [RolePermissionTest](../backend/tests/Feature/Auth/RolePermissionTest.php) e comparou o auditor legado com o catálogo em uma transação de leitura. Também conferiu a matriz, os vínculos relativos, os arquivos preparados para o Git e o pacote de revisão. Os seis roteiros acadêmicos continuam reservados à implementação humana.
 
+## Catálogo da demonstração em 14/12/2026
+
+O Codex reproduziu o bloqueio de domingo no PostgreSQL local. O snapshot retornava 10 produtos, mas o painel substituía a lista pelo cardápio do dia, que retornava zero. A [carga acadêmica](../backend/database/seeders/AcademicMenuSeeder.php) passou a oferecer 32 produtos aos domingos com a grade de segunda-feira. O agente alinhou a consulta do snapshot às escalas e liberações diárias, corrigiu o resumo do item e bloqueou a confirmação com catálogo vazio.
+
+O agente conferiu os sete dias, validou o item e a prévia no navegador e simulou os fluxos de Conversas e Caixa em uma transação revertida. Acrescentou duas regressões técnicas em [MenuCatalogTest](../backend/tests/Feature/Menu/MenuCatalogTest.php). Os seis testes acadêmicos permanecem a cargo da equipe.
+
 ## IA integrada ao produto
 
 O copiloto processa contexto de conversa e produz uma análise sujeita a regras de autoridade. O sistema pode pedir esclarecimento ou indicar revisão humana. O provedor configurado nesta demonstração é simulado. As verificações locais não medem qualidade de respostas de modelos externos. Essa integração é distinta das ferramentas usadas para construir e documentar o software.

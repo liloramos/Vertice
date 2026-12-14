@@ -2126,7 +2126,8 @@ function App() {
         primaryDisabled={
           isActionBusy
           || (activeModal === 'toggle-ai' && !selectedConversation)
-          || ((activeModal === 'add-product' || activeModal === 'edit-item') && !addItemContext)
+          || ((activeModal === 'add-product' || activeModal === 'edit-item')
+            && !selectedProductForAddItem(snapshot.products, addItemContext?.product?.id ?? ''))
           || (activeModal === 'delete-draft' && (!selectedOrder || !getOrderOperationalState(selectedOrder).canDeleteDraft))
           || (activeModal === 'void-payment' && !paymentVoidReason.trim())
           || ((activeModal === 'delete-order-permanent' || activeModal === 'delete-orders-bulk' || activeModal === 'cleanup-test-orders') && deleteConfirmation !== 'EXCLUIR')

@@ -766,7 +766,7 @@ export type DailyMenuComponent = {
 
 export type DailyStructuredMenu = {
   date: string
-  service_day: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | null
+  service_day: ProductServiceDayKey | null
   is_service_day: boolean
   timezone: string
   weekly_menu: {

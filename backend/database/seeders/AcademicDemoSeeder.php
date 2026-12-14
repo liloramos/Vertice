@@ -9,7 +9,7 @@ use RuntimeException;
 
 class AcademicDemoSeeder extends Seeder
 {
-    public function run(): void
+    public static function assertLocalDatabase(): void
     {
         if (! app()->environment('local') || config('database.default') !== 'pgsql'
             || config('database.connections.pgsql.database') !== 'vertice_tcc'
@@ -17,6 +17,11 @@ class AcademicDemoSeeder extends Seeder
             || ! in_array(config('database.connections.pgsql.host'), ['127.0.0.1', 'localhost', '::1'], true)) {
             throw new RuntimeException('A demonstração exige o PostgreSQL local vertice_tcc.');
         }
+    }
+
+    public function run(): void
+    {
+        self::assertLocalDatabase();
 
         foreach (['whatsapp.provider', 'ai.provider', 'ai.copilot.provider', 'delivery.maps.provider'] as $key) {
             if (config("chatbotcrm.$key") !== 'fake') {
@@ -43,6 +48,7 @@ class AcademicDemoSeeder extends Seeder
                 // RestaurantBaseSeeder restabelece a semana fechada durante a carga estruturada.
                 SolRestaurantOperatingHoursSeeder::class,
                 SolRestaurantConversationConfigurationSeeder::class,
+                AcademicMenuSeeder::class,
             ]);
         });
     }

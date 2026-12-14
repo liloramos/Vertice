@@ -115,7 +115,7 @@ class OperationalCrmPresenter
                 ->values(),
             'conversations' => $conversations->map(fn (Conversation $conversation): array => $this->conversation($conversation))->values(),
             'customers' => $customers->map(fn (Customer $customer): array => $this->customer($customer))->values(),
-            'products' => $products->map(fn (Product $product): array => $this->product($product))->values(),
+            'products' => $products->map(fn (Product $product): array => $this->availableProduct($product))->values(),
             'deliveries' => $orders
                 ->filter(fn (Order $order): bool => in_array($order->fulfillment_type, [
                     Order::FULFILLMENT_DELIVERY,
@@ -274,7 +274,7 @@ class OperationalCrmPresenter
     /**
      * @return array<string, mixed>
      */
-    public function product(Product $product): array
+    private function availableProduct(Product $product): array
     {
         return [
             'id' => (string) $product->id,
@@ -282,7 +282,8 @@ class OperationalCrmPresenter
             'name' => $product->name,
             'description' => $product->description ?: $product->notes_hint ?: 'Produto cadastrado para operacao do cardapio.',
             'price' => $this->cents((int) ($product->base_price_cents ?? 0)),
-            'available' => (bool) ($product->is_active && $product->is_available_by_default),
+            // availableProducts já aplicou a escala e as liberações diárias.
+            'available' => true,
             'tags' => collect([
                 $product->product_type,
                 $product->menu_rule_code,
