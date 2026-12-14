@@ -1,6 +1,8 @@
 # Estrutura física e vínculos
 
-Catálogo consultado no esquema público da instância acadêmica PostgreSQL em 12/12/2026. A consulta leu metadados de colunas e chaves estrangeiras, sem extrair linhas das tabelas. A indicação de nulabilidade se refere à coluna de origem. A regra de exclusão é a da restrição física. Regras de negócio podem impedir a operação antes da aplicação dessa restrição.
+Em 12/12/2026, extraímos os metadados do esquema público do PostgreSQL acadêmico. O inventário descreve as 66 tabelas e as 160 chaves estrangeiras. Os [diagramas e o dicionário](../diagramas/banco-de-dados/README.md) detalham as colunas por domínio.
+
+A nulabilidade se refere à coluna de origem. A regra de exclusão indica o comportamento do banco quando o registro referenciado é removido. As regras da aplicação podem impedir a exclusão antes dessa etapa.
 
 ## Tabelas
 

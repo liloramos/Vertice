@@ -1,8 +1,8 @@
 # Galeria do painel
 
-As 16 capturas vieram do ambiente de demonstração da equipe. Os arquivos foram renomeados para navegação e preservam os pixels originais. Selecione uma imagem para ler os campos em tamanho integral.
+As 16 telas ilustram operações do Vértice com contas e clientes de demonstração. Selecione uma captura para ampliar. Cada seção apresenta exemplos de momentos diferentes da operação.
 
-As telas mostram pedidos e datas diferentes. Os valores da interface pertencem à demonstração. O [teste de idempotência](../../09-testes.md#ct-aca-004) usa dados próprios e um Pix de R$ 16,00. A troca de modo em Conversas mostra o controle pelo operador e não comprova uma chamada a um modelo externo.
+No atendimento, a mudança de modo mostra como o operador controla a automação. No financeiro, os valores pertencem aos pedidos de demonstração. O [teste de idempotência](../../09-testes.md#ct-aca-004) usa um pedido independente com Pix de R$ 16,00.
 
 ## Acesso e operação
 
@@ -39,11 +39,3 @@ As telas mostram pedidos e datas diferentes. Os valores da interface pertencem �
 | [![Fila de pagamentos](pagamentos-pendentes.png)](pagamentos-pendentes.png) | **Fila de pagamentos** — Exemplo de pendência de R$ 8,01 aguardando conferência humana. |
 | [![Detalhe financeiro](pagamento-confirmado.png)](pagamento-confirmado.png) | **Detalhe financeiro** — O valor confirmado de R$ 8,01 corresponde à taxa de entrega, com itens zerados. |
 | [![Financeiro do período](financeiro.png)](financeiro.png) | **Financeiro do período** — Filtros de consulta e recebimento demonstrativo de R$ 16,01. |
-
-## Revisão para divulgação
-
-Duas capturas do pacote foram mantidas apenas na origem. A de cardápio mostra o domingo sem oferta antes da [correção do catálogo](../../12-uso-de-ia.md). A de entrega exibe endereço e localização no mapa. Refazer a primeira com a oferta atual e a segunda com localização sintética ou devidamente anonimizada.
-
-A imagem recebida como composição de produto mostra o cadastro de um novo produto. Para evidenciar a seleção de componentes, registrar o modal de inclusão de um item. Para demonstrar a intervenção após análise insegura, registrar o alerta e a tomada de controle em ambiente simulado.
-
-Antes de publicar, confirmar autorização para expor produtos e preços herdados, inclusive nas telas de pedidos, caixa e comanda. Para novas capturas, seguir a [configuração de demonstração](../../08-seguranca.md), usar contas e clientes fictícios, ocultar credenciais e evitar endereços identificáveis. Manter a imagem original fora do repositório se houver dados a ocultar.

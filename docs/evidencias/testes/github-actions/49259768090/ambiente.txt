@@ -1,0 +1,12 @@
+Projeto: Vertice
+Suite: Academic
+Commit: b920562cd5ed40ac8cc3ca9cc34531e32bfc4b4b
+Referencia: refs/heads/main
+Execucao: 49259768090
+Mon Dec 14 09:58:06 UTC 2026
+PHP 8.4.28 (cli) (built: Nov 21 2026 08:43:41) (NTS)
+Copyright (c) The PHP Group
+Zend Engine v4.4.28, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.28, Copyright (c), by Zend Technologies
+PHPUnit 12.5.28 by Sebastian Bergmann and contributors.
+

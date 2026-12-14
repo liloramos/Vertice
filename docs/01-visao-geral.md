@@ -11,16 +11,16 @@ O Vértice é um sistema de gestão de vendas com CRM e inteligência artificial
 | Caixa e cozinha | O caixa registra a venda e confere recebimentos. A cozinha usa a comanda vinculada ao pedido. São funções operacionais, sem pressupor perfis próprios no sistema. |
 | Administração | Configura catálogo, horários, equipe, formas de pagamento, impressão e entrega. Acompanha os totais por período. |
 
-## Exemplo de decisão
+## Uma venda em duas etapas
 
-Um cliente envia uma imagem depois de pedir pagamento por Pix. O atendimento pode associar essa evidência à cobrança. Quem confere o recebimento ainda precisa tomar a decisão financeira. Um pedido encerrado com saldo pendente continua distinguível de um pedido pago.
-
-A versão local permite examinar esses vínculos com dados fictícios. Não efetua transferências bancárias nem mede desempenho de fornecedores. Resultados de campo relatados sem amostragem controlada estão contextualizados na [evolução](13-evolucao-do-projeto.md).
+Ao receber a imagem de um comprovante de Pix, o atendente pode vinculá-la à cobrança. O recebimento continua pendente até a conferência financeira. Essa separação evita contabilizar como receita uma imagem recebida pelo chat. Se um pedido for encerrado com saldo em aberto, o valor continua registrado como devido.
 
 ## Escopo da avaliação
 
-| Situação | O que observar |
+| Área | Comportamento avaliado |
 |---|---|
-| Implementado | A equipe pode consultar o histórico do cliente, montar um pedido, calcular o total, confirmar recebimentos e gerar a prévia da comanda. Os [testes](09-testes.md) verificam recortes desses fluxos. |
-| Simulado na configuração acadêmica | Os adaptadores locais permitem avaliar o fluxo sem enviar mensagens a clientes ou consultar modelos e mapas externos. O teste de intervenção humana controla a saída da análise por Mockery. |
-| Avaliação futura | Medir tempos de operação, observar uso em campo e testar equipamentos, concorrência e provedores reais em ambiente autorizado. Os [relatos históricos](13-evolucao-do-projeto.md) não medem o efeito causal do sistema. |
+| Operação | Consulta do histórico, montagem do pedido, cálculo do total, confirmação de recebimentos e prévia da comanda. A [galeria](assets/capturas/README.md) mostra essas etapas no painel. |
+| Integrações | Os adaptadores simulados permitem exercitar o atendimento sem enviar mensagens a clientes ou consultar serviços de IA e mapas. No teste de intervenção humana, controlamos a saída da análise com Mockery. |
+| Testes | Os [seis cenários](09-testes.md) verificam comportamentos específicos do backend em ambiente isolado. Os [relatórios](evidencias/testes/README.md) registram os resultados locais e no GitHub Actions. |
+
+O Vértice registra recebimentos sem realizar transferências bancárias. O estudo não mediu a qualidade de modelos externos, o desempenho sob concorrência ou o efeito da adoção do sistema nos tempos de atendimento. As [observações de campo](13-evolucao-do-projeto.md) contextualizam o problema.

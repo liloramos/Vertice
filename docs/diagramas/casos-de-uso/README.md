@@ -1,6 +1,6 @@
 # Casos de uso
 
-As duas vistas separam as atividades de venda e atendimento das funções administrativas. Consulte os [requisitos funcionais](../../04-requisitos.md) e os [controles de acesso](../../08-seguranca.md).
+A primeira vista reúne as ações de atendimento e venda. A segunda mostra as funções administrativas e de controle de acesso. Os [requisitos funcionais](../../04-requisitos.md) descrevem as operações e as [regras de autorização](../../08-seguranca.md) delimitam o acesso de cada perfil.
 
 [Índice de diagramas](../README.md) · [Pranchas em Draw.io](../Vertice_Diagramas_Academicos.drawio)
 

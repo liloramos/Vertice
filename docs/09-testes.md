@@ -1,6 +1,8 @@
 # 09. Testes acadêmicos
 
-A suíte `Academic` reúne seis testes de integração do backend. A equipe informou desenvolvimento assistido, revisão humana e aprovação individual e conjunta em `8a2cf28`. A repetição local em `b027617` confirmou os seis casos em conjunto. Consulte os [resultados por versão](evidencias/testes/README.md) e a [matriz de requisitos](10-rastreabilidade.md).
+A suíte `Academic` reúne seis testes de integração do backend. Cada cenário verifica uma decisão do fluxo de venda ou atendimento e seus efeitos na sessão ou no banco de dados. A [matriz](10-rastreabilidade.md) identifica as regras e os requisitos relacionados.
+
+Após a integração pelo [PR #1](https://github.com/liloramos/Vertice/pull/1), a [execução na main](https://github.com/liloramos/Vertice/actions/runs/49259768090) concluiu os seis testes com 78 asserções, sem erros, falhas ou casos ignorados. O PHPUnit 12.5.28 registrou 0,868 s e 69 MB em PHP 8.4.28 com SQLite em memória. O workflow completo levou 23 s.
 
 | Caso | Arquivo | Verificação central | Asserções |
 |---|---|---|---:|
@@ -12,18 +14,18 @@ A suíte `Academic` reúne seis testes de integração do backend. A equipe info
 | [CT-ACA-006](#ct-aca-006) | [AiHumanHandoffTest.php](../backend/tests/Academic/AiHumanHandoffTest.php) | Alerta e intervenção humana | 14 |
 | **Total** | | **6 aprovados** | **78** |
 
-As [figuras explicativas](evidencias/testes/figuras/README.md) apresentam as etapas dos cenários e a metodologia de automação. Os resultados medidos constam dos relatórios JUnit.
+As [figuras explicativas](evidencias/testes/figuras/README.md) apresentam as etapas dos cenários e a metodologia de automação. Os [relatórios locais e remotos](evidencias/testes/README.md) permitem comparar os resultados por commit.
 
 ## Reprodução
 
-Siga a [preparação do backend](../README.md#executar-os-seis-testes-acadêmicos). Em `backend`, o primeiro comando executa o conjunto e o segundo seleciona uma classe.
+Siga a [preparação do backend](../README.md#execução-local-da-suíte-acadêmica). Em `backend`, o primeiro comando executa o conjunto e o segundo seleciona uma classe.
 
 ```powershell
 php vendor/bin/phpunit --testsuite Academic --testdox --fail-on-empty-test-suite --fail-on-skipped --fail-on-incomplete --fail-on-risky
 php vendor/bin/phpunit --testsuite Academic --filter PaymentIdempotencyTest
 ```
 
-O [PHPUnit](../backend/phpunit.xml) força SQLite em memória. As classes usam `RefreshDatabase`, papéis e permissões de teste e dados criados em cada cenário. A [classe base](../backend/tests/TestCase.php) aplica a proteção de banco e bloqueia requisições HTTP externas sem simulação pelo cliente Laravel. As chamadas ao aplicativo passam pelo ambiente de teste do framework. Dispensa-se a carga de demonstração.
+O [PHPUnit](../backend/phpunit.xml) força SQLite em memória. As classes usam `RefreshDatabase` e carregam os papéis e as permissões de teste. A [classe base](../backend/tests/TestCase.php) aplica a proteção de banco e bloqueia requisições HTTP externas sem simulação pelo cliente Laravel. As chamadas ao aplicativo passam pelo ambiente de teste do framework. Cada cenário cria seus próprios dados e pode ser executado sem a carga de demonstração.
 
 ## Cenários executados
 
@@ -31,7 +33,7 @@ O [PHPUnit](../backend/phpunit.xml) força SQLite em memória. As classes usam `
 
 **Autenticação e encerramento de sessão** · RF-001 e RNF-001.
 
-Com um atendente de empresa identificada, e-mail sintético e senha gerada no teste, `POST /api/app/login` retorna 200 e identifica usuário e empresa. `GET /api/app/session` confirma a sessão. `POST /api/app/logout` retorna 200 e deixa o cliente sem autenticação. Nova tentativa de login com senha errada retorna 422 com erro em `email`. A consulta final de sessão retorna 401 e `authenticated=false`.
+O cenário cria uma conta de atendente vinculada a uma empresa, com e-mail fictício e senha gerada no teste. A chamada `POST /api/app/login` retorna 200 e identifica o usuário e a empresa. `GET /api/app/session` confirma a sessão. `POST /api/app/logout` retorna 200 e deixa o cliente sem autenticação. Nova tentativa de login com senha errada retorna 422 com erro em `email`. A consulta final de sessão retorna 401 e `authenticated=false`.
 
 ### CT-ACA-002
 
@@ -53,13 +55,13 @@ O teste confere empresa e pagador, um pedido, uma linha com duas unidades, preç
 
 O gerente prepara um pedido com um item de R$ 16,00 usando `OrderWorkflowService`. `PaymentWorkflowService::recordPayment` registra um Pix pendente de 1.600 centavos. O valor pago ainda é zero. Duas chamadas consecutivas a `POST /api/app/orders/{order}/payments/confirm` enviam `method=pix` e `amount_cents=1600`. Ambas retornam 200 e `data.paymentStatus=pago`.
 
-Permanece um único pagamento, com o identificador original, confirmado pelo operador. O pedido fica com R$ 16,00 pagos e saldo zero. O valor positivo é uma condição do cenário. Não há envio de comprovante, conexão bancária, tentativa com valor inválido ou requisições concorrentes.
+Permanece um único pagamento, com o identificador original, confirmado pelo operador. O pedido fica com R$ 16,00 pagos e saldo zero. O cenário utiliza um valor positivo e duas requisições sequenciais. A validação de valores inválidos, o envio de comprovantes, a integração bancária e as requisições concorrentes ficam fora desse teste.
 
 ### CT-ACA-005
 
 **Prévia da comanda** · RNE-011, RF-018 e RNF-004.
 
-O atendente prepara dois pedidos de retirada usando o serviço de pedidos. Os dados que devem permanecer separados são os seguintes.
+O atendente prepara dois pedidos de retirada. Cada prévia deve conter apenas os dados do pedido correspondente.
 
 | Cliente | Item | Valor | Observação |
 |---|---|---:|---|
@@ -78,7 +80,7 @@ Uma conversa automática na versão zero recebe uma mensagem sintética. O cená
 
 O serviço real `CopilotAutomationService::handle` processa a análise. O teste verifica a decisão de revisão, a exigência de confirmação, a sinalização na conversa e o alerta aberto `low_confidence_ai`. Nenhum pedido, pagamento ou mensagem de saída é criado. O gerente assume com `POST /api/app/conversations/{conversation}/mode`, modo `manual` e justificativa. A resposta é 200. O teste confere a atribuição ao operador, a tomada de controle, a versão 1 e a resolução do alerta.
 
-O retorno simulado indica `PROVIDER_UNAVAILABLE` e `provider_failure`. A simulação começa no resultado da análise. O caso exercita decisão e transferência reais sem provocar uma falha de rede, medir a qualidade de um modelo externo ou enviar um turno posterior.
+O retorno simulado indica `PROVIDER_UNAVAILABLE` e `provider_failure`. O caso exercita decisão e transferência reais sem provocar uma falha de rede, medir a qualidade de um modelo externo ou enviar um turno posterior.
 
 ## Alcance
 

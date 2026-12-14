@@ -1,61 +1,48 @@
 # 08. Segurança e isolamento
 
-## Antes de iniciar
+O Vértice decide o acesso a uma operação a partir da sessão, do perfil do usuário e da empresa à qual pertence o recurso. O servidor aplica essas verificações mesmo quando a interface oculta uma ação.
 
-As orientações abaixo descrevem uma instalação acadêmica nova e isolada. Instalações locais podem ter configurações diferentes. Não distribua cópias desses ambientes.
+## Autenticação e autorização
 
-Use os exemplos versionados de [backend](../backend/.env.example) e [frontend](../frontend/.env.example). Guarde os valores reais apenas na configuração local ignorada. Em ambiente novo, gere a chave da aplicação e use credenciais exclusivas do PostgreSQL acadêmico.
+O painel usa cookies de sessão e proteção CSRF. No login, o Laravel verifica as credenciais e o estado da conta e regenera a sessão. Ao sair, invalida a sessão e renova o token CSRF. O [CT-ACA-001](09-testes.md#ct-aca-001) cobre o acesso válido, a consulta de sessão, a saída e a tentativa com senha incorreta.
 
-| Controle | Configuração de demonstração |
+Os [middlewares](../backend/app/Http/Middleware) aplicam as exigências de cada rota. A [relação de rotas e permissões](especificacao/rotas.md) permite comparar operações com efeitos diferentes. A confirmação financeira passa pelos controles de autenticação e conta ativa do painel. A anulação de um recebimento tem controles adicionais. O teste de idempotência avalia a repetição da confirmação e não cobre todas as combinações de perfil e ação financeira.
+
+## Isolamento entre empresas
+
+O [resolvedor de empresa](../backend/app/Http/Controllers/Api/Concerns/ResolvesOperationalCompany.php) determina o contexto operacional de cada requisição.
+
+| Situação da conta | Acesso |
 |---|---|
-| Contexto | `APP_ENV=local`, `APP_NAME="Vértice"`, `DB_CONNECTION=pgsql`, `DB_DATABASE=vertice_tcc`, `DB_HOST=127.0.0.1`. Deixe `DB_URL` ausente e use a porta da instância acadêmica. |
-| Integrações | `WHATSAPP_PROVIDER`, `AI_PROVIDER`, `AI_COPILOT_PROVIDER` e `DELIVERY_MAPS_PROVIDER` iguais a `fake`. `PRINTING_PROVIDER=browser`. |
-| Ações | `AI_ALLOW_AUTO_SEND=false` e `AI_COPILOT_ACT_SAFE_ENABLED=false`. Manter desativada a limpeza destrutiva de testes. |
-| Rede e dados | Use loopback nas duas portas. Mantenha vazias as chaves de IA, Google, Meta e as configurações de suporte externo. Para e-mail, use `MAIL_MAILER=log` ou `array`. |
-| Navegador | Deixe `VITE_API_BASE_URL` e `VITE_DELIVERY_GOOGLE_BROWSER_API_KEY` vazios e `VITE_ENABLE_MOCK_FALLBACK` desligado. Tudo que o Vite expõe ao cliente é público. |
+| Usuário vinculado, inclusive superadministrador | Opera na própria empresa, de acordo com o perfil e as permissões. A edição dos dados da empresa exige vínculo. |
+| `super_admin` sem vínculo | Pode selecionar a empresa pelo identificador textual (`slug`) ou utilizar a empresa padrão. |
+| Outra conta ativa sem vínculo | Recebe 403 ao solicitar o contexto operacional. O perfil pessoal e a saída da sessão continuam disponíveis. |
 
-Ative `DEMO_DATA_ENABLED=true` somente na demonstração para listar os clientes e conversas fictícios. O PHPUnit força o valor inicial falso.
+Uma consulta de conversa compara a empresa do recurso com a empresa da sessão. O [CT-ACA-002](09-testes.md#ct-aca-002) verifica que a consulta pelo identificador de outra empresa retorna 404 sem expor o conteúdo da conversa.
 
-O assistente de suporte interno consulta a presença da chave OpenAI em `SystemAssistantService`. Deixe-a vazia mesmo com o provedor de copiloto simulado para que o assistente use a resposta local.
+Nas rotas auxiliares de automação, impressão e estado das integrações, [EnsureCompanyAccess](../backend/app/Http/Middleware/EnsureCompanyAccess.php) verifica o vínculo com pedidos, vias, conversas e sugestões. As permissões específicas continuam aplicáveis.
 
-O seeder principal de demonstração recusa os provedores externos e protege a carga inicial. `UserAccessSeeder` só permite contas em ambiente local ou de teste. A senha pode ser solicitada no terminal ou fornecida ao processo por `VERTICE_DEMO_PASSWORD`. Não grave esse valor em comandos versionados. O material público não inclui a senha usada na validação.
+## Credenciais e variáveis de ambiente
 
-## Controles e limites
+Os arquivos de exemplo do [backend](../backend/.env.example) e do [frontend](../frontend/.env.example) documentam a configuração. Cada instalação mantém suas credenciais fora do controle de versão. O frontend só deve receber valores que possam ser públicos, pois as variáveis expostas pelo Vite chegam ao navegador.
 
-O painel depende de sessão, CSRF e usuário ativo. Permissões e papéis variam por rota. O controlador de conversas compara a empresa do recurso com a empresa resolvida. Arquivos e mídias requerem revisão própria de autorização. A rota de confirmação financeira tem `auth` e `active` no grupo do painel. As rotas de anulação declaram controles adicionais. A equipe deve validar a política de perfis para cada ação sensível antes de ampliar o uso.
-
-O [resolvedor de empresa](../backend/app/Http/Controllers/Api/Concerns/ResolvesOperationalCompany.php) usa a empresa da conta vinculada, inclusive para o superadministrador vinculado. Somente um `super_admin` sem vínculo pode selecionar outra empresa por slug ou usar a empresa padrão. Os demais usuários sem vínculo recebem 403 no acesso operacional. O perfil pessoal e a saída da sessão continuam disponíveis. A edição dos dados da própria empresa exige vínculo.
-
-As rotas auxiliares de automação, impressão e estado das integrações usam [EnsureCompanyAccess](../backend/app/Http/Middleware/EnsureCompanyAccess.php). Para uma conta vinculada, o middleware compara a empresa do pedido, da via, da conversa ou da sugestão com a da conta e responde 404 para um recurso alheio. Os controles de permissão continuam aplicáveis. A distinção entre superadministrador global e vinculado também vale para acesso a avatares de terceiros.
-
-A impressão e os históricos podem carregar dados pessoais. Use clientes fictícios, comprovantes sintéticos e endereços de teste. Não publique logs, capturas de produção, consentimentos assinados, cópias de banco ou o backup documental. Uma auditoria por padrões não garante anonimização integral, nem permite concluir conformidade jurídica.
-
-## Testes
-
-[phpunit.xml](../backend/phpunit.xml) força SQLite em memória, `DB_URL` vazia, sessão e cache em memória e provedores simulados. [TestCase](../backend/tests/TestCase.php) utiliza a [guarda de banco](../backend/tests/Support/TestDatabaseSafetyGuard.php) e impede requisições do cliente HTTP do Laravel sem simulação. A guarda também admite bancos com sufixo de testes, mas esta execução usa exclusivamente SQLite. Não reutilize cache de configuração da aplicação na suíte.
-
-Reavalie os dois lockfiles npm e o lockfile Composer antes de distribuir o sistema. Os [resultados](evidencias/README.md) valem para as versões auditadas.
-
-## Revisão preliminar para publicação em 14/12/2026
-
-O recorte abrange a árvore de trabalho, os novos materiais e os 38 commits alcançáveis a partir de `b027617`. A comparação usa a referência local `origin/main` em `af346ef`, sem atualização pela rede. A busca por nomes de arquivos e padrões em conteúdo textual não abrange todas as referências remotas, mídias binárias ou cópias externas.
-
-| Arquivos e revisões | Providência |
+| Área | Configuração da demonstração local |
 |---|---|
-| `.env` da raiz em `ac300be`, modificado em `635e557` e removido em `61cd2a3` | Confirmar a revogação ou rotação da credencial exposta em `ac300be`, inclusive onde possa ter sido reutilizada. A remoção posterior mantém o conteúdo acessível no histórico. O commit também integra a referência local `origin/main`. Avaliar separadamente a necessidade de saneamento antes de publicar. |
-| `backend/.env` e `frontend/.env` locais | Manter ignorados. Revisar restrições das chaves externas e o conteúdo gerado pelo Vite antes de distribuir qualquer compilação. Apenas modelos `.env.example` estão versionados na árvore atual. |
-| `backend/database/seeders/SolRestaurant*Seeder.php` e referências comerciais no catálogo | Validar autorização de divulgação de preços, cardápio, respostas e identidade de origem. Revisar também contatos de exemplo e identificação de autores em metadados. |
-| `docs/backlog/`, `bpmn/` e `imgs/` em revisões anteriores a `e9656cd`, inclusive `24cd955` | Revisar os planos internos, instruções para agentes, modelos e imagens históricos antes de tornar o histórico público. |
-| `backend/storage/`, `backend/vendor/`, `node_modules/`, caches e saídas de compilação | Manter arquivos locais fora da entrega. O inventário versionado não identificou dumps, logs operacionais, árvores de dependências instaladas ou arquivos temporários de execução. |
+| Aplicação | `APP_ENV=local`, chave `APP_KEY` exclusiva e serviços acessíveis pela interface de rede local `127.0.0.1`. |
+| Dados | `DB_CONNECTION=pgsql`, `DB_DATABASE=vertice_tcc`, `DB_HOST=127.0.0.1` e porta da instância acadêmica. Manter `DB_URL` sem valor e usar credenciais exclusivas para a base. |
+| Dados de exemplo | `DEMO_DATA_ENABLED=true` permite exibir clientes e conversas fictícios. A [carga inicial](../backend/database/seeders/AcademicDemoSeeder.php) verifica o ambiente, os provedores e as tabelas operacionais. |
+| Integrações | `WHATSAPP_PROVIDER`, `AI_PROVIDER`, `AI_COPILOT_PROVIDER` e `DELIVERY_MAPS_PROVIDER` em `fake`. Impressão por `PRINTING_PROVIDER=browser` e e-mail por `MAIL_MAILER=array` ou `log`. |
+| Automação | `AI_ALLOW_AUTO_SEND=false` e `AI_COPILOT_ACT_SAFE_ENABLED=false`. Manter as chaves de IA, mapas, Meta e suporte externo vazias. O assistente interno consulta a presença da chave OpenAI independentemente do provedor do copiloto. |
+| Navegador | `VITE_API_BASE_URL` e `VITE_DELIVERY_GOOGLE_BROWSER_API_KEY` vazios. Manter `VITE_ENABLE_MOCK_FALLBACK` desativado para que o painel use a API local. |
 
-A triagem não identificou outra chave de provedor confirmada na árvore atual. Antes da publicação, repetir a verificação sobre a revisão destinada ao envio, revisar as imagens manualmente e resolver as pendências com o responsável. Uma alteração de histórico exige decisão e autorização específicas.
+A carga de acessos aceita uma senha de demonstração informada de forma interativa ou pela variável de processo `VERTICE_DEMO_PASSWORD`. O [guia de instalação](../README.md#instalação-local-do-painel) descreve a criação dos perfis e a atualização de senhas no ambiente acadêmico.
 
-### Origem das pendências
+## Proteção de dados
 
-| Alcance | Constatação |
-|---|---|
-| Já presente no histórico de `origin/main` | Os commits `ac300be`, `635e557` e `61cd2a3` estão entre os 34 commits dessa referência. A árvore de `af346ef` também contém 55 arquivos em `docs/backlog/`, 7 em `bpmn/` e 52 em `imgs/`. A remoção posterior desses diretórios em `e9656cd` preserva as versões anteriores no Git. |
-| Quatro commits da branch após `af346ef` | `e9656cd` acrescentou 11 arquivos `SolRestaurant*Seeder.php` com conteúdo de catálogo e configuração a revisar. Os demais commits tratam de disponibilidade, testes acadêmicos e automação. A triagem não confirmou nova credencial operacional nesses commits. |
-| Materiais preparados na árvore de trabalho | A [galeria](assets/capturas/README.md) usa dados demonstrativos e inclui produtos e preços herdados. A captura com endereço e mapa ficou fora da entrega. Os [relatórios locais](evidencias/testes/README.md) foram conferidos quanto a caminhos pessoais. Os ZIPs e os originais externos permanecem fora da árvore. |
+Conversas, endereços, comprovantes, arquivos de mídia e comandas podem conter dados pessoais. A autorização de cada recurso precisa ser aplicada também na consulta de anexos e na geração de vias. Na demonstração, utilizamos clientes fictícios e exemplos de venda. Os relatórios de teste locais usam caminhos relativos para evitar a identificação do ambiente pessoal.
 
-**Publicação condicionada** à confirmação de revogação ou rotação da credencial histórica e à autorização de divulgação dos materiais comerciais. A referência local não confirma a situação atual do servidor remoto.
+## Isolamento dos testes
+
+O [PHPUnit](../backend/phpunit.xml) força `APP_ENV=testing`, SQLite em memória, `DB_URL` vazia e cache e sessão em memória. A suíte usa um caminho próprio para o cache de configuração. A [proteção do banco](../backend/tests/Support/TestDatabaseSafetyGuard.php) verifica o ambiente antes da inicialização e a conexão resolvida pela aplicação. A [classe base](../backend/tests/TestCase.php) impede requisições externas sem simulação pelo cliente HTTP do Laravel.
+
+No [GitHub Actions](../.github/workflows/academic-tests.yml), cada execução gera uma chave temporária e utiliza os provedores simulados. O job tem permissão de leitura do conteúdo do repositório. Os [resultados](evidencias/testes/README.md) cobrem o comportamento da aplicação nas condições de teste. Bloqueios concorrentes em PostgreSQL e o comportamento dos serviços externos exigem ambientes próprios de validação.

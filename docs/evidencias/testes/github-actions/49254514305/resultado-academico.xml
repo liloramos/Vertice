@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/home/runner/work/Vertice/Vertice/backend/phpunit.xml" tests="6" assertions="78" errors="0" failures="0" skipped="0" time="0.673183">
+    <testsuite name="Academic" tests="6" assertions="78" errors="0" failures="0" skipped="0" time="0.673183">
+      <testsuite name="Tests\Academic\AiHumanHandoffTest" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/AiHumanHandoffTest.php" tests="1" assertions="14" errors="0" failures="0" skipped="0" time="0.471722">
+        <testcase name="test_falha_da_ia_exige_intervencao_humana" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/AiHumanHandoffTest.php" line="28" class="Tests\Academic\AiHumanHandoffTest" classname="Tests.Academic.AiHumanHandoffTest" assertions="14" time="0.471722"/>
+      </testsuite>
+      <testsuite name="Tests\Academic\AuthenticationTest" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/AuthenticationTest.php" tests="1" assertions="20" errors="0" failures="0" skipped="0" time="0.036653">
+        <testcase name="test_autenticacao_e_encerramento_da_sessao" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/AuthenticationTest.php" line="19" class="Tests\Academic\AuthenticationTest" classname="Tests.Academic.AuthenticationTest" assertions="20" time="0.036653"/>
+      </testsuite>
+      <testsuite name="Tests\Academic\CompanyIsolationTest" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/CompanyIsolationTest.php" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.033198">
+        <testcase name="test_usuario_acessa_apenas_conversas_da_propria_empresa" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/CompanyIsolationTest.php" line="19" class="Tests\Academic\CompanyIsolationTest" classname="Tests.Academic.CompanyIsolationTest" assertions="5" time="0.033198"/>
+      </testsuite>
+      <testsuite name="Tests\Academic\OrderRegistrationTest" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/OrderRegistrationTest.php" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.038308">
+        <testcase name="test_registro_de_pedido_e_calculo_do_total" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/OrderRegistrationTest.php" line="23" class="Tests\Academic\OrderRegistrationTest" classname="Tests.Academic.OrderRegistrationTest" assertions="10" time="0.038308"/>
+      </testsuite>
+      <testsuite name="Tests\Academic\OrderTicketTest" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/OrderTicketTest.php" tests="1" assertions="19" errors="0" failures="0" skipped="0" time="0.050334">
+        <testcase name="test_comandas_preservam_os_dados_de_cada_pedido" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/OrderTicketTest.php" line="23" class="Tests\Academic\OrderTicketTest" classname="Tests.Academic.OrderTicketTest" assertions="19" time="0.050334"/>
+      </testsuite>
+      <testsuite name="Tests\Academic\PaymentIdempotencyTest" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/PaymentIdempotencyTest.php" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.042968">
+        <testcase name="test_confirmacao_de_pagamento_nao_duplica_recebimento" file="/home/runner/work/Vertice/Vertice/backend/tests/Academic/PaymentIdempotencyTest.php" line="23" class="Tests\Academic\PaymentIdempotencyTest" classname="Tests.Academic.PaymentIdempotencyTest" assertions="10" time="0.042968"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

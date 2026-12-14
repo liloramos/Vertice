@@ -1,6 +1,6 @@
 # 07. API e contratos de operação
 
-O [inventário de rotas](especificacao/rotas.md) relaciona método, caminho, controlador e middleware da versão examinada. Para reproduzir a consulta, execute `php artisan route:list --json` em `backend`.
+O painel acessa o Laravel por requisições HTTP na mesma origem. O [inventário de rotas](especificacao/rotas.md) relaciona os métodos, os caminhos, os controladores e os mecanismos de autorização. O comando `php artisan route:list --json` em `backend` gera a lista de rotas.
 
 ## Sessão do painel
 
@@ -32,6 +32,6 @@ O [CT-ACA-005](09-testes.md#ct-aca-005) usa [`GET /orders/{order}/ticket/preview
 
 - Em [api.php](../backend/routes/api.php), o webhook admite verificação GET e recebimento POST em `/api/webhooks/whatsapp/meta` e no caminho compatível sem `/meta`. Essas rotas não usam o login de funcionário. A demonstração não registra uma assinatura externa.
 - Em [web.php](../backend/routes/web.php), `POST /orders/{order}/print/waive` exige `reason` e `printing.manage`. Falha e reimpressão usam `/print-jobs/{printJob}/failed` e `/print-jobs/{printJob}/reprint`. Essas rotas ficam fora do prefixo do painel e exigem verificação de conta.
-- A criação de cobrança e o uso de crédito podem ser examinados nos métodos `recordPayment` e `applyCreditToOrder` de [PaymentWorkflowService](../backend/app/Services/Payments/PaymentWorkflowService.php). A matriz identifica esses pontos sem supor uma rota exclusiva.
+- O [PaymentWorkflowService](../backend/app/Services/Payments/PaymentWorkflowService.php) registra cobranças com `recordPayment` e aplica o crédito do cliente à venda com `applyCreditToOrder`.
 
-A distinção entre 401, 403, 404 e 422 depende da verificação que interrompe a requisição. Para testar isolamento por empresa, conceda a permissão de leitura ao usuário de teste antes de consultar o recurso externo.
+O servidor diferencia ausência de sessão (401), falta de autorização (403), recurso indisponível no contexto consultado (404) e dados inválidos (422). No [teste de isolamento](09-testes.md#ct-aca-002), o gerente possui a permissão de leitura. A resposta 404 ocorre ao consultar o identificador de uma conversa de outra empresa.

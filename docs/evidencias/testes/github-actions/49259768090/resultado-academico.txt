@@ -1,0 +1,28 @@
+PHPUnit 12.5.28 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /home/runner/work/Vertice/Vertice/backend/phpunit.xml
+
+......                                                              6 / 6 (100%)
+
+Time: 00:00.868, Memory: 69.00 MB
+
+Ai Human Handoff (Tests\Academic\AiHumanHandoff)
+ ✔ Falha da ia exige intervencao humana
+
+Authentication (Tests\Academic\Authentication)
+ ✔ Autenticacao e encerramento da sessao
+
+Company Isolation (Tests\Academic\CompanyIsolation)
+ ✔ Usuario acessa apenas conversas da propria empresa
+
+Order Registration (Tests\Academic\OrderRegistration)
+ ✔ Registro de pedido e calculo do total
+
+Order Ticket (Tests\Academic\OrderTicket)
+ ✔ Comandas preservam os dados de cada pedido
+
+Payment Idempotency (Tests\Academic\PaymentIdempotency)
+ ✔ Confirmacao de pagamento nao duplica recebimento
+
+OK (6 tests, 78 assertions)

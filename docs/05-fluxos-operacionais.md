@@ -1,27 +1,32 @@
 # 05. Fluxos operacionais
 
+O Vértice acompanha o pedido, o pagamento e a impressão em registros próprios. Um pedido pode estar pronto para retirada enquanto o saldo continua pendente. A [galeria de pedidos](assets/capturas/README.md#catálogo-pedido-e-comanda) ilustra essa situação.
+
 ## Atendimento e venda
 
-1. O funcionário autentica-se. O servidor consulta a conta ativa e fornece empresa, papéis e permissões. O painel consulta a visão operacional dessa empresa.
-2. No canal integrado, o webhook identifica a conta e o fluxo registra cliente, conversa e mensagem. O operador também pode iniciar uma venda manual. A entrada automatizada depende da configuração da empresa e da conversa.
-3. No pedido, selecione a modalidade e o pagador quando aplicável. No rascunho manual, identifique o cliente pelo cadastro ou pelo nome informado no pedido. O servidor verifica o vínculo do produto, a composição e a quantidade. A disponibilidade do dia pode restringir as escolhas.
-4. O serviço soma os valores dos itens, incluindo suas opções, e incorpora ajustes e taxa. O saldo é o maior valor entre zero e o total menos os recebimentos contabilizados.
-5. A mudança de estado depende das transições permitidas. Impressão confirmada no estado do pedido, preparo, retirada pronta, saída para entrega, encerramento e cancelamento integram a lista de estados bloqueados. O campo de bloqueio de edição e a existência de pagamento confirmado também restringem a alteração dos itens. Encerrar com pendência requer decisão explícita e mantém o saldo devido.
+1. O funcionário entra no painel. O servidor identifica a empresa, o perfil e as permissões da conta.
+2. No canal integrado, o webhook identifica a conta e registra cliente, conversa e mensagem. A automação depende das configurações da empresa e do modo da conversa. No atendimento presencial, o operador pode iniciar a venda manualmente.
+3. No rascunho manual, o operador seleciona a modalidade e informa o cliente pelo cadastro ou pelo nome. Ao incluir um item, o servidor valida a empresa, a disponibilidade do produto, a composição e a quantidade.
+4. O serviço calcula o subtotal dos itens e das opções, aplica os ajustes e inclui a taxa de entrega quando cabível. O saldo corresponde ao total menos os recebimentos contabilizados, com limite mínimo de zero.
+5. O andamento do pedido segue as transições permitidas. A confirmação da impressão no pedido, o preparo, a retirada pronta, a saída para entrega, o encerramento e o cancelamento bloqueiam a edição comum dos itens. Um bloqueio explícito ou um pagamento confirmado também restringe alterações.
+6. Para encerrar uma venda com pendência, o operador confirma a decisão. O saldo permanece em aberto até a regularização financeira.
 
 ## Exceções com impacto operacional
 
-| Situação | Tratamento esperado | Registro a consultar |
+| Situação | Tratamento | Registro |
 |---|---|---|
-| Comprovante recebido | Conferir a cobrança antes de confirmar. Rejeitar uma evidência não equivale a apagar a cobrança. | `PaymentProof` e `Payment` |
-| Repetição integral da confirmação | Reutilizar o recebimento já confirmado no cenário de cobrança única. Cobranças ambíguas exigem revisão. | Pagamentos do pedido e saldo |
-| Falha na impressão | Registrar a ocorrência, solicitar nova via ou justificar dispensa com autorização. O preparo tem transições próprias. | `PrintJob` e `PrintJobEvent` |
-| IA sem decisão segura | Verificar a sinalização, assumir a conversa e responder manualmente. Uma pergunta incompleta pode pedir esclarecimento sem transferir o atendimento. | `AutomationEvent` e `ConversationAlert` |
-| Alteração de endereço | Verificar cliente e empresa, conferir a cópia do endereço do pedido e recalcular a cotação quando aplicável. | `CustomerAddress` e `DeliveryQuote` |
+| Comprovante recebido | A conferência precede a confirmação do pagamento. A rejeição de uma evidência mantém o registro da cobrança. | `PaymentProof` e `Payment` |
+| Repetição da confirmação integral | Em uma cobrança única, o sistema reutiliza o recebimento confirmado. Se houver ambiguidade entre cobranças, o operador precisa conferir o pedido. | Pagamentos e saldo do pedido |
+| Falha na impressão | O operador registra a ocorrência e pode solicitar nova via ou justificar a dispensa, conforme suas permissões. | `PrintJob` e `PrintJobEvent` |
+| IA sem decisão segura | O atendimento pode solicitar esclarecimentos. Se a análise exigir intervenção, o sistema sinaliza a conversa para que um funcionário a assuma. | `AutomationEvent` e `ConversationAlert` |
+| Alteração de endereço | A aplicação verifica o cliente e a empresa, mantém a cópia do endereço no pedido e recalcula a cotação quando aplicável. | `CustomerAddress` e `DeliveryQuote` |
 
 ## Modalidades e acompanhamento
 
-Na retirada, acompanhe a disponibilidade para coleta. Na entrega, valide o endereço e a distância antes de aceitar a taxa. O serviço de preços admite valor por quilômetro com mínimo ou faixas de distância. A taxa entra uma vez no total. A substituição manual tem rota própria.
+Na retirada, a equipe acompanha o pedido até que esteja pronto para coleta. Na entrega, o endereço e a distância orientam o cálculo da taxa. A empresa pode definir um valor por quilômetro com cobrança mínima ou preços por faixa de distância. A taxa entra uma única vez no total, com uma operação específica para ajuste manual.
 
-No balcão, consulte produtos elegíveis por unidade ou peso. É possível trabalhar com rascunho e finalizar posteriormente. Uma venda sem identificação dispensa o endereço de entrega. Para conciliar o período, compare pedidos com recebimentos confirmados no financeiro e com os indicadores do relatório, preservando a distinção entre venda e pagamento.
+No balcão, o caixa registra produtos por unidade ou peso e pode concluir a venda em outro momento. A identificação do comprador é opcional. Na conciliação do período, o relatório distingue as vendas registradas dos pagamentos efetivamente confirmados.
 
-As [rotas](07-api.md) permitem conferir cada etapa. Para conferir a persistência, siga o [registro de uma venda de R$ 30,00](09-testes.md#ct-aca-003). A [confirmação de Pix de R$ 16,00](09-testes.md#ct-aca-004) e a [prévia de duas comandas](09-testes.md#ct-aca-005) usam pedidos independentes. A [transferência para um gerente](09-testes.md#ct-aca-006) parte de uma conversa sem venda criada.
+## Cenários relacionados
+
+Os [contratos HTTP](07-api.md) descrevem as operações de cada etapa. O [registro de uma venda de R$ 30,00](09-testes.md#ct-aca-003), a [confirmação de Pix de R$ 16,00](09-testes.md#ct-aca-004) e a [prévia de duas comandas](09-testes.md#ct-aca-005) usam pedidos independentes. A [transferência para um gerente](09-testes.md#ct-aca-006) parte de uma conversa sem venda criada.

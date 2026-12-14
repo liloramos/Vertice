@@ -1,6 +1,6 @@
 # Processos em BPMN
 
-Os sete processos representam participantes, atividades e decisões. Os arquivos BPMN são descritivos, sem execução de tarefas. Consulte as [regras de negócio](../../03-regras-de-negocio.md).
+Os sete modelos BPMN descrevem os participantes, a sequência das atividades e os pontos de decisão. A passagem do atendimento automatizado para o operador e a conferência financeira são exemplos de intervenção humana prevista nas [regras de negócio](../../03-regras-de-negocio.md). Os modelos têm finalidade descritiva.
 
 [Índice de diagramas](../README.md) · [Pranchas em Draw.io](../Vertice_Diagramas_Academicos.drawio)
 

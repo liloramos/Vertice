@@ -1,8 +1,10 @@
 # Especificação técnica
 
-- O [inventário HTTP](rotas.md) associa as 165 rotas de controladores próprios a métodos, ações e controles de acesso.
-- O [catálogo físico](dados.md) registra tabelas e vínculos observados em PostgreSQL em 12/12/2026.
-- O [modelo de dados revisado](../diagramas/banco-de-dados/README.md) reúne MER, DER, recortes por domínio e dicionário de colunas.
-- A [matriz de rastreabilidade](../10-rastreabilidade.md) liga as regras e os requisitos do PFC à implementação.
+A especificação do Vértice reúne as [regras de negócio](../03-regras-de-negocio.md), os [requisitos funcionais e não funcionais](../04-requisitos.md) e os [fluxos operacionais](../05-fluxos-operacionais.md). A [matriz de rastreabilidade](../10-rastreabilidade.md) associa esses elementos ao código e aos testes.
 
-O documento institucional definitivo será tratado pela equipe após a primeira execução remota do GitHub Actions. Os inventários acima servem de referência técnica para essa revisão.
+| Referência | Conteúdo |
+|---|---|
+| [Inventário de rotas](rotas.md) | Métodos HTTP, caminhos, controladores e controles de acesso de 165 rotas. |
+| [Estrutura física](dados.md) | Tabelas, colunas de referência e regras de exclusão do PostgreSQL. |
+| [Modelo de dados](../diagramas/banco-de-dados/README.md) | MER conceitual, DER físico, 11 recortes por domínio e dicionário de colunas. |
+| [Diagramas](../diagramas/README.md) | Arquitetura, casos de uso, classes, processos e fluxogramas. |

@@ -1,6 +1,6 @@
 # Fluxogramas
 
-Comece pela visão geral e consulte os fluxos individuais para acompanhar as decisões de cada operação. Use os [fluxos operacionais](../../05-fluxos-operacionais.md) para conferir as exceções.
+A visão geral acompanha a venda desde a escolha do canal de atendimento. Os oito fluxos específicos detalham as decisões de cada operação, como a disponibilidade de um produto e o tratamento de um pagamento repetido. Os [fluxos operacionais](../../05-fluxos-operacionais.md) descrevem as exceções e seus efeitos no pedido.
 
 [Índice de diagramas](../README.md) · [Pranchas em Draw.io](../Vertice_Diagramas_Academicos.drawio)
 

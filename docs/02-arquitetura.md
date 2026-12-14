@@ -13,17 +13,17 @@ O servidor é uma aplicação Laravel organizada por domínios. O painel React t
 
 A [visão em camadas](diagramas/arquitetura/README.md) representa a organização lógica. Os [diagramas de classes](diagramas/classes/README.md) detalham os vínculos de cada domínio.
 
-## Decisões verificáveis
+## Decisões de projeto
 
 - A interface de operação em `frontend` convive com a estrutura Inertia de `backend/resources/js`. O servidor na porta 8000 também atende rotas auxiliares. A avaliação do painel começa na porta 5173.
-- O adaptador de WhatsApp pode ser simulado ou Meta. O serviço de IA admite simulação ou n8n. O copiloto tem contrato separado com implementações simulada e OpenAI. Geocodificação e rotas têm contratos próprios e opções simulada e Google. A seleção está em [chatbotcrm.php](../backend/config/chatbotcrm.php).
+- O adaptador de WhatsApp pode usar a API da Meta ou uma simulação. O serviço de IA admite integração com n8n. O copiloto tem um contrato próprio com implementações para OpenAI e para simulação. A geocodificação e o cálculo de rotas usam serviços do Google ou adaptadores simulados. O arquivo [chatbotcrm.php](../backend/config/chatbotcrm.php) define essas opções.
 - A análise de uma conversa e a autorização para atuar são etapas distintas. `CopilotAutomationAuthorityPolicy` avalia a decisão. `CopilotAutomationService` verifica mensagem atual, versão da automação e estado da conversa antes de agir.
 - A comanda é um documento HTML renderizado pelo [modelo Blade](../backend/resources/views/printing/order-ticket.blade.php). O acionamento do navegador, o registro de impressão e o preparo têm efeitos diferentes.
 
-Os nomes técnicos herdados foram mantidos quando integram configurações, armazenamento do navegador, classes de carga ou referências do catálogo. A lógica da taxa é configurável. Não se deve inferir uma fórmula fixa de documentos históricos.
+A política de entrega permite cobrar por quilômetro ou por faixa de distância. Essa configuração preserva a autonomia de cada restaurante para definir seus preços.
 
 ## Caminho do catálogo até o pedido
 
-O [presenter](../backend/app/Services/Operational/OperationalCrmPresenter.php) consulta o [serviço de disponibilidade](../backend/app/Services/Menu/MenuAvailabilityService.php) para montar o snapshot da empresa. A [aplicação React](../frontend/src/App.tsx) também carrega o cardápio estruturado em `GET /api/app/menu/day`. Essa lista passa a alimentar a seleção de produtos. Para investigar uma lista vazia, compare as duas respostas para a mesma empresa e data.
+O [OperationalCrmPresenter](../backend/app/Services/Operational/OperationalCrmPresenter.php) consulta o [serviço de disponibilidade](../backend/app/Services/Menu/MenuAvailabilityService.php) para montar o resumo operacional da empresa. A [aplicação React](../frontend/src/App.tsx) também carrega o cardápio estruturado em `GET /api/app/menu/day`. O painel usa essa segunda resposta para preencher o seletor de produtos. Por isso, as consultas precisam aplicar o mesmo contexto de empresa e data.
 
 A [carga acadêmica](../backend/database/seeders/AcademicMenuSeeder.php) acrescenta os vínculos de domingo. O [serviço diário](../backend/app/Services/Menu/DailyStructuredMenuService.php) utiliza a grade de segunda-feira para os componentes de domingo e respeita os ajustes da data. O [modal](../frontend/src/features/pedidos/OperationalModalContent.tsx) informa a indisponibilidade quando a lista está vazia. O servidor mantém a validação dos itens.

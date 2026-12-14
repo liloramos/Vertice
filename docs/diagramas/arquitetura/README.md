@@ -1,6 +1,6 @@
 # Arquitetura
 
-A visão em camadas liga a interface operacional aos serviços e à persistência. Consulte a [arquitetura da aplicação](../../02-arquitetura.md) para identificar quais adaptadores são simulados na demonstração.
+O painel React acessa os controladores do Laravel por HTTP. Os serviços de negócio coordenam as operações, o Eloquent persiste os registros e os adaptadores conectam a aplicação aos provedores de mensagens, IA e mapas. A [arquitetura da aplicação](../../02-arquitetura.md) detalha a configuração da demonstração.
 
 [Índice de diagramas](../README.md) · [Pranchas em Draw.io](../Vertice_Diagramas_Academicos.drawio)
 

@@ -2,6 +2,6 @@
 
 ![Vértice](../../../frontend/public/vertice.svg)
 
-A aplicação já contém os arquivos de marca. Use os [vetores do painel](../../../frontend/public/vertice.svg) e [da comanda](../../../backend/public/images/vertice.svg) como referências. Há ícones para o [painel](../../../frontend/public/favicon.svg) e o [backend](../../../backend/public/favicon.svg).
+O Vértice utiliza uma [versão da marca no painel](../../../frontend/public/vertice.svg) e outra [na comanda](../../../backend/public/images/vertice.svg). Os ícones do [painel](../../../frontend/public/favicon.svg) e do [backend](../../../backend/public/favicon.svg) identificam a aplicação nas abas do navegador.
 
-Reserve esta pasta para versões acadêmicas aprovadas que precisem de formato ou dimensão diferente. As telas do sistema ficam em [capturas](../capturas/README.md).
+A [galeria](../capturas/README.md) mostra a aplicação da marca nas telas de operação e na prévia de impressão.

@@ -1,6 +1,8 @@
 # Inventário de rotas da aplicação
 
-Extração de `php artisan route:list --json` em 12/12/2026. Em 14/12/2026, as 165 entradas foram conferidas novamente em `b027617` por método, caminho, ação e middleware. Inclui rotas de controladores próprios, inclusive configurações auxiliares. Omite rotas do framework, closures e HEAD implícito. A lista mostra o middleware declarado. Restrições de domínio e vínculo de empresa também podem ser aplicadas no controlador e nos serviços.
+As 165 operações abaixo correspondem às rotas dos controladores do Vértice, inclusive as da interface auxiliar. Geramos o inventário com `php artisan route:list --json` em 12/12/2026 e comparamos os métodos, caminhos, ações e middlewares com a versão `b027617` em 14/12/2026.
+
+O inventário omite rotas internas do framework, funções anônimas e o método HEAD implícito. Os controladores e serviços complementam os middlewares com validações de domínio e de [acesso por empresa](../08-seguranca.md).
 
 | Método e caminho | Controlador | Middleware |
 |---|---|---|

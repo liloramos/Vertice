@@ -1,10 +1,10 @@
 # Vértice — Dicionário de dados
 
-Fonte: `vertice_schema.sql` · PostgreSQL 18.4 · SHA-256: `cd51be4450c1571f76b3abbfe269a1ba2bcc957c423fdd91157b9874d653d971`.
+O [modelo físico](README.md) do Vértice utiliza PostgreSQL 18.4. O esquema contém 66 tabelas, 909 colunas, 160 chaves estrangeiras, 66 chaves primárias, 38 restrições `UNIQUE` e 89 índices declarados separadamente.
 
-66 tabelas · 909 colunas · 160 FKs · 66 PKs · 38 restrições UNIQUE · 89 índices declarados separadamente.
+As tabelas usam **PK** para chave primária, **FK** para chave estrangeira e **UQ** para unicidade de uma coluna. As restrições compostas e os índices aparecem abaixo de cada tabela. A nulabilidade e os valores padrão descrevem as restrições físicas do banco.
 
-**Convenções:** PK = chave primária; FK = chave estrangeira; UQ = UNIQUE de uma coluna. Restrições compostas e índices estão listados abaixo de cada tabela. A nulabilidade e os valores padrão são físicos, não regras adicionais da aplicação.
+O esquema de origem `vertice_schema.sql` tem SHA-256 `cd51be4450c1571f76b3abbfe269a1ba2bcc957c423fdd91157b9874d653d971`.
 
 ## Empresa e configurações
 

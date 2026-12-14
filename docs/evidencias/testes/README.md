@@ -1,25 +1,41 @@
-# Execuções da suíte Academic
+# Resultados da suíte Academic
 
-As duas execuções locais usaram PHP 8.4.13, PHPUnit 12.5.28 e SQLite em memória. Os tempos abaixo vêm do atributo `time` da suíte no JUnit, em segundos.
+Os [seis testes de integração](../../09-testes.md) exercitam autenticação, isolamento entre empresas, registro de pedido, confirmação de pagamento, prévia da comanda e intervenção humana. As quatro execuções com relatórios preservados utilizaram PHPUnit 12.5.28 e SQLite em memória. Cada uma concluiu os seis testes com 78 asserções, sem erros, falhas ou casos ignorados.
 
-| Origem | Testes | Asserções | Erros | Falhas | Ignorados | Segundos | Saída |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Equipe, `8a2cf28` | 6 | 78 | 0 | 0 | 0 | 1.007715 | 0 |
-| Repetição local, `b027617` | 6 | 78 | 0 | 0 | 0 | 1.032728 | 0 |
+## Integração contínua
 
-- **Equipe** — `8a2cf2836fd4a456fef6422b25ac6ae3429068dd`. A equipe informou aprovação individual e conjunta. A exportação da execução conjunta inclui [ambiente e código de saída](8a2cf28/ambiente.txt), [saída do PHPUnit](8a2cf28/resultado-academico.txt) e [JUnit](8a2cf28/resultado-academico.xml). As cópias usam caminhos relativos ao projeto e texto UTF-8 com quebras de linha normalizadas. A marca de aprovação do terminal foi recuperada da codificação original. Os arquivos de origem foram preservados fora do repositório.
-- **Repetição pelo Codex em 14/12/2026** — `b027617a239293bb9411c95ae58aba7274fe5ad5`. O [JUnit local](academic-b027617.xml) registra os seis métodos e as respectivas asserções. Caminhos absolutos do arquivo de configuração e dos testes foram convertidos em caminhos relativos a `backend`. O Pint em modo `--test` concluiu com código zero. Entre os dois commits, somente o workflow foi acrescentado.
+| Execução de 14/12/2026 | Commit | PHPUnit no console | Tempo JUnit | Memória | Workflow |
+|---|---|---:|---:|---:|---:|
+| [Primeira execução · 49254514305](https://github.com/liloramos/Vertice/actions/runs/49254514305) | `04c2f21` | 0,675 s | 0,673183 s | 69 MB | 28 s |
+| [Main · 49259768090](https://github.com/liloramos/Vertice/actions/runs/49259768090) | `b920562` | 0,868 s | 0,864557 s | 69 MB | 23 s |
 
-As [figuras dos cenários e da metodologia](figuras/README.md) têm finalidade explicativa. O tempo de console pode divergir do tempo da suíte registrado no JUnit.
+As duas execuções utilizaram PHP 8.4.28. O tempo de console corresponde à medição do PHPUnit. A coluna JUnit reproduz o atributo `time` da suíte no XML. A duração do workflow inclui a preparação do ambiente, a instalação das dependências, a execução dos testes e a publicação dos relatórios.
 
-Para gerar uma nova evidência, acrescente `--log-junit` e um caminho de saída exclusivo ao [comando da suíte](../../09-testes.md#reprodução). Confira os totais, a versão, o código de saída e possíveis caminhos pessoais antes de incorporar o resultado.
+### Primeira execução na branch de desenvolvimento
 
-## Automação aguardando execução no GitHub
+O [resumo](github-actions/49254514305/01-resumo-execucao.png) identifica o envio de `04c2f21a6bbbc0a90994ddcba35607bb248c345b` à branch `feature/sync-restaurant-crm`. As capturas mostram as [etapas do job](github-actions/49254514305/02-etapas-workflow.png), o [resultado do PHPUnit](github-actions/49254514305/03-resultado-phpunit.png) e a [publicação dos relatórios](github-actions/49254514305/04-publicacao-relatorios.png).
 
-O [workflow](../../../.github/workflows/academic-tests.yml) configura Linux, PHP 8.4, Composer 2, chave efêmera, SQLite em memória e provedores simulados. Há gatilhos de push em `main` e `feature/sync-restaurant-crm`, pull request para `main` e execução manual. O job tem permissão de leitura de conteúdo e limite de 15 minutos.
+O artefato `academic-tests-49254514305-1` contém o [ambiente](github-actions/49254514305/ambiente.txt), a [saída do PHPUnit](github-actions/49254514305/resultado-academico.txt) e o [JUnit](github-actions/49254514305/resultado-academico.xml).
 
-O YAML foi analisado localmente com Symfony YAML. Os quatro blocos de comandos passaram em `bash -n` e as variáveis do job foram comparadas com [phpunit.xml](../../../backend/phpunit.xml). O comando trata suíte vazia, testes ignorados, incompletos ou arriscados como falha. A quantidade exata de seis casos deve ser conferida no resultado.
+### Pull request e integração à main
 
-Em `b027617`, o job gerava os três relatórios no executor. A revisão local acrescentou `actions/upload-artifact@v7` com `always()` para disponibilizar os arquivos existentes após sucesso ou falha, sem encobrir o resultado dos testes. O artefato identifica a execução e a tentativa. Apenas `ambiente.txt`, `resultado-academico.txt` e `resultado-academico.xml` em `backend/reports` integram a lista de envio. Se a preparação falhar antes de gerar arquivos, pode não haver artefato.
+A [captura do PR #1](github-actions/pr-1/05-validacao-pull-request.png) registra a aprovação das verificações de push e pull request antes do merge. O [PR #1](https://github.com/liloramos/Vertice/pull/1) integrou a versão acadêmica à `main` no commit `b920562cd5ed40ac8cc3ca9cc34531e32bfc4b4b`.
 
-Após a primeira execução remota, conferir a URL, o SHA, a conclusão e os totais, baixar o artefato e comparar o JUnit com os seis casos. O badge está preparado no README e permanece oculto até essa conferência.
+A execução na `main` gerou o artefato `academic-tests-49259768090-1`. Os arquivos de [ambiente](github-actions/49259768090/ambiente.txt), [saída do PHPUnit](github-actions/49259768090/resultado-academico.txt) e [JUnit](github-actions/49259768090/resultado-academico.xml) registram o commit integrado e o resultado de cada caso.
+
+## Execuções locais
+
+| Versão | PHP | Tempo JUnit | Código de saída | Relatórios |
+|---|---|---:|---:|---|
+| `8a2cf28` | 8.4.13 | 1,007715 s | 0 | [Ambiente](8a2cf28/ambiente.txt) · [Console](8a2cf28/resultado-academico.txt) · [JUnit](8a2cf28/resultado-academico.xml) |
+| `b027617` | 8.4.13 | 1,032728 s | 0 | [JUnit](academic-b027617.xml) |
+
+Na versão `8a2cf2836fd4a456fef6422b25ac6ae3429068dd`, executamos os testes individualmente e em conjunto. A exportação corresponde à execução conjunta. Na versão `b027617a239293bb9411c95ae58aba7274fe5ad5`, repetimos a suíte após incluir o workflow. O Pint também passou em modo de verificação. As cópias dos relatórios locais utilizam caminhos relativos ao projeto.
+
+## Critérios de execução
+
+O [workflow](../../../.github/workflows/academic-tests.yml) executa a suíte `Academic` em Linux com PHP 8.4 e Composer 2. Os gatilhos incluem push em `main` e `feature/sync-restaurant-crm`, pull requests destinados à `main` e execução manual.
+
+O PHPUnit retorna falha para suíte vazia, erros, falhas de asserção e casos ignorados, incompletos ou arriscados. A opção `pipefail` preserva o código de saída ao gravar o log. A etapa de publicação usa `always()` e envia os relatórios disponíveis inclusive em caso de falha. O total de casos executados consta no JUnit.
+
+As [figuras explicativas](figuras/README.md) ilustram as decisões de cada cenário. Para reproduzir a suíte, consulte os [comandos de teste](../../09-testes.md#reprodução).

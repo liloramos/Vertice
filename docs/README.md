@@ -1,6 +1,6 @@
 # Documentação do Vértice
 
-O [README principal](../README.md) apresenta os pré-requisitos e a execução local. Para examinar um requisito, comece pela [matriz](10-rastreabilidade.md), abra o código indicado e compare com os [cenários de validação](09-testes.md).
+O [guia de instalação](../README.md) apresenta o ambiente e os comandos para executar o Vértice. Para acompanhar uma venda, comece pelos [fluxos operacionais](05-fluxos-operacionais.md) e pela [galeria do painel](assets/capturas/README.md). A [matriz](10-rastreabilidade.md) relaciona os requisitos às decisões de implementação e aos testes.
 
 | Documento | Pergunta orientadora |
 |---|---|
@@ -11,22 +11,20 @@ O [README principal](../README.md) apresenta os pré-requisitos e a execução l
 | [05. Fluxos operacionais](05-fluxos-operacionais.md) | Como uma venda passa do atendimento à conferência e à entrega? |
 | [06. Banco de dados](06-banco-de-dados.md) | Como os dados e os históricos se relacionam? |
 | [07. API](07-api.md) | Quais requisições e respostas sustentam os fluxos? |
-| [08. Segurança](08-seguranca.md) | Quais controles existem e o que falta avaliar? |
+| [08. Segurança](08-seguranca.md) | Como a aplicação protege as credenciais e separa os dados de cada empresa? |
 | [09. Testes](09-testes.md) | O que verificam os seis casos implementados e como reproduzi-los? |
 | [10. Rastreabilidade](10-rastreabilidade.md) | Que arquivos, classes, rotas e testes correspondem a cada identificador? |
-| [11. Equipe](11-equipe.md) | Quais atribuições foram declaradas e quais evidências existem? |
-| [12. Uso de IA](12-uso-de-ia.md) | Como as ferramentas participaram da engenharia e do produto? |
-| [13. Evolução](13-evolucao-do-projeto.md) | Qual é a origem do código e o alcance dos registros históricos? |
+| [11. Equipe](11-equipe.md) | Como distribuímos as responsabilidades do projeto? |
+| [12. Uso de IA](12-uso-de-ia.md) | Como utilizamos IA no desenvolvimento e no atendimento? |
+| [13. Evolução](13-evolucao-do-projeto.md) | Como o projeto evoluiu até a integração na main? |
 
 ## Material de consulta
 
-- [Especificação e materiais institucionais](especificacao/README.md)
+- [Especificação técnica](especificacao/README.md)
 - [Identidade visual](assets/branding/README.md) e [capturas do painel](assets/capturas/README.md)
 - [Figuras dos cenários e da automação](evidencias/testes/figuras/README.md)
-- [Execuções acadêmicas e relatórios JUnit](evidencias/testes/README.md)
+- [Resultados locais, GitHub Actions e relatórios JUnit](evidencias/testes/README.md)
 - [Inventário de rotas e permissões](especificacao/rotas.md)
 - [Tabelas e chaves estrangeiras](especificacao/dados.md), [DER revisado e dicionário de dados](diagramas/banco-de-dados/README.md)
 - [Diagramas acadêmicos e fontes editáveis](diagramas/README.md)
-- [Evidências, limites e pendências](evidencias/README.md)
-
-Os documentos de requisitos preservam a identificação do PFC. Implementação localizada, teste técnico executado e validação acadêmica são níveis distintos de evidência.
+- [Evidências e alcance dos testes](evidencias/README.md)

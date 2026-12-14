@@ -1,11 +1,11 @@
 # Banco de dados
 
-O [DER físico revisado em Draw.io](DER_Fisico_Vertice_Revisado.drawio) contém a prancha integral e 11 recortes. A estrutura descrita no [dicionário de dados](dicionario_dados.md) tem 66 tabelas, 909 colunas e 160 chaves estrangeiras. Na integração, os identificadores das colunas e os pares de referência do DER completo foram comparados com os dois CSVs. A verificação usou os arquivos fornecidos, sem consultar o banco.
+O [DER físico revisado em Draw.io](DER_Fisico_Vertice_Revisado.drawio) contém a prancha integral e 11 recortes. A estrutura descrita no [dicionário de dados](dicionario_dados.md) tem 66 tabelas, 909 colunas e 160 chaves estrangeiras. As colunas e os pares de referência do DER completo correspondem aos dois arquivos CSV.
 
-- [Dicionário de colunas em CSV](dicionario_colunas.csv) e [relacionamentos em CSV](relacionamentos.csv), com separador `;` e codificação UTF-8.
-- [Inventário físico anterior](../../especificacao/dados.md) e [contexto das migrações](../../06-banco-de-dados.md).
+- [Dicionário de colunas em CSV](dicionario_colunas.csv) e [relacionamentos em CSV](relacionamentos.csv), em UTF-8, com campos separados por ponto e vírgula.
+- [Inventário físico](../../especificacao/dados.md) e [contexto das migrações](../../06-banco-de-dados.md).
 
-O MER apresenta os conceitos do domínio. Para inspecionar o DER integral, amplie o SVG. Para leitura em página, prefira os recortes por domínio, que incluem referências a outras áreas. A prancha completa foi fornecida em SVG e Draw.io. As linhas ortogonais podem compartilhar trechos ou cruzar outras relações.
+O MER apresenta os conceitos do domínio. A prancha completa do DER em SVG e Draw.io permite ampliar os detalhes. Os recortes por domínio facilitam a leitura em página e incluem referências a outras áreas. As linhas ortogonais podem compartilhar trechos ou cruzar outras relações.
 
 Na notação física, PK indica chave primária, FK indica chave estrangeira, UQ indica unicidade simples e NN indica campo obrigatório. As cardinalidades refletem restrições físicas. As regras da aplicação podem impor condições adicionais.
 

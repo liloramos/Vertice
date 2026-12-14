@@ -1,6 +1,6 @@
 # Classes
 
-As três vistas agrupam classes e associações por responsabilidade. Para conferir colunas, chaves e nulabilidade, abra o [modelo físico](../banco-de-dados/README.md).
+As três vistas mostram como as classes colaboram no atendimento, na venda e na produção. O diagrama de vendas reúne catálogo, pedidos e pagamentos porque o valor registrado depende da composição dos itens. O [modelo físico](../banco-de-dados/README.md) detalha colunas, chaves e nulabilidade.
 
 [Índice de diagramas](../README.md) · [Pranchas em Draw.io](../Vertice_Diagramas_Academicos.drawio)
 

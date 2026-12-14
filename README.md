@@ -4,19 +4,11 @@
 
 **Sistema de gestão de vendas com CRM e inteligência artificial integrados para restaurantes de pequeno e médio porte.**
 
-<!-- Ativar depois de conferir a primeira execução remota da branch de avaliação.
-[![Testes acadêmicos](https://github.com/liloramos/Vertice/actions/workflows/academic-tests.yml/badge.svg?branch=feature%2Fsync-restaurant-crm)](https://github.com/liloramos/Vertice/actions/workflows/academic-tests.yml)
--->
+[![Testes acadêmicos na main](https://github.com/liloramos/Vertice/actions/workflows/academic-tests.yml/badge.svg?branch=main)](https://github.com/liloramos/Vertice/actions/workflows/academic-tests.yml?query=branch%3Amain)
 
-Em um restaurante, quem recebe a mensagem do cliente pode ser uma pessoa diferente de quem confere o Pix ou prepara a refeição. O Vértice liga a conversa ao pedido, registra as escolhas de cada item e mantém a situação financeira separada do andamento da venda. No balcão, também é possível vender sem identificar o comprador.
+Em um restaurante, quem recebe o pedido pode trabalhar em um setor diferente de quem confere o pagamento ou prepara a refeição. O Vértice reúne a conversa, o pedido e a comanda para que as escolhas do cliente acompanhem a venda. O andamento do preparo e a situação financeira são registrados separadamente.
 
-## Guia para avaliação
-
-1. Conheça a [operação do restaurante](docs/01-visao-geral.md) e acompanhe [uma venda](docs/05-fluxos-operacionais.md).
-2. Escolha uma regra na [matriz de rastreabilidade](docs/10-rastreabilidade.md) e consulte a implementação e as verificações associadas.
-3. Examine os [seis casos acadêmicos](docs/09-testes.md), as [figuras explicativas](docs/evidencias/testes/figuras/README.md), os [relatórios locais](docs/evidencias/testes/README.md) e os [limites da validação](docs/evidencias/README.md).
-
-A versão acadêmica tem ambiente próprio. A [evolução do projeto](docs/13-evolucao-do-projeto.md) registra a origem do código.
+[Documentação](docs/README.md) · [Fluxos operacionais](docs/05-fluxos-operacionais.md) · [Requisitos e testes](docs/10-rastreabilidade.md) · [Resultados](docs/evidencias/testes/README.md)
 
 ## Do atendimento à comanda
 
@@ -24,14 +16,14 @@ A versão acadêmica tem ambiente próprio. A [evolução do projeto](docs/13-ev
 |---|---|---|
 | [![Atendimento assistido](docs/assets/capturas/conversas.png)](docs/assets/capturas/conversas.png) | [![Pedido em preparo](docs/assets/capturas/em-preparo.png)](docs/assets/capturas/em-preparo.png) | [![Comanda de retirada](docs/assets/capturas/previa-comanda.png)](docs/assets/capturas/previa-comanda.png) |
 
-Abra uma captura para ampliá-la. A [galeria documentada](docs/assets/capturas/README.md) reúne 16 telas de demonstração, com exemplos de pedidos distintos, vendas de balcão e conferência financeira.
+A [galeria](docs/assets/capturas/README.md) reúne 16 telas do ambiente de demonstração. As imagens acima mostram momentos de pedidos distintos. Selecione uma delas para ampliar.
 
 ## O que o sistema faz
 
 | Área | Operação |
 |---|---|
 | CRM e atendimento | Consulta clientes, endereços e histórico de conversas. O copiloto pode sugerir respostas e indicar necessidade de revisão humana. |
-| Pedidos e caixa | Consulta a oferta do dia, registra quantidades, componentes e adicionais, calcula a venda e gera a prévia da comanda. |
+| Pedidos e caixa | Consulta a oferta do dia, registra componentes e adicionais, calcula o total e gera a prévia da comanda. No balcão, a venda pode ser feita por unidade ou peso, com identificação opcional do cliente. |
 | Financeiro e entrega | Distingue comprovante, pagamento pendente e confirmação. Acompanha saldo, retirada, endereço e taxa de entrega. |
 | Administração | Organiza o catálogo, os acessos por papel e as operações por empresa. |
 
@@ -49,7 +41,13 @@ O painel usa sessão e CSRF pelo proxy do Vite. O Laravel verifica empresa e per
 
 Consulte o [MER e o DER físico revisado](docs/diagramas/banco-de-dados/README.md) ou explore os [casos de uso, classes, processos BPMN e fluxogramas](docs/diagramas/README.md).
 
-## Executar os seis testes acadêmicos
+## Testes e integração contínua
+
+A [execução na main](https://github.com/liloramos/Vertice/actions/runs/49259768090) após o [PR #1](https://github.com/liloramos/Vertice/pull/1) concluiu **6 testes e 78 asserções, sem erros, falhas ou casos ignorados**. Os cenários cobrem autenticação, isolamento entre empresas, registro de pedidos, confirmação de Pix, prévia da comanda e intervenção humana no atendimento automatizado.
+
+O [workflow](.github/workflows/academic-tests.yml) utiliza SQLite em memória. Na execução do commit `b920562`, o PHPUnit 12.5.28 rodou com PHP 8.4.28 e registrou 0,868 s e 69 MB. O workflow completo levou 23 s. Consulte os [cenários e critérios de validação](docs/09-testes.md) e os [relatórios locais e remotos](docs/evidencias/testes/README.md).
+
+### Execução local da suíte acadêmica
 
 A partir da raiz, use PowerShell, PHP 8.4 com `intl` e `pdo_sqlite` e Composer 2. É possível avaliar esta suíte sem iniciar o painel ou preparar PostgreSQL. Em um clone novo, use uma chave local exclusiva. Preserve a chave de instalações existentes.
 
@@ -67,11 +65,11 @@ php vendor/bin/pint --test tests/Academic
 php vendor/bin/phpunit --testsuite Academic --testdox --fail-on-empty-test-suite --fail-on-skipped --fail-on-incomplete --fail-on-risky
 ```
 
-**Validação local em `b027617`** — 6 testes aprovados, 78 asserções, zero erros, falhas ou casos ignorados. PHP 8.4.13, PHPUnit 12.5.28 e SQLite em memória. O [registro de execuções](docs/evidencias/testes/README.md) distingue esta repetição da execução da equipe em `8a2cf28`. O [workflow do GitHub Actions](.github/workflows/academic-tests.yml) está versionado e aguarda execução remota.
-
 ## Instalação local do painel
 
-Procedimento para PowerShell, a partir da raiz. Use PHP 8.4 para atender às versões Symfony fixadas no [lockfile](backend/composer.lock), Composer 2, extensões exigidas pelo Composer, `intl`, `pdo_pgsql` e `pdo_sqlite`, PostgreSQL local e Node. Ambiente verificado com PHP 8.4.13, PostgreSQL 18.4, Node 22.20.0 e npm 11.6.2. Os lockfiles fixam as dependências. A linha que ajusta o PATH só se aplica ao nvm para Windows nesse diretório. Se já preparou o backend, reutilize as dependências e a chave.
+O ambiente de desenvolvimento utiliza PHP 8.4, Composer 2, PostgreSQL 18.4, Node 22.20.0 e npm 11.6.2. O PHP precisa das extensões exigidas pelo [Composer](backend/composer.lock), incluindo `intl`, e dos drivers `pdo_pgsql` e `pdo_sqlite` para o banco local e os testes.
+
+Os comandos a seguir partem da raiz do repositório em PowerShell. O ajuste do PATH se aplica a instalações do nvm para Windows no diretório indicado. Se o backend já estiver preparado, reutilize as dependências e a chave da aplicação.
 
 ```powershell
 $env:Path = "$env:LOCALAPPDATA\nvm\v22.20.0;$env:Path"
@@ -85,7 +83,9 @@ composer check-platform-reqs
 
 Em uma instalação nova, crie o banco vazio `vertice_tcc` com um usuário local que possa criar as tabelas. Com o cliente PostgreSQL no PATH, use `createdb -h 127.0.0.1 -U <usuario_local> vertice_tcc`. Se o banco exclusivo já existir, preserve-o. Informe usuário e senha apenas em `backend/.env`. Gere a chave com `php artisan key:generate` **somente se APP_KEY estiver vazia**.
 
-Confira [a configuração segura](docs/08-seguranca.md) antes de acessar o banco. Use `local`, `pgsql`, host `127.0.0.1`, porta local e banco `vertice_tcc` sem URL substituta. Habilite `DEMO_DATA_ENABLED=true` para exibir os exemplos locais. Em um ambiente novo de demonstração, mantenha os provedores `fake` e as credenciais externas vazias. O procedimento usa PostgreSQL nativo.
+Em `backend/.env`, defina `APP_ENV=local`, `DB_CONNECTION=pgsql`, `DB_HOST=127.0.0.1`, a porta da instância e `DB_DATABASE=vertice_tcc`. Deixe `DB_URL` sem valor. Ative `DEMO_DATA_ENABLED=true` para exibir os exemplos e mantenha os provedores em `fake`, sem credenciais externas. A [configuração de segurança](docs/08-seguranca.md) detalha o isolamento do ambiente.
+
+Execute a carga `AcademicDemoSeeder` somente na primeira instalação, com a base operacional vazia.
 
 ```powershell
 php artisan migrate
@@ -102,9 +102,9 @@ A carga inicial exige base operacional vazia e solicita uma senha local de pelo 
 
 **Na base já populada**, pule a carga inicial. Para definir uma nova senha dos três usuários fictícios, execute `php artisan db:seed --class=UserAccessSeeder` interativamente em `backend`, apenas nessa demonstração. O comando atualiza os acessos e exige a empresa e os papéis da carga inicial para uso normal. Não use senhas pessoais.
 
-O `AcademicDemoSeeder` inclui a oferta de domingo. Em uma base acadêmica anterior à correção, execute apenas `php artisan db:seed --class=AcademicMenuSeeder` em `backend` para acrescentar os vínculos ausentes. O domingo reutiliza a grade de componentes de segunda-feira, com os ajustes da própria data. As feijoadas continuam exclusivas de sábado.
+A carga inclui a oferta de domingo. Para atualizar uma instalação acadêmica anterior à inclusão desse dia, execute `php artisan db:seed --class=AcademicMenuSeeder` em `backend`. O comando acrescenta os vínculos ausentes sem recriar os pedidos.
 
-## Execução
+## Iniciar o painel
 
 Em terminais separados, partindo da raiz, mantenha os serviços no endereço local.
 
@@ -119,7 +119,7 @@ Set-Location frontend
 npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Abra [o painel](http://127.0.0.1:5173). O proxy encaminha chamadas ao Laravel em 8000. Para tarefas assíncronas da fila local em banco, use um terceiro terminal em `backend` com `php artisan queue:work --tries=1` após conferir o isolamento. Não inicie trabalhadores ligados a filas compartilhadas. Encerre os processos com Ctrl+C.
+Abra [o painel](http://127.0.0.1:5173). O proxy encaminha chamadas ao Laravel em 8000. Para tarefas assíncronas da fila local em banco, use um terceiro terminal em `backend` com `php artisan queue:work --tries=1` após conferir o isolamento. Use apenas a fila da instância acadêmica. Encerre os processos com Ctrl+C.
 
 ## Verificações técnicas independentes
 
@@ -133,10 +133,8 @@ npm.cmd run lint
 node --experimental-strip-types --test tests/deliveryErrorMessage.test.ts
 ```
 
-## Equipe e uso de IA
+## Equipe
 
-Murilo César Ramos Melo, Marcelo Alencar Quessada, Otavio Liao e Vitor José Rodrigues de Aquino integram a equipe. O [registro de contribuições](docs/11-equipe.md) separa as atribuições declaradas das entregas identificáveis no histórico.
+O Vértice foi desenvolvido por Murilo César Ramos Melo, Marcelo Alencar Quessada, Otavio Liao e Vitor José Rodrigues de Aquino.
 
-A equipe utilizou ChatGPT e Codex em atividades de análise, programação, testes e documentação. Os seis casos tiveram desenvolvimento assistido, revisão e execução humana, conforme relato da equipe. A [trilha de uso de IA](docs/12-uso-de-ia.md) detalha as atividades e distingue essas ferramentas do copiloto integrado ao produto.
-
-Consulte o [índice completo](docs/README.md) para localizar requisitos, regras de negócio, diagramas editáveis e orientações de segurança.
+[Responsabilidades da equipe](docs/11-equipe.md) · [Evolução do projeto](docs/13-evolucao-do-projeto.md) · [Declaração de uso de inteligência artificial](docs/12-uso-de-ia.md)
